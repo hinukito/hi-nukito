@@ -230,6 +230,114 @@
       }
       .auth-msg.show { display: block; }
       .auth-terms { margin: 16px 4px 0; font-size: 13px; color: var(--dim); font-weight: 600; line-height: 1.55; }
+      .legal-link {
+        border: 0; background: none; padding: 2px 1px; min-height: 0;
+        color: var(--turq-deep); font: inherit; font-weight: 800;
+        text-decoration: underline; text-underline-offset: 3px;
+      }
+      @media (prefers-color-scheme: dark) { .legal-link { color: var(--turq); } }
+
+      /* ---------- Termos de Uso / Política de Privacidade ---------- */
+      .legal-modal {
+        position: fixed; inset: 0; z-index: 130; display: none;
+        align-items: center; justify-content: center;
+        background: rgba(10,18,32,.72);
+        padding: 18px 14px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .legal-modal.open { display: flex; }
+      .legal-card {
+        width: min(720px, 100%); max-height: 100%;
+        display: flex; flex-direction: column; overflow: hidden;
+        background: var(--surface); color: var(--text); border-radius: 30px;
+      }
+      .legal-head { flex: none; padding: 20px 22px 0; }
+      .legal-head-top { display: flex; align-items: flex-start; gap: 14px; }
+      .legal-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 25px; line-height: 1.15; font-weight: 800; }
+      .legal-head h2:focus { outline: none; }
+      .legal-updated { margin: 6px 0 0; color: var(--dim); font-size: 13.5px; font-weight: 700; }
+      .legal-close {
+        flex: none; width: 44px; height: 44px; min-height: 44px; border: 0; border-radius: 999px;
+        background: var(--surface-2); color: var(--text);
+        display: flex; align-items: center; justify-content: center; padding: 0;
+      }
+      .legal-close svg { width: 20px; height: 20px; }
+      .legal-tabs {
+        display: flex; gap: 5px; margin-top: 18px; padding: 5px;
+        background: var(--surface-2); border-radius: 999px;
+      }
+      .legal-tabs button {
+        flex: 1; min-width: 0; border: 0; background: transparent; color: var(--dim);
+        border-radius: 999px; padding: 10px 8px; min-height: 46px;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 15px; line-height: 1.2;
+      }
+      .legal-tabs button[aria-selected="true"] { background: var(--navy); color: var(--cream); }
+      @media (prefers-color-scheme: dark) {
+        .legal-tabs button[aria-selected="true"] { background: var(--yellow); color: var(--navy); }
+      }
+      .legal-body {
+        overflow-y: auto; -webkit-overflow-scrolling: touch;
+        padding: 6px 22px 8px; font-size: 15.5px; line-height: 1.62;
+      }
+      .legal-body[hidden] { display: none; }
+      .legal-body h3 {
+        margin: 24px 0 6px; font-size: 17.5px; line-height: 1.3; font-weight: 800;
+      }
+      .legal-body h3:first-child { margin-top: 16px; }
+      .legal-body p { margin: 0 0 10px; }
+      .legal-body ul { margin: 0 0 10px; padding-left: 20px; }
+      .legal-body li { margin-bottom: 7px; }
+      .legal-body a { color: var(--turq-deep); font-weight: 800; text-underline-offset: 3px; overflow-wrap: anywhere; }
+      @media (prefers-color-scheme: dark) { .legal-body a { color: var(--turq); } }
+      .legal-foot { flex: none; padding: 14px 22px 20px; border-top: 1px solid var(--border); }
+      .legal-foot button { width: 100%; justify-content: center; min-height: 52px; font-size: 16px; }
+      .legal-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+      .legal-row {
+        width: 100%; border: 0; border-radius: 20px; padding: 14px 16px; min-height: 58px;
+        background: var(--surface-2); color: var(--text); text-align: left;
+        display: flex; align-items: center; gap: 12px;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 15.5px; line-height: 1.3;
+      }
+      .legal-row svg { width: 21px; height: 21px; flex: none; color: var(--turq-deep); }
+      @media (prefers-color-scheme: dark) { .legal-row svg { color: var(--turq); } }
+      .legal-row .chev { margin-left: auto; color: var(--dim); }
+      @media (max-width: 480px) {
+        .legal-modal { padding: 10px 8px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .legal-card { border-radius: 26px; }
+        .legal-head { padding: 18px 16px 0; }
+        .legal-head h2 { font-size: 22px; }
+        .legal-tabs button { font-size: 14px; padding: 9px 4px; }
+        .legal-body { padding: 4px 16px 6px; font-size: 15px; }
+        .legal-foot { padding: 12px 16px 16px; }
+      }
+      /* ---------- Sua conta: sair / excluir ---------- */
+      .account-row-danger { background: var(--coral-soft); color: var(--danger); }
+      .account-row-danger svg { color: var(--danger); }
+      .delete-card { width: min(520px, 100%); }
+      .delete-body { padding: 16px 22px 4px; font-size: 15.5px; line-height: 1.6; overflow-y: auto; }
+      .delete-body p { margin: 0 0 12px; }
+      .delete-warn {
+        background: var(--coral-soft); border-radius: 18px; padding: 14px 16px;
+        font-weight: 700; margin-bottom: 16px;
+      }
+      .delete-body label { font-family: "Sora", sans-serif; font-weight: 700; font-size: 14.5px; display: block; margin-bottom: 7px; }
+      .delete-input {
+        width: 100%; border: 1.5px solid var(--border); border-radius: 999px;
+        background: var(--surface-2); padding: 13px 20px; min-height: 54px;
+        font-size: 16px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+        color: var(--text); outline: none;
+      }
+      .delete-input:focus { border-color: var(--danger); background: var(--surface); }
+      .delete-error { display: none; margin: 12px 2px 0; color: var(--error); font-size: 14px; font-weight: 700; line-height: 1.45; }
+      .delete-error.show { display: block; }
+      .delete-foot { display: flex; gap: 10px; }
+      .delete-foot button { flex: 1; width: auto; }
+      .btn-danger { background: var(--danger); color: #fff; }
+      .btn-danger:disabled { opacity: .45; cursor: not-allowed; }
+      @media (max-width: 480px) {
+        .delete-body { padding: 14px 16px 2px; font-size: 15px; }
+        .delete-foot { flex-direction: column-reverse; }
+        .delete-foot button { width: 100%; }
+      }
       .auth-wave { display: block; width: calc(100% + 44px); margin: 20px -22px 0; }
       .welcome .auth-note {
         margin: 18px 0 0; font-size: 13px; font-weight: 700; color: var(--dim); text-align: center;
@@ -1092,7 +1200,7 @@
               </button>
             </form>
             <p class="auth-msg" id="authSignupMsg" role="status"></p>
-            <p class="auth-terms">Ao criar sua conta, você confirma ter 18 anos ou mais e aceita os Termos de Uso e a Política de Privacidade do Hi Nukito.<br />Sua conta fica salva: entre com o mesmo e-mail e senha em qualquer aparelho.</p>
+            <p class="auth-terms">Ao criar sua conta, você confirma ter 18 anos ou mais e aceita os <button class="legal-link" type="button" data-legal-open="termos">Termos de Uso</button> e a <button class="legal-link" type="button" data-legal-open="privacidade">Política de Privacidade</button> do Hi Nukito.<br />Sua conta fica salva: entre com o mesmo e-mail e senha em qualquer aparelho.</p>
             <p class="auth-switch">Já tem uma conta? <button class="auth-link" type="button" data-auth-go="login">Entrar</button></p>
           </section>
 
@@ -1560,6 +1668,40 @@
 
 
           <div class="panel clay-2" style="margin-top:20px">
+            <h2 class="title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--turq)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Termos e privacidade</h2>
+            <p class="muted" style="margin:4px 0 0;font-weight:600;font-size:14px">Leia as regras do Hi Nukito e como cuidamos dos seus dados. Última atualização: 15 de dezembro de 2026.</p>
+            <div class="legal-rows">
+              <button class="legal-row clay-1 clay-press" type="button" data-legal-open="termos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                Termos de Uso do Hi Nukito
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button class="legal-row clay-1 clay-press" type="button" data-legal-open="privacidade">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Política de Privacidade do Hi Nukito
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel clay-2" style="margin-top:20px">
+            <h2 class="title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--turq)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Sua conta</h2>
+            <p class="muted" style="margin:4px 0 0;font-weight:600;font-size:14px">Saia da conta neste aparelho ou exclua sua conta e seus dados do Hi Nukito.</p>
+            <div class="legal-rows">
+              <button class="legal-row clay-1 clay-press" type="button" data-logout>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                Sair da conta
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button class="legal-row account-row-danger clay-1 clay-press" type="button" id="btnDeleteAccount">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                Excluir minha conta
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel clay-2" style="margin-top:20px">
             <h2 class="title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--turq)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 15.5 2 22l6.5-7.9"/><path d="m14 4 6 6L8.5 21.5a2.1 2.1 0 0 1-3-3L17 7"/><path d="m14 4 3-3 6 6-3 3"/><path d="M5 15l4 4"/></svg>Meu Travel DNA</h2>
             <p class="muted" style="margin:4px 0 0;font-weight:600;font-size:14px">Suas preferências alimentam as sugestões de IA do feed e do Explorar.</p>
             <p style="font-family:'Sora',sans-serif;font-weight:700;margin:18px 0 0">Climas favoritos</p>
@@ -1769,8 +1911,108 @@
       </div>
     </div>
 
+    <!-- ============ TERMOS DE USO / POLÍTICA DE PRIVACIDADE ============ -->
+    <div class="legal-modal" id="legalModal">
+      <div class="legal-card clay-3" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+        <div class="legal-head">
+          <div class="legal-head-top">
+            <div style="flex:1;min-width:0">
+              <h2 id="legalTitle" tabindex="-1">Termos de Uso do Hi Nukito</h2>
+              <p class="legal-updated">Última atualização: 15 de dezembro de 2026</p>
+            </div>
+            <button class="legal-close clay-press" type="button" id="legalClose" aria-label="Fechar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <div class="legal-tabs" role="tablist" aria-label="Termos de Uso e Política de Privacidade">
+            <button type="button" role="tab" id="legalTabTermos" data-legal-tab="termos" aria-selected="true" aria-controls="legalTermos">Termos de Uso</button>
+            <button type="button" role="tab" id="legalTabPrivacidade" data-legal-tab="privacidade" aria-selected="false" aria-controls="legalPrivacidade">Política de Privacidade</button>
+          </div>
+        </div>
+
+        <div class="legal-body" id="legalTermos" role="tabpanel" aria-labelledby="legalTabTermos">
+          <h3>1. O que é o Hi Nukito</h3>
+          <p>O Hi Nukito é uma rede social de viagens gratuita, onde viajantes compartilham jornadas, fotos, dicas, roteiros e sugestões. O app pode exibir publicidade e espaços de parceiros de turismo. Não há plano pago nem cobrança para usar o app.</p>
+          <h3>2. Quem pode usar</h3>
+          <p>Somente pessoas com 18 anos ou mais. Ao criar sua conta, você confirma que tem 18 anos ou mais e que as informações do cadastro (nome, e-mail e data de nascimento) são verdadeiras.</p>
+          <h3>3. Sua conta</h3>
+          <p>O acesso é por e-mail e senha. Você é responsável por manter sua senha em sigilo e por tudo o que for publicado a partir da sua conta. Se desconfiar de uso indevido, troque a senha e avise a gente.</p>
+          <h3>4. O que você publica</h3>
+          <p>Você mantém os direitos sobre os textos e fotos que publica. Ao publicar, você autoriza o Hi Nukito a exibir esse conteúdo dentro do app para a comunidade. Publique apenas conteúdo seu ou que você tenha permissão para usar.</p>
+          <p>Não é permitido publicar conteúdo ilegal, ofensivo, discriminatório, spam, propaganda enganosa, dados pessoais de terceiros ou material que viole direitos de outras pessoas. Podemos remover conteúdo e suspender contas que descumprirem estas regras.</p>
+          <h3>5. Sugestões</h3>
+          <p>Ideias enviadas pela aba Sugestões podem ser usadas para melhorar o app, sem obrigação de pagamento ou de implantação.</p>
+          <h3>6. Dicas de viagem</h3>
+          <p>Conteúdos da comunidade são experiências de outros viajantes, não garantias. Confira preços, horários, regras de entrada e condições de segurança antes de viajar. O Hi Nukito não vende passagens, hospedagem ou pacotes dentro do app.</p>
+          <h3>7. Disponibilidade</h3>
+          <p>O app está em evolução e pode passar por manutenções, mudanças de funções ou interrupções. Fazemos o possível para manter tudo no ar, mas não garantimos funcionamento ininterrupto.</p>
+          <h3>8. Mudanças nestes termos</h3>
+          <p>Podemos atualizar estes termos. Mudanças importantes serão avisadas no app. Continuar usando o app depois da atualização significa aceitar a nova versão.</p>
+        </div>
+
+        <div class="legal-body" id="legalPrivacidade" role="tabpanel" aria-labelledby="legalTabPrivacidade" hidden>
+          <h3>1. Quais dados coletamos</h3>
+          <ul>
+            <li>Cadastro: nome, e-mail, data de nascimento (para confirmar que você tem 18 anos ou mais) e senha (guardada de forma protegida, nunca em texto aberto).</li>
+            <li>Perfil e uso: nome de usuário, cidade que você informar, preferências do Travel DNA, publicações, fotos, comentários, curtidas, comunidades, roteiros, diários e sugestões que você enviar.</li>
+            <li>Dados técnicos básicos: informações necessárias para manter sua sessão conectada e o app funcionando.</li>
+          </ul>
+          <p>Não coletamos dados de pagamento, porque o app é gratuito.</p>
+          <h3>2. Para que usamos</h3>
+          <p>Para criar e manter sua conta, mostrar seu perfil e suas publicações para a comunidade, personalizar sugestões de destinos, permitir interações (curtir, comentar, apoiar ideias), manter a segurança do app e cumprir obrigações legais. Não vendemos seus dados pessoais.</p>
+          <h3>3. Onde os dados ficam</h3>
+          <p>Os dados são armazenados no Supabase (banco de dados e login), em servidor na região de São Paulo, e a página do app é hospedada no GitHub Pages. Esses fornecedores tratam os dados apenas para viabilizar o funcionamento do app.</p>
+          <h3>4. O que é público</h3>
+          <p>Seu nome de viajante, foto de perfil (se enviar), publicações, comentários e sugestões ficam visíveis para a comunidade. Seu e-mail e sua data de nascimento não são exibidos publicamente.</p>
+          <h3>5. Publicidade</h3>
+          <p>O Hi Nukito pode exibir publicidade e campanhas de parceiros de turismo. Isso não significa que compartilhamos seu e-mail ou seus dados de cadastro com anunciantes.</p>
+          <h3>6. Seus direitos (LGPD)</h3>
+          <p>Você pode pedir, a qualquer momento: confirmação e acesso aos seus dados, correção de dados incompletos ou desatualizados, exclusão da conta e dos dados pessoais, e informações sobre o compartilhamento. Para isso, escreva para <a href="mailto:contato@hinukito.com">contato@hinukito.com</a>. Podemos pedir uma confirmação de identidade antes de atender.</p>
+          <h3>7. Exclusão da conta</h3>
+          <p>Ao excluir sua conta, removemos seus dados pessoais e suas publicações, salvo o que precisarmos manter por obrigação legal ou segurança, pelo prazo necessário.</p>
+          <h3>8. Segurança</h3>
+          <p>Usamos login com senha protegida e regras de acesso por usuário no banco de dados. Nenhum sistema é 100% seguro: use uma senha forte e não a reutilize em outros serviços.</p>
+          <h3>9. Crianças e adolescentes</h3>
+          <p>O Hi Nukito é somente para maiores de 18 anos. Se identificarmos conta de menor de idade, ela será removida.</p>
+          <h3>10. Mudanças nesta política</h3>
+          <p>Podemos atualizar esta política. Mudanças importantes serão avisadas no app, com a nova data de atualização no topo.</p>
+        </div>
+
+        <div class="legal-foot">
+          <button class="pill-btn btn-yellow clay-2 clay-press" type="button" id="legalDone">Entendi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EXCLUIR MINHA CONTA ============ -->
+    <div class="legal-modal" id="deleteModal">
+      <div class="legal-card delete-card clay-3" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle" aria-describedby="deleteDesc">
+        <div class="legal-head">
+          <div class="legal-head-top">
+            <div style="flex:1;min-width:0">
+              <h2 id="deleteTitle" tabindex="-1">Excluir minha conta</h2>
+            </div>
+            <button class="legal-close clay-press" type="button" id="deleteClose" aria-label="Cancelar exclusão da conta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="delete-body" id="deleteDesc">
+          <div class="delete-warn">Isso apaga seu perfil, suas publicações e suas sugestões. Não tem volta.</div>
+          <p>Depois de excluir, você sai da conta na hora e, para voltar ao Hi Nukito, precisará criar uma conta nova do zero.</p>
+          <label for="deleteConfirmInput">Para confirmar, digite EXCLUIR</label>
+          <input class="delete-input" id="deleteConfirmInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EXCLUIR" aria-describedby="deleteError" />
+          <p class="delete-error" id="deleteError" role="alert"></p>
+        </div>
+        <div class="legal-foot delete-foot">
+          <button class="pill-btn btn-light clay-1 clay-press" type="button" id="deleteCancel">Cancelar</button>
+          <button class="pill-btn btn-danger clay-2 clay-press" type="button" id="deleteConfirm" disabled>Excluir minha conta</button>
+        </div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status"></div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
     <script>
       "use strict";
       var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -1934,6 +2176,56 @@
           input.focus();
         });
       });
+      /* ---------------- Termos de Uso / Política de Privacidade ---------------- */
+      var legalLastFocus = null;
+      function showLegal(which) {
+        var isTermos = which !== "privacidade";
+        $("#legalTitle").textContent = isTermos ? "Termos de Uso do Hi Nukito" : "Política de Privacidade do Hi Nukito";
+        $("#legalTermos").hidden = !isTermos;
+        $("#legalPrivacidade").hidden = isTermos;
+        $$("[data-legal-tab]").forEach(function (b) {
+          b.setAttribute("aria-selected", (b.getAttribute("data-legal-tab") === (isTermos ? "termos" : "privacidade")) ? "true" : "false");
+        });
+        var body = isTermos ? $("#legalTermos") : $("#legalPrivacidade");
+        if (body) body.scrollTop = 0;
+      }
+      function openLegal(which, opener) {
+        legalLastFocus = opener || document.activeElement;
+        showLegal(which);
+        $("#legalModal").classList.add("open");
+        $("#legalTitle").focus({ preventScroll: true });
+      }
+      function closeLegal() {
+        if (!$("#legalModal").classList.contains("open")) return;
+        $("#legalModal").classList.remove("open");
+        if (legalLastFocus && legalLastFocus.focus) legalLastFocus.focus({ preventScroll: true });
+        legalLastFocus = null;
+      }
+      $$("[data-legal-open]").forEach(function (b) {
+        b.addEventListener("click", function () { openLegal(b.getAttribute("data-legal-open"), b); });
+      });
+      $$("[data-legal-tab]").forEach(function (b) {
+        b.addEventListener("click", function () { showLegal(b.getAttribute("data-legal-tab")); });
+      });
+      $("#legalClose").addEventListener("click", closeLegal);
+      $("#legalDone").addEventListener("click", closeLegal);
+      $("#legalModal").addEventListener("click", function (e) { if (e.target === this) closeLegal(); });
+      document.addEventListener("keydown", function (e) {
+        if (!$("#legalModal").classList.contains("open")) return;
+        if (e.key === "Escape") { closeLegal(); return; }
+        if (e.key !== "Tab") return;
+        var focusables = $$("#legalModal button, #legalModal a[href]").filter(function (el) {
+          return !el.closest("[hidden]") && el.offsetParent !== null;
+        });
+        if (!focusables.length) return;
+        var first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === $("#legalTitle"))) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      });
+
       function authError(input, msg) {
         var err = document.getElementById(input.id + "Err");
         if (err) { err.textContent = msg || ""; err.classList.toggle("show", !!msg); }
@@ -2142,6 +2434,97 @@
             setSubmitBusy(b, false);
           }
         });
+      });
+      /* ---------------- Excluir minha conta ---------------- */
+      var deleteLastFocus = null, deletingAccount = false;
+      function deleteError(msg) {
+        var el = $("#deleteError");
+        el.textContent = msg || "";
+        el.classList.toggle("show", !!msg);
+      }
+      function syncDeleteConfirm() {
+        $("#deleteConfirm").disabled = deletingAccount ||
+          $("#deleteConfirmInput").value.trim().toUpperCase() !== "EXCLUIR";
+      }
+      function openDeleteAccount(opener) {
+        deleteLastFocus = opener || document.activeElement;
+        deletingAccount = false;
+        $("#deleteConfirmInput").value = "";
+        $("#deleteConfirmInput").disabled = false;
+        $("#deleteCancel").disabled = false;
+        $("#deleteClose").disabled = false;
+        deleteError("");
+        syncDeleteConfirm();
+        $("#deleteModal").classList.add("open");
+        $("#deleteConfirmInput").focus({ preventScroll: true });
+      }
+      function closeDeleteAccount() {
+        if (deletingAccount) return;
+        if (!$("#deleteModal").classList.contains("open")) return;
+        $("#deleteModal").classList.remove("open");
+        $("#deleteConfirmInput").value = "";
+        deleteError("");
+        if (deleteLastFocus && deleteLastFocus.focus) deleteLastFocus.focus({ preventScroll: true });
+        deleteLastFocus = null;
+      }
+      $("#btnDeleteAccount").addEventListener("click", function () { openDeleteAccount(this); });
+      $("#deleteCancel").addEventListener("click", closeDeleteAccount);
+      $("#deleteClose").addEventListener("click", closeDeleteAccount);
+      $("#deleteModal").addEventListener("click", function (e) { if (e.target === this) closeDeleteAccount(); });
+      $("#deleteConfirmInput").addEventListener("input", function () { deleteError(""); syncDeleteConfirm(); });
+      $("#deleteConfirmInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !$("#deleteConfirm").disabled) $("#deleteConfirm").click();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!$("#deleteModal").classList.contains("open")) return;
+        if (e.key === "Escape") { closeDeleteAccount(); return; }
+        if (e.key !== "Tab") return;
+        var focusables = $$("#deleteModal button, #deleteModal input").filter(function (el) {
+          return !el.disabled && el.offsetParent !== null;
+        });
+        if (!focusables.length) return;
+        var first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+      $("#deleteConfirm").addEventListener("click", async function () {
+        if (deletingAccount) return;
+        if ($("#deleteConfirmInput").value.trim().toUpperCase() !== "EXCLUIR") {
+          deleteError("Digite EXCLUIR para confirmar a exclusão da conta.");
+          $("#deleteConfirmInput").focus();
+          return;
+        }
+        if (!sb || !currentUser) {
+          deleteError("Você precisa estar na sua conta para excluí-la. Entre com seu e-mail e senha e tente de novo.");
+          return;
+        }
+        var btn = this;
+        deletingAccount = true;
+        syncDeleteConfirm();
+        $("#deleteConfirmInput").disabled = true;
+        $("#deleteCancel").disabled = true;
+        $("#deleteClose").disabled = true;
+        deleteError("");
+        setSubmitBusy(btn, true, "Excluindo sua conta…");
+        try {
+          var res = await sb.rpc("delete_own_account");
+          if (res.error) throw res.error;
+          try { await sb.auth.signOut(); } catch (e) { /* a conta já foi excluída; a sessão cai junto */ }
+          deletingAccount = false;
+          setSubmitBusy(btn, false);
+          $("#deleteModal").classList.remove("open");
+          $("#deleteConfirmInput").value = "";
+          deleteLastFocus = null;
+          handleSignedOut("Sua conta foi excluída. Obrigado por viajar com o Hi Nukito!");
+        } catch (err) {
+          deletingAccount = false;
+          setSubmitBusy(btn, false);
+          $("#deleteConfirmInput").disabled = false;
+          $("#deleteCancel").disabled = false;
+          $("#deleteClose").disabled = false;
+          syncDeleteConfirm();
+          deleteError("Não consegui excluir sua conta agora: " + friendlyError(err));
+        }
       });
       $("#signupForm").addEventListener("submit", async function (ev) {
         ev.preventDefault();
