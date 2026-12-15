@@ -1015,14 +1015,6 @@
         <div class="auth-sheet clay-2">
           <!-- Opções de acesso -->
           <section class="auth-step" id="authAccess" aria-label="Opções de acesso">
-            <button class="auth-btn clay-1 clay-press" type="button" data-provider="Google">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>
-              Continuar com Google
-            </button>
-            <button class="auth-btn clay-1 clay-press" type="button" data-provider="Apple">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.718 1.34.104 2.715-.688 3.559-1.706"/></svg>
-              Continuar com Apple
-            </button>
             <button class="auth-btn clay-1 clay-press" type="button" data-auth-go="login">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               Entrar com e-mail
@@ -1930,13 +1922,6 @@
           if (step === "login" && $("#suEmail").value.trim() && !$("#liEmail").value.trim()) $("#liEmail").value = $("#suEmail").value.trim();
           if (step === "signup" && $("#liEmail").value.trim() && !$("#suEmail").value.trim()) $("#suEmail").value = $("#liEmail").value.trim();
           showAuth(step);
-        });
-      });
-      $$("[data-provider]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var msg = $("#authAccessMsg");
-          msg.textContent = "O acesso com " + b.getAttribute("data-provider") + " ainda não está ligado. Por enquanto, entre ou crie sua conta com e-mail — leva menos de um minuto.";
-          msg.classList.add("show");
         });
       });
       $$("[data-pw-toggle]").forEach(function (b) {
