@@ -952,6 +952,24 @@
       .idea-item h3 { margin: 10px 0 0; font-size: 18px; }
       .idea-item p { margin: 5px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--dim); font-weight: 600; white-space: pre-wrap; }
       .idea-item .meta { margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--dim); }
+      .idea-item .status {
+        display: inline-flex; align-items: center; gap: 6px; margin-left: 8px;
+        background: var(--yellow-soft); color: var(--navy);
+        border-radius: 999px; padding: 4px 12px;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 12.5px;
+      }
+      .idea-item .meta .idea-support { margin-left: auto; }
+      .idea-item .meta .idea-support[disabled] { opacity: .7; cursor: default; }
+      button[disabled] { opacity: .65; cursor: wait; }
+      .btn-logout {
+        width: 100%; border: 0; margin-top: 10px;
+        background: rgba(255,255,255,.45); color: var(--navy);
+        border-radius: 999px; padding: 11px 18px; min-height: 44px;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 15px;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .btn-logout svg { width: 19px; height: 19px; flex: none; }
+      .logout-row { margin-top: 12px; }
 
       /* ---------- Partners ---------- */
       .cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
@@ -1081,7 +1099,8 @@
                 Criar conta gratuita
               </button>
             </form>
-            <p class="auth-terms">Ao criar sua conta, você confirma ter 18 anos ou mais e aceita os Termos de Uso e a Política de Privacidade do Hi Nukito.<br />Nesta versão pública, o cadastro vale durante a visita; as contas definitivas entram com a conexão ao Supabase.</p>
+            <p class="auth-msg" id="authSignupMsg" role="status"></p>
+            <p class="auth-terms">Ao criar sua conta, você confirma ter 18 anos ou mais e aceita os Termos de Uso e a Política de Privacidade do Hi Nukito.<br />Sua conta fica salva: entre com o mesmo e-mail e senha em qualquer aparelho.</p>
             <p class="auth-switch">Já tem uma conta? <button class="auth-link" type="button" data-auth-go="login">Entrar</button></p>
           </section>
 
@@ -1124,7 +1143,7 @@
               </button>
             </form>
             <p class="auth-msg" id="authLoginMsg" role="status"></p>
-            <p class="auth-terms">Nesta versão pública, o acesso vale durante a visita; as contas definitivas entram com a conexão ao Supabase.</p>
+            <p class="auth-terms">Use o e-mail e a senha do seu cadastro. Você continua conectado neste aparelho até sair da conta.</p>
             <p class="auth-switch">Ainda não tem conta? <button class="auth-link" type="button" data-auth-go="signup">Criar uma conta gratuita</button></p>
           </section>
 
@@ -1183,7 +1202,11 @@
           <span class="avatar" id="sideAvatar" style="width:42px;height:42px;background:var(--navy);color:var(--yellow);font-size:16px">N</span>
           <span><span class="nm" id="sideName">Novo viajante</span><br /><span class="hd" id="sideHandle">@novo.viajante</span></span>
         </button>
-        <p class="demo-note">Conta nova, tudo zerado: explore, siga viajantes e publique sua primeira jornada.</p>
+        <button class="btn-logout clay-press" type="button" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          Sair da conta
+        </button>
+        <p class="demo-note">Explore, siga viajantes e publique sua primeira jornada.</p>
       </aside>
 
       <!-- Main column -->
@@ -1224,7 +1247,7 @@
             </div>
             <div class="photo-grid" id="photoGrid" role="group" aria-label="Escolher foto de destino"></div>
             <div class="photo-preview clay-1" id="photoPreview"><img id="photoPreviewImg" alt="Prévia da foto escolhida para o post" /></div>
-            <p class="hint">Envie uma foto sua da viagem (JPG, PNG ou WebP, até 6 MB) ou escolha uma foto de destino.</p>
+            <p class="hint">Envie uma foto sua da viagem (JPG, PNG ou WebP, até 6 MB) ou escolha uma foto de destino. O texto e o local da jornada ficam salvos na sua conta; a foto aparece nesta visita.</p>
             <div class="publish-row">
               <button class="pill-btn btn-yellow clay-2 clay-press" id="btnPublish" type="button" style="padding:12px 26px;font-size:16px">Publicar jornada</button>
             </div>
@@ -1431,6 +1454,12 @@
                 <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="profileLoc">Adicione sua cidade</span></p>
                 <p class="counts">Seguindo: <span id="countFollowing" style="margin:0;color:inherit">0</span> <span>|</span> Seguidores: 0</p>
                 <span class="points-chip clay-1"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span id="profilePoints">0 NukitoPoints · Viajante Nível 1</span></span>
+                <div class="logout-row">
+                  <button class="pill-btn btn-light clay-1 clay-press" type="button" data-logout style="color:var(--danger)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                    Sair da conta
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1462,7 +1491,7 @@
                 </div>
                 <div style="margin-bottom:20px">
                   <label class="flabel" for="pfAccountEmail">E-mail da conta</label>
-                  <input class="field clay-inset" id="pfAccountEmail" type="email" value="" placeholder="voce@exemplo.com" autocomplete="email" />
+                  <input class="field clay-inset" id="pfAccountEmail" type="email" value="" placeholder="voce@exemplo.com" autocomplete="email" readonly />
                   <p class="note">É o e-mail do seu cadastro, usado para entrar no Hi Nukito. Ele não aparece no seu perfil público.</p>
                 </div>
 
@@ -1472,7 +1501,7 @@
                     <span class="avatar clay-1" id="editorAvatar" style="width:56px;height:56px;background:#17243A;font-size:21px">N</span>
                     <button class="pill-btn clay-1 clay-press" type="button" id="btnEditorAvatar" style="background:#17243A;color:#fff">Adicionar minha foto</button>
                     <button class="pill-btn btn-light clay-1 clay-press" type="button" id="btnRemoveAvatar" style="display:none;color:var(--danger)">Remover foto</button>
-                    <span class="note" style="margin:0">JPG, PNG ou WebP, até 6 MB. Sem foto, aparecem suas iniciais.</span>
+                    <span class="note" style="margin:0">JPG, PNG ou WebP, até 6 MB. Sem foto, aparecem suas iniciais. A foto vale nesta visita.</span>
                   </div>
                 </fieldset>
 
@@ -1481,7 +1510,7 @@
                   <div class="cover-thumbs" id="coverThumbs"></div>
                   <div class="rowflex" style="margin-top:10px">
                     <button class="pill-btn btn-yellow clay-1 clay-press" type="button" id="btnUploadCover">Enviar minha foto de capa</button>
-                    <span class="note" style="margin:0">Escolha um destino ou envie uma foto sua para ser a capa do perfil.</span>
+                    <span class="note" style="margin:0">Escolha um destino ou envie uma foto sua para ser a capa do perfil nesta visita.</span>
                   </div>
                 </fieldset>
 
@@ -1674,31 +1703,18 @@
             <label class="flabel" for="ideaDesc">Conte mais</label>
             <textarea class="field clay-inset" id="ideaDesc" placeholder="Como você imagina essa ideia funcionando? Quanto mais detalhes, melhor a gente entende." style="min-height:110px" maxlength="1500" required></textarea>
 
-            <div class="form-grid">
-              <div>
-                <label class="flabel" for="ideaName" style="margin-top:0">Seu nome (opcional)</label>
-                <input class="field clay-inset" id="ideaName" placeholder="Como podemos te chamar?" autocomplete="name" />
-              </div>
-              <div>
-                <label class="flabel" for="ideaEmail" style="margin-top:0">Seu e-mail (opcional)</label>
-                <input class="field clay-inset" id="ideaEmail" type="email" placeholder="voce@exemplo.com" autocomplete="email" />
-              </div>
-            </div>
-            <p class="note">Deixe seu e-mail se quiser que a equipe responda sobre a sua sugestão.</p>
-
             <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
               <button class="pill-btn btn-yellow clay-2 clay-press" type="submit" style="padding:12px 26px;font-size:16px">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                 Enviar sugestão
               </button>
-              <button class="pill-btn btn-light clay-1 clay-press" type="button" id="btnCopyIdea">Copiar texto</button>
             </div>
-            <p class="note">O envio abre seu e-mail com a sugestão já escrita para a equipe do Hi Nukito — é só conferir e confirmar o envio.</p>
+            <p class="note">Sua sugestão fica salva no mural abaixo, com o seu nome de viajante, para a comunidade apoiar.</p>
           </form>
 
           <div class="panel clay-2" style="margin-top:20px">
             <h2 class="title" style="font-size:21px">Mural de ideias</h2>
-            <p class="muted" style="margin:4px 0 0;font-weight:600;font-size:14px">As sugestões que você enviar aparecem aqui durante a sua visita.</p>
+            <p class="muted" style="margin:4px 0 0;font-weight:600;font-size:14px">Ideias da comunidade, da mais recente para a mais antiga. Apoie as que você quer ver no app.</p>
             <div id="ideaList" style="margin-top:8px"></div>
           </div>
         </section>
@@ -1762,6 +1778,7 @@
     </div>
 
     <div class="toast" id="toast" role="status"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <script>
       "use strict";
       var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -1786,12 +1803,104 @@
         clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
       }
 
+      /* ---------------- Supabase: contas e dados reais ---------------- */
+      var SUPABASE_URL = "https://ostrtxoeztvljggfvkjh.supabase.co";
+      var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zdHJ0eG9lenR2bGpnZ2Z2a2poIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMzQ0NTUsImV4cCI6MjExMjkxMDQ1NX0.4t0E4HrXyHUldQFqGj0hsKigUfVQgTdYqR07d9rj1mA";
+      var sb = (window.supabase && window.supabase.createClient)
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+          })
+        : null;
+      var currentUser = null;      /* usuário do Supabase Auth */
+      var currentProfile = null;   /* linha da tabela profiles */
+      var applyingSessionFor = null, applySessionPromise = null, pendingWelcomeMsg = null;
+      var supportedIdeas = {};     /* apoios dados nesta visita */
+
+      function friendlyError(err) {
+        var m = (err && err.message) ? String(err.message) : "";
+        if (/invalid login credentials/i.test(m)) return "E-mail ou senha não conferem. Confira os dois e tente de novo.";
+        if (/user already registered|already been registered/i.test(m)) return "Este e-mail já tem conta no Hi Nukito. Toque em Entrar e use sua senha.";
+        if (/password should be at least/i.test(m)) return "A senha precisa de pelo menos 8 caracteres.";
+        if (/email not confirmed/i.test(m)) return "Confirme seu e-mail pelo link que enviamos e depois entre com sua senha.";
+        if (/rate limit|too many requests/i.test(m)) return "Muitas tentativas em pouco tempo. Aguarde um minutinho e tente de novo.";
+        if (/invalid email|unable to validate email/i.test(m)) return "Confira o e-mail: ele precisa ser como voce@exemplo.com.";
+        if (/row-level security|permission denied/i.test(m)) return "Sua sessão não tem permissão para isso. Saia da conta, entre de novo e tente outra vez.";
+        if (/failed to fetch|network|load failed/i.test(m)) return "Sem conexão com o servidor agora. Confira sua internet e tente de novo.";
+        return m || "Algo não deu certo agora. Tente de novo em instantes.";
+      }
+      function showAuthMsg(id, msg) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = msg || "";
+        el.classList.toggle("show", !!msg);
+      }
+      function setSubmitBusy(btn, busy, busyLabel) {
+        if (!btn) return;
+        if (busy) {
+          if (!btn.dataset.label) btn.dataset.label = btn.innerHTML;
+          btn.disabled = true;
+          btn.textContent = busyLabel || "Aguarde…";
+        } else {
+          btn.disabled = false;
+          if (btn.dataset.label) { btn.innerHTML = btn.dataset.label; delete btn.dataset.label; }
+        }
+      }
+      function initialsFromName(name) {
+        var parts = String(name || "Viajante").trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return "V";
+        return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+      }
+      var AUTHOR_COLORS = ["#c2571b", "#b03a5b", "#7a4f9e", "#1f6f8b", "#a8641c", "#2e7d4f", "#5b6ab0", "#8b5e1f"];
+      function colorForId(id) {
+        var str = String(id || ""), h = 0;
+        for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+        return AUTHOR_COLORS[h % AUTHOR_COLORS.length];
+      }
+      function relativeWhen(iso) {
+        if (!iso) return "agora";
+        var t = new Date(iso).getTime();
+        if (isNaN(t)) return "agora";
+        var diff = Math.max(0, Date.now() - t), min = Math.floor(diff / 60000);
+        if (min < 1) return "agora";
+        if (min < 60) return "há " + min + (min === 1 ? " minuto" : " minutos");
+        var h = Math.floor(min / 60);
+        if (h < 24) return "há " + h + (h === 1 ? " hora" : " horas");
+        var d = Math.floor(h / 24);
+        if (d < 30) return "há " + d + (d === 1 ? " dia" : " dias");
+        return new Date(t).toLocaleDateString("pt-BR");
+      }
+      function byNewest(a, b) {
+        var ta = a.created_at ? new Date(a.created_at).getTime() : 0;
+        var tb = b.created_at ? new Date(b.created_at).getTime() : 0;
+        return tb - ta;
+      }
+      /* nomes dos autores a partir da tabela profiles */
+      async function fetchAuthors(rows) {
+        var ids = [];
+        (rows || []).forEach(function (r) {
+          if (r.user_id && ids.indexOf(r.user_id) < 0) ids.push(r.user_id);
+        });
+        if (!sb || !ids.length) return {};
+        try {
+          var res = await sb.from("profiles").select("id,name,username,city").in("id", ids);
+          var map = {};
+          (res.data || []).forEach(function (pr) { map[pr.id] = pr; });
+          return map;
+        } catch (e) { return {}; }
+      }
+
       /* ---------------- Conta nova: estado zerado ---------------- */
       var points = 0, followingCount = 0, messagesSent = 0, inboxFilter = "all";
-      function addPoints(n) {
-        points += n;
+      function setPoints(n) {
+        points = Math.max(0, n || 0);
         var sp = $("#sidePoints"); if (sp) sp.textContent = points + " NukitoPoints";
         var pp = $("#profilePoints"); if (pp) pp.textContent = points + " NukitoPoints · Viajante Nível " + (1 + Math.floor(points / 50));
+      }
+      function addPoints(n) {
+        setPoints(points + n);
+        if (sb && currentUser) {
+          sb.from("profiles").update({ points: points }).eq("id", currentUser.id).then(function () {});
+        }
       }
       function notify(kind, title, preview) {
         INBOX.unshift({ kind: kind, title: title, preview: preview, when: "agora", unread: true, initials: "HN", color: "#17243A" });
@@ -1826,7 +1935,7 @@
       $$("[data-provider]").forEach(function (b) {
         b.addEventListener("click", function () {
           var msg = $("#authAccessMsg");
-          msg.textContent = "O acesso com " + b.getAttribute("data-provider") + " entra junto com as contas definitivas, na conexão com o Supabase. Por enquanto, crie sua conta com e-mail — leva menos de um minuto.";
+          msg.textContent = "O acesso com " + b.getAttribute("data-provider") + " ainda não está ligado. Por enquanto, entre ou crie sua conta com e-mail — leva menos de um minuto.";
           msg.classList.add("show");
         });
       });
@@ -1876,28 +1985,180 @@
         var h = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, ".").replace(/^\.+|\.+$/g, "");
         return "@" + (h || "novo.viajante");
       }
-      function enterApp(name, email, birthdate, msg) {
-        /* conta nova zerada, já com nome e e-mail do cadastro (só nesta visita) */
-        if (typeof profile !== "undefined" && profile) {
-          if (name) { profile.name = name; profile.handle = handleFromName(name); }
-          if (email) profile.email = email;
-          if (birthdate) profile.birthdate = birthdate;
-          $("#profileName").textContent = displayName();
-          $("#sideName").textContent = displayName();
-          $("#profileHandle").textContent = profile.handle;
-          $("#sideHandle").textContent = profile.handle;
-          $("#composerGreeting").textContent = "Olá, " + displayName().split(/\s+/)[0] + "!";
-          var pfName = $("#pfName"); if (pfName) pfName.value = profile.name;
-          var pfEmail = $("#pfAccountEmail"); if (pfEmail) pfEmail.value = profile.email || "";
-          $$("#initialSwatches .swatch").forEach(function (sw) { sw.textContent = initialsOf(); });
-          syncAvatars();
+      /* Volta tudo ao estado de conta nova (pontos, perfil, jornadas próprias) */
+      function resetAccountState() {
+        currentProfile = null;
+        supportedIdeas = {};
+        setPoints(0);
+        followingCount = 0; messagesSent = 0;
+        var cf = $("#countFollowing"); if (cf) cf.textContent = "0";
+        if (typeof POSTS !== "undefined") POSTS = POSTS.filter(function (x) { return !x.remote; });
+        if (typeof MY_IDEAS !== "undefined") { MY_IDEAS = []; ideasState = "idle"; }
+        if (typeof BADGES !== "undefined") {
+          BADGES.forEach(function (b) { b.earned = false; delete b.when; });
+          renderBadges();
         }
-        ["suPassword", "suPassword2", "liPassword"].forEach(function (id) { document.getElementById(id).value = ""; });
-        $("#welcome").classList.add("hidden");
-        window.scrollTo({ top: 0 });
-        toast(msg);
+        if (typeof INBOX !== "undefined") { INBOX.length = 0; renderInbox(inboxFilter); }
+        if (typeof STORIES !== "undefined" && STORIES[0]) {
+          delete STORIES[0].img; STORIES[0].sub = "";
+          renderStories();
+        }
+        if (typeof profile !== "undefined" && profile) {
+          profile.accent = "#17243A"; profile.frame = "amarela"; profile.initialColor = "#17243A";
+          profile.avatarImg = null; profile.coverKey = "kyoto"; profile.coverImg = null;
+          profile.name = ""; profile.handle = "@novo.viajante"; profile.bio = "";
+          profile.loc = ""; profile.email = ""; profile.birthdate = "";
+          var cover = $("#profileCover");
+          if (cover) { cover.src = IMAGES.kyoto; cover.alt = "Capa do perfil: Kyoto, Japão"; }
+        }
+        if (typeof renderFeed === "function") renderFeed();
+        if (typeof renderProfilePosts === "function") renderProfilePosts();
+        if (typeof renderIdeas === "function") renderIdeas();
       }
-      $("#signupForm").addEventListener("submit", function (ev) {
+      function applyProfileToUI() {
+        if (typeof profile === "undefined" || !profile) return;
+        var meta = (currentUser && currentUser.user_metadata) || {};
+        var row = currentProfile || {};
+        profile.name = row.name || meta.name || "";
+        profile.handle = row.username
+          ? "@" + String(row.username).replace(/^@/, "")
+          : (meta.username ? "@" + String(meta.username).replace(/^@/, "") : handleFromName(profile.name || "novo viajante"));
+        profile.email = (currentUser && currentUser.email) || "";
+        profile.birthdate = row.birthdate || meta.birthdate || "";
+        profile.loc = row.city || meta.city || "";
+        profile.bio = meta.bio || "";
+        setPoints(row.points || 0);
+        $("#profileName").textContent = displayName();
+        $("#sideName").textContent = displayName();
+        $("#profileHandle").textContent = profile.handle;
+        $("#sideHandle").textContent = profile.handle;
+        $("#profileLoc").textContent = profile.loc || "Adicione sua cidade";
+        $("#profileBio").textContent = profile.bio || "Conte quem você é como viajante — toque em Editar Perfil.";
+        $("#composerGreeting").textContent = "Olá, " + displayName().split(/\s+/)[0] + "!";
+        var pfName = $("#pfName"); if (pfName) pfName.value = profile.name;
+        var pfLoc = $("#pfLoc"); if (pfLoc) pfLoc.value = profile.loc;
+        var pfBio = $("#pfBio"); if (pfBio) pfBio.value = profile.bio;
+        var pfEmail = $("#pfAccountEmail"); if (pfEmail) pfEmail.value = profile.email || "";
+        $$("#initialSwatches .swatch").forEach(function (sw) { sw.textContent = initialsOf(); });
+        syncAvatars();
+        applyAccent();
+      }
+      function fallbackProfile(user) {
+        var meta = user.user_metadata || {};
+        var name = meta.name || String(user.email || "viajante").split("@")[0].split(/[._-]+/).filter(Boolean)
+          .map(function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }).join(" ");
+        return {
+          id: user.id, name: name,
+          username: meta.username || handleFromName(name).slice(1),
+          birthdate: meta.birthdate || null, city: meta.city || null, points: 0
+        };
+      }
+      /* perfil da tabela profiles (criado pelo trigger a partir do cadastro) */
+      async function fetchProfile(user) {
+        var res = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+        if (!res.error && res.data) return res.data;
+        /* o trigger pode demorar um instante logo após o cadastro */
+        await new Promise(function (r) { setTimeout(r, 700); });
+        res = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+        if (!res.error && res.data) return res.data;
+        /* conta antiga sem linha em profiles: cria a partir dos metadados */
+        var fb = fallbackProfile(user);
+        try {
+          var ins = await sb.from("profiles").insert({
+            id: fb.id, name: fb.name, username: fb.username,
+            birthdate: fb.birthdate, city: fb.city
+          }).select().single();
+          if (!ins.error && ins.data) return ins.data;
+        } catch (e) { /* segue com os dados do cadastro */ }
+        return fb;
+      }
+      function fillWelcome(msg) {
+        return String(msg || "").replace("{name}", displayName().split(/\s+/)[0]);
+      }
+      async function applySession(user, welcomeMsg) {
+        if (!user) return;
+        if (currentUser && currentUser.id === user.id && currentProfile) {
+          $("#welcome").classList.add("hidden");
+          if (welcomeMsg) toast(fillWelcome(welcomeMsg));
+          return;
+        }
+        if (applyingSessionFor === user.id && applySessionPromise) {
+          if (welcomeMsg) pendingWelcomeMsg = welcomeMsg;
+          await applySessionPromise;
+          if (welcomeMsg && pendingWelcomeMsg === welcomeMsg) {
+            pendingWelcomeMsg = null;
+            toast(fillWelcome(welcomeMsg));
+          }
+          return;
+        }
+        applyingSessionFor = user.id;
+        applySessionPromise = (async function () {
+          if (!currentUser || currentUser.id !== user.id) resetAccountState();
+          currentUser = user;
+          try { currentProfile = await fetchProfile(user); }
+          catch (e) { currentProfile = fallbackProfile(user); }
+          applyProfileToUI();
+          ["suPassword", "suPassword2", "liPassword"].forEach(function (id) {
+            var el = document.getElementById(id); if (el) el.value = "";
+          });
+          $("#welcome").classList.add("hidden");
+          window.scrollTo({ top: 0 });
+          loadRemotePosts();
+          loadSuggestions();
+        })();
+        try {
+          await applySessionPromise;
+          var msg = welcomeMsg || pendingWelcomeMsg;
+          pendingWelcomeMsg = null;
+          if (msg) toast(fillWelcome(msg));
+        } finally {
+          applyingSessionFor = null;
+          applySessionPromise = null;
+        }
+      }
+      function handleSignedOut(msg) {
+        currentUser = null;
+        resetAccountState();
+        applyProfileToUI();
+        showAuth("access");
+        $("#welcome").classList.remove("hidden");
+        if (typeof go === "function") go("feed");
+        window.scrollTo({ top: 0 });
+        if (msg) toast(msg);
+      }
+      function initAuth() {
+        if (!sb) {
+          showAuthMsg("authAccessMsg", "Não consegui carregar a conexão de contas. Recarregue a página para entrar.");
+          return;
+        }
+        sb.auth.onAuthStateChange(function (event, session) {
+          if (session && session.user) {
+            applySession(session.user, event === "INITIAL_SESSION" ? "Bem-vindo(a) de volta, {name}!" : null);
+          } else if (event === "SIGNED_OUT") {
+            handleSignedOut(null);
+          }
+        });
+        sb.auth.getSession().then(function (res) {
+          var session = res && res.data && res.data.session;
+          if (session && session.user) applySession(session.user, "Bem-vindo(a) de volta, {name}!");
+        });
+      }
+      $$("[data-logout]").forEach(function (b) {
+        b.addEventListener("click", async function () {
+          if (!sb) { handleSignedOut(null); return; }
+          setSubmitBusy(b, true, "Saindo…");
+          try {
+            var res = await sb.auth.signOut();
+            if (res.error) throw res.error;
+            handleSignedOut("Você saiu da conta. Até a próxima jornada!");
+          } catch (err) {
+            toast("Não consegui sair agora: " + friendlyError(err));
+          } finally {
+            setSubmitBusy(b, false);
+          }
+        });
+      });
+      $("#signupForm").addEventListener("submit", async function (ev) {
         ev.preventDefault();
         var name = $("#suName"), email = $("#suEmail"), birth = $("#suBirth"),
             pw = $("#suPassword"), pw2 = $("#suPassword2");
@@ -1912,28 +2173,79 @@
         for (var i = 0; i < checks.length; i++) {
           if (!checks[i]) { fields[i].focus(); fields[i].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
         }
-        var first = name.value.trim().split(/\s+/)[0];
-        enterApp(name.value.trim(), email.value.trim(), birth.value,
-          "Conta criada! Bem-vindo(a) ao Hi Nukito, " + first + "!");
+        if (!sb) { showAuthMsg("authSignupMsg", "Não consegui carregar a conexão de contas. Recarregue a página e tente de novo."); return; }
+        var btn = ev.target.querySelector(".auth-submit");
+        var nameVal = name.value.trim(), emailVal = email.value.trim();
+        setSubmitBusy(btn, true, "Criando sua conta…");
+        showAuthMsg("authSignupMsg", "");
+        try {
+          var res = await sb.auth.signUp({
+            email: emailVal,
+            password: pw.value,
+            options: { data: {
+              name: nameVal,
+              username: handleFromName(nameVal).slice(1),
+              birthdate: birth.value,
+              city: ""
+            } }
+          });
+          if (res.error) throw res.error;
+          var user = res.data && res.data.user;
+          if (user && user.identities && user.identities.length === 0) {
+            $("#liEmail").value = emailVal;
+            showAuth("login");
+            showAuthMsg("authLoginMsg", "Este e-mail já tem conta no Hi Nukito. Entre com sua senha para continuar.");
+            return;
+          }
+          if (res.data && res.data.session && user) {
+            await applySession(user, "Conta criada! Bem-vindo(a) ao Hi Nukito, {name}!");
+          } else {
+            $("#liEmail").value = emailVal;
+            showAuth("login");
+            showAuthMsg("authLoginMsg", "Conta criada! Enviamos um e-mail de confirmação para " + emailVal + ". Confirme e depois entre com sua senha.");
+          }
+        } catch (err) {
+          showAuthMsg("authSignupMsg", friendlyError(err));
+        } finally {
+          setSubmitBusy(btn, false);
+        }
       });
-      $("#loginForm").addEventListener("submit", function (ev) {
+      $("#loginForm").addEventListener("submit", async function (ev) {
         ev.preventDefault();
         var email = $("#liEmail"), pw = $("#liPassword");
         var okEmail = checkEmail(email);
         var okPw = authError(pw, pw.value ? "" : "Informe sua senha.");
         if (!okEmail) { email.focus(); return; }
         if (!okPw) { pw.focus(); return; }
-        var known = (typeof profile !== "undefined" && profile && profile.email === email.value.trim() && profile.name) ? profile.name : "";
-        var derived = known || email.value.trim().split("@")[0].split(/[._-]+/).filter(Boolean)
-          .map(function (p) { return p.charAt(0).toUpperCase() + p.slice(1); }).join(" ");
-        enterApp(derived, email.value.trim(), "", "Bem-vindo(a) de volta, " + derived.split(/\s+/)[0] + "!");
+        if (!sb) { showAuthMsg("authLoginMsg", "Não consegui carregar a conexão de contas. Recarregue a página e tente de novo."); return; }
+        var btn = ev.target.querySelector(".auth-submit");
+        setSubmitBusy(btn, true, "Entrando…");
+        showAuthMsg("authLoginMsg", "");
+        try {
+          var res = await sb.auth.signInWithPassword({ email: email.value.trim(), password: pw.value });
+          if (res.error) throw res.error;
+          await applySession(res.data.user, "Bem-vindo(a) de volta, {name}!");
+        } catch (err) {
+          showAuthMsg("authLoginMsg", friendlyError(err));
+        } finally {
+          setSubmitBusy(btn, false);
+        }
       });
-      $("#btnForgot").addEventListener("click", function () {
+      $("#btnForgot").addEventListener("click", async function () {
         var email = $("#liEmail");
         if (!checkEmail(email)) { email.focus(); return; }
-        var msg = $("#authLoginMsg");
-        msg.textContent = "Quando as contas definitivas estiverem ligadas (Supabase), enviaremos o link de recuperação para " + email.value.trim() + ". Nesta versão pública, entre com seu e-mail e senha para continuar a visita.";
-        msg.classList.add("show");
+        if (!sb) { showAuthMsg("authLoginMsg", "Não consegui carregar a conexão de contas. Recarregue a página e tente de novo."); return; }
+        var btn = this;
+        setSubmitBusy(btn, true, "Enviando…");
+        try {
+          var res = await sb.auth.resetPasswordForEmail(email.value.trim());
+          if (res.error) throw res.error;
+          showAuthMsg("authLoginMsg", "Se houver uma conta com " + email.value.trim() + ", enviamos o link de recuperação de senha para esse e-mail.");
+        } catch (err) {
+          showAuthMsg("authLoginMsg", friendlyError(err));
+        } finally {
+          setSubmitBusy(btn, false);
+        }
       });
 
       /* ---------------- Navigation ---------------- */
@@ -1946,10 +2258,7 @@
             b.classList.toggle("active", b.getAttribute("data-go") === view);
           }
         });
-        if (view === "suggestions" && typeof profile !== "undefined" && profile) {
-          if (profile.name && !$("#ideaName").value.trim()) $("#ideaName").value = profile.name;
-          if (profile.email && !$("#ideaEmail").value.trim()) $("#ideaEmail").value = profile.email;
-        }
+        if (view === "suggestions") loadSuggestions();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       document.addEventListener("click", function (e) {
@@ -2044,11 +2353,13 @@
         var img = p.img ? '<div class="photo clay-1"><img src="' + (IMAGES[p.img] || p.img) + '" alt="' + esc(p.location || "Foto da jornada") + '" loading="lazy" /></div>' : "";
         var comments = p.comments.map(function (c) { return "<p><b>" + esc(c.who) + ":</b> " + esc(c.text) + "</p>"; }).join("") +
           '<form class="comment-form"><input placeholder="Escreva um comentário..." aria-label="Escreva um comentário" /><button class="pill-btn btn-dark clay-1 clay-press" type="submit" style="padding:8px 16px;min-height:38px;font-size:14px">Enviar</button></form>';
+        var titleHTML = (p.title && p.title !== p.body && String(p.body || "").indexOf(p.title) !== 0)
+          ? '<p class="body" style="font-weight:800;margin-bottom:2px">' + esc(p.title) + "</p>" : "";
         return '<article class="post clay-2" data-post="' + p.id + '">' +
           '<div class="post-head">' + avatarHTML(p, 46) +
           '<div class="who"><div class="name">' + esc(p.name) + '</div><div class="meta">' + meta + '</div></div>' +
           '<div class="when">' + esc(p.when) + "</div></div>" +
-          '<p class="body">' + esc(p.body) + "</p>" + img +
+          titleHTML + '<p class="body">' + esc(p.body) + "</p>" + img +
           '<div class="post-actions">' +
           '<button type="button" class="act-like clay-1 clay-press' + (p.liked ? " liked" : "") + '">' + ICON_HEART + "Curtir · " + fmt(p.likes) + "</button>" +
           '<button type="button" class="act-comment clay-1 clay-press">' + ICON_COMMENT + "Comentar · " + p.comments.length + "</button>" +
@@ -2153,23 +2464,75 @@
         $$("#photoGrid button").forEach(function (x) { x.classList.remove("sel"); });
         var pv = $("#photoPreview"); pv.style.display = "block"; $("#photoPreviewImg").src = selectedPhoto;
       });
-      $("#btnPublish").addEventListener("click", function () {
+      /* jornada da tabela posts no formato do feed */
+      function mapRemotePost(row, author, localImg) {
+        var mine = !!(currentUser && row.user_id === currentUser.id);
+        var name = (author && author.name) || (mine ? displayName() : "Viajante Hi Nukito");
+        return {
+          id: "sb-" + row.id, remote: true, remoteId: row.id, userId: row.user_id,
+          name: name,
+          handle: (author && author.username) ? "@" + String(author.username).replace(/^@/, "") : handleFromName(name),
+          initials: initialsFromName(name),
+          color: mine ? profile.initialColor : colorForId(row.user_id || row.id),
+          avatarImg: mine ? profile.avatarImg : null,
+          location: row.place || "", when: relativeWhen(row.created_at),
+          title: row.title || "", body: row.body || row.title || "",
+          img: localImg || null, likes: 0, comments: [], reposts: 0,
+          community: null, mine: mine, liked: false
+        };
+      }
+      /* feed: jornadas reais primeiro, depois o conteúdo da comunidade */
+      async function loadRemotePosts() {
+        if (!sb || !currentUser) return;
+        try {
+          var res = await sb.from("posts").select("*").limit(50);
+          if (res.error) throw res.error;
+          var rows = (res.data || []).slice().sort(byNewest);
+          var authors = await fetchAuthors(rows);
+          var localImgs = {};
+          POSTS.forEach(function (x) { if (x.remote && x.img) localImgs[x.remoteId] = x.img; });
+          var remote = rows.map(function (r) { return mapRemotePost(r, authors[r.user_id], localImgs[r.id]); });
+          POSTS = remote.concat(POSTS.filter(function (x) { return !x.remote; }));
+          renderFeed();
+          renderProfilePosts();
+        } catch (e) {
+          toast("Não consegui carregar as jornadas salvas agora. O conteúdo da comunidade continua aqui.");
+        }
+      }
+      $("#btnPublish").addEventListener("click", async function () {
         var text = $("#composerText").value.trim();
         if (!text) { toast("Escreva sua jornada antes de publicar."); $("#composerText").focus(); return; }
+        if (!sb || !currentUser) {
+          toast("Entre na sua conta para publicar sua jornada.");
+          $("#welcome").classList.remove("hidden");
+          return;
+        }
         var loc = $("#composerLoc").value.trim();
-        POSTS.unshift({
-          id: Date.now(), name: displayName(), handle: profile.handle, initials: initialsOf(), color: profile.initialColor,
-          avatarImg: profile.avatarImg, location: loc, when: "agora", body: text,
-          img: selectedPhoto, likes: 0, comments: [], reposts: 0, community: null, mine: true, liked: false
-        });
-        $("#composerText").value = ""; $("#composerLoc").value = ""; clearPhoto();
-        if (feedTab !== "foryou") { feedTab = "foryou"; $$(".feed-tabs button").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-feedtab") === "foryou"); }); }
-        renderFeed(); renderProfilePosts();
-        addPoints(10);
-        if (POSTS[0].img) { STORIES[0].img = POSTS[0].img; STORIES[0].sub = loc || "Sua jornada"; renderStories(); }
-        toast("Jornada publicada! +10 NukitoPoints");
-        earnBadge("Primeira Jornada");
-        if (POSTS.filter(function (x) { return x.mine; }).length >= 3) earnBadge("Contador de Histórias");
+        var btn = this;
+        setSubmitBusy(btn, true, "Publicando…");
+        try {
+          var res = await sb.from("posts").insert({
+            user_id: currentUser.id,
+            title: text.split(/\n/)[0].slice(0, 90),
+            body: text,
+            place: loc || null
+          }).select().single();
+          if (res.error) throw res.error;
+          var post = mapRemotePost(res.data, currentProfile, selectedPhoto);
+          POSTS.unshift(post);
+          $("#composerText").value = ""; $("#composerLoc").value = ""; clearPhoto();
+          if (feedTab !== "foryou") { feedTab = "foryou"; $$(".feed-tabs button").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-feedtab") === "foryou"); x.setAttribute("aria-selected", x.getAttribute("data-feedtab") === "foryou" ? "true" : "false"); }); }
+          renderFeed(); renderProfilePosts();
+          addPoints(10);
+          if (post.img) { STORIES[0].img = post.img; STORIES[0].sub = loc || "Sua jornada"; renderStories(); }
+          toast("Jornada publicada! +10 NukitoPoints");
+          earnBadge("Primeira Jornada");
+          if (POSTS.filter(function (x) { return x.mine; }).length >= 3) earnBadge("Contador de Histórias");
+        } catch (err) {
+          toast("Não consegui publicar agora: " + friendlyError(err));
+        } finally {
+          setSubmitBusy(btn, false);
+        }
       });
 
       /* ---------------- Explore ---------------- */
@@ -2472,9 +2835,10 @@
         var body = "Nome: " + name + "\nOrganização: " + org + "\nDestino: " + dest + "\nE-mail: " + email + "\n\n" + msg;
         openMailto("mailto:atendimento@rotaencantada.com?subject=" + encodeURIComponent("Hi Nukito Parceiros — " + dest) + "&body=" + encodeURIComponent(body));
       });
-      /* ---------------- Sugestões dos usuários ---------------- */
+      /* ---------------- Sugestões dos usuários (mural real) ---------------- */
       var ideaCat = "Nova função";
       var MY_IDEAS = [];
+      var ideasState = "idle"; /* idle | loading | ready | error */
       $$("#ideaCats button").forEach(function (b) {
         b.addEventListener("click", function () {
           ideaCat = b.getAttribute("data-cat");
@@ -2486,61 +2850,137 @@
           });
         });
       });
-      function ideaText(idea) {
-        var lines = ["Sugestão para o Hi Nukito", "", "Tipo: " + idea.cat, "Título: " + idea.title, "", idea.desc];
-        if (idea.name) lines.push("", "Nome: " + idea.name);
-        if (idea.email) lines.push("E-mail para resposta: " + idea.email);
-        return lines.join("\n");
+      var IDEA_STATUS = {
+        nova: "Nova", new: "Nova",
+        em_analise: "Em análise", "em análise": "Em análise", in_analysis: "Em análise", analisando: "Em análise",
+        aceita: "Aceita", accepted: "Aceita", aprovada: "Aceita",
+        implementada: "Implementada", done: "Implementada", concluida: "Implementada", "concluída": "Implementada",
+        recusada: "Não vai rolar", rejected: "Não vai rolar"
+      };
+      function ideaStatusLabel(status) {
+        if (!status) return "Nova";
+        var key = String(status).toLowerCase();
+        return IDEA_STATUS[key] || (String(status).charAt(0).toUpperCase() + String(status).slice(1));
       }
-      function sendIdeaEmail(idea) {
-        openMailto("mailto:atendimento@rotaencantada.com?subject=" +
-          encodeURIComponent("Hi Nukito — Sugestão: " + idea.title) +
-          "&body=" + encodeURIComponent(ideaText(idea)));
+      function mapSuggestion(row, author) {
+        var mine = !!(currentUser && row.user_id === currentUser.id);
+        return {
+          id: row.id, userId: row.user_id,
+          cat: row.type || "Outro", title: row.title || "", desc: row.details || "",
+          status: row.status || "nova", supports: row.supports || 0,
+          when: relativeWhen(row.created_at),
+          author: (author && author.name) || (mine ? displayName() : "Viajante Hi Nukito"),
+          mine: mine
+        };
+      }
+      async function loadSuggestions() {
+        if (!sb || !currentUser) { ideasState = "idle"; renderIdeas(); return; }
+        if (ideasState !== "ready") { ideasState = "loading"; renderIdeas(); }
+        try {
+          var res = await sb.from("suggestions").select("*").limit(100);
+          if (res.error) throw res.error;
+          var rows = (res.data || []).slice().sort(byNewest);
+          var authors = await fetchAuthors(rows);
+          MY_IDEAS = rows.map(function (r) { return mapSuggestion(r, authors[r.user_id]); });
+          ideasState = "ready";
+        } catch (e) {
+          ideasState = "error";
+        }
+        renderIdeas();
       }
       function renderIdeas() {
-        $("#ideaList").innerHTML = MY_IDEAS.length ? MY_IDEAS.map(function (idea, i) {
+        var list = $("#ideaList");
+        if (!list) return;
+        if (ideasState === "loading") {
+          list.innerHTML = '<p class="muted" style="font-weight:700;padding:14px 4px">Carregando o mural de ideias…</p>';
+          return;
+        }
+        if (ideasState === "error") {
+          list.innerHTML = '<p class="muted" style="font-weight:700;padding:14px 4px">Não consegui carregar o mural agora. Confira sua conexão e tente de novo.</p>' +
+            '<button type="button" class="pill-btn btn-light clay-1 clay-press" id="ideaRetry" style="padding:8px 18px;min-height:38px;font-size:14px">Tentar de novo</button>';
+          var retry = $("#ideaRetry");
+          if (retry) retry.addEventListener("click", function () { ideasState = "idle"; loadSuggestions(); });
+          return;
+        }
+        if (ideasState === "idle") {
+          list.innerHTML = '<p class="muted" style="font-weight:700;padding:14px 4px">Entre na sua conta para ver as ideias da comunidade e enviar a sua.</p>';
+          return;
+        }
+        if (!MY_IDEAS.length) {
+          list.innerHTML = '<p class="muted" style="font-weight:700;padding:14px 4px">Nenhuma ideia por aqui ainda. A primeira pode ser a sua — envie no formulário acima e ela aparece neste mural para toda a comunidade.</p>';
+          return;
+        }
+        list.innerHTML = MY_IDEAS.map(function (idea) {
+          var supported = !!supportedIdeas[idea.id];
+          var action = idea.mine
+            ? '<span>Sua sugestão</span>'
+            : '<button type="button" class="pill-btn btn-light clay-1 clay-press idea-support" data-id="' + esc(idea.id) + '"' + (supported ? " disabled" : "") + ' style="padding:7px 16px;min-height:36px;font-size:13.5px">' +
+              '<svg viewBox="0 0 24 24" fill="' + (supported ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' +
+              (supported ? "Apoiado" : "Apoiar") + " · " + idea.supports + "</button>";
           return '<article class="idea-item">' +
             '<span class="cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>' + esc(idea.cat) + "</span>" +
+            '<span class="status">' + esc(ideaStatusLabel(idea.status)) + "</span>" +
             "<h3>" + esc(idea.title) + "</h3><p>" + esc(idea.desc) + "</p>" +
-            '<div class="meta"><span>Enviada agora' + (idea.name ? " por " + esc(idea.name) : "") + '</span>' +
-            '<button type="button" class="pill-btn btn-light clay-1 clay-press idea-resend" data-i="' + i + '" style="padding:7px 16px;min-height:36px;font-size:13.5px">Reenviar por e-mail</button></div></article>';
-        }).join("") : '<p class="muted" style="font-weight:700;padding:14px 4px">Nenhuma ideia por aqui ainda. A primeira pode ser a sua — envie no formulário acima e ela aparece neste mural.</p>';
-        $$(".idea-resend").forEach(function (b) {
-          b.addEventListener("click", function () { sendIdeaEmail(MY_IDEAS[+b.getAttribute("data-i")]); });
+            '<div class="meta"><span>' + esc(idea.author) + " · " + esc(idea.when) + "</span>" + action + "</div></article>";
+        }).join("");
+        $$(".idea-support", list).forEach(function (b) {
+          b.addEventListener("click", function () { supportIdea(b.getAttribute("data-id")); });
         });
+      }
+      async function supportIdea(id) {
+        var idea = MY_IDEAS.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (!idea || supportedIdeas[idea.id] || !sb || !currentUser) return;
+        supportedIdeas[idea.id] = true;
+        idea.supports += 1;
+        renderIdeas();
+        try {
+          var res = await sb.from("suggestions").update({ supports: idea.supports }).eq("id", idea.id).select();
+          if (res.error || !res.data || !res.data.length) throw (res.error || new Error("sem permissão"));
+          toast("Apoio registrado! Obrigado por ajudar a construir o Hi Nukito.");
+        } catch (e) {
+          delete supportedIdeas[idea.id];
+          idea.supports -= 1;
+          renderIdeas();
+          toast("Não consegui registrar o apoio agora. Tente de novo em instantes.");
+        }
       }
       function readIdeaForm() {
         var title = $("#ideaTitle").value.trim(), desc = $("#ideaDesc").value.trim();
-        var name = $("#ideaName").value.trim(), email = $("#ideaEmail").value.trim();
         if (title.length < 4) { toast("Dê um título para a sua ideia."); $("#ideaTitle").focus(); return null; }
         if (desc.length < 10) { toast("Conte um pouquinho mais sobre a ideia."); $("#ideaDesc").focus(); return null; }
-        if (email && !validEmail(email)) { toast("Confira o e-mail: ele precisa ser como voce@exemplo.com."); $("#ideaEmail").focus(); return null; }
-        return { cat: ideaCat, title: title, desc: desc, name: name, email: email };
+        return { cat: ideaCat, title: title, desc: desc };
       }
-      $("#ideaForm").addEventListener("submit", function (ev) {
+      $("#ideaForm").addEventListener("submit", async function (ev) {
         ev.preventDefault();
         var idea = readIdeaForm();
         if (!idea) return;
-        MY_IDEAS.unshift(idea);
-        renderIdeas();
-        $("#ideaTitle").value = ""; $("#ideaDesc").value = "";
-        addPoints(5);
-        toast("Obrigado pela ideia! Confira e confirme o envio no seu e-mail. +5 NukitoPoints");
-        sendIdeaEmail(idea);
-      });
-      $("#btnCopyIdea").addEventListener("click", function () {
-        var idea = readIdeaForm();
-        if (!idea) return;
-        var text = ideaText(idea);
-        function done() { toast("Texto da sugestão copiado!"); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () { toast("Não consegui copiar agora — selecione o texto e copie manualmente."); });
-        } else {
-          var ta = document.createElement("textarea");
-          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand("copy"); done(); } catch (e) { toast("Não consegui copiar agora — selecione o texto e copie manualmente."); }
-          ta.remove();
+        if (!sb || !currentUser) {
+          toast("Entre na sua conta para enviar sua sugestão.");
+          $("#welcome").classList.remove("hidden");
+          return;
+        }
+        var btn = ev.target.querySelector('button[type="submit"]');
+        setSubmitBusy(btn, true, "Enviando…");
+        try {
+          var res = await sb.from("suggestions").insert({
+            user_id: currentUser.id,
+            type: idea.cat,
+            title: idea.title,
+            details: idea.desc,
+            status: "nova",
+            supports: 0
+          }).select().single();
+          if (res.error) throw res.error;
+          MY_IDEAS.unshift(mapSuggestion(res.data, currentProfile));
+          ideasState = "ready";
+          renderIdeas();
+          $("#ideaTitle").value = ""; $("#ideaDesc").value = "";
+          addPoints(5);
+          toast("Obrigado pela ideia! Ela já está no mural da comunidade. +5 NukitoPoints");
+        } catch (err) {
+          toast("Não consegui enviar sua sugestão agora: " + friendlyError(err));
+        } finally {
+          setSubmitBusy(btn, false);
         }
       });
       renderIdeas();
@@ -2741,17 +3181,14 @@
         $("#editBtnLabel").textContent = editing ? "Cancelar" : "Editar Perfil";
         if (editing) { $("#pfName").value = profile.name; $("#pfLoc").value = profile.loc; $("#pfBio").value = profile.bio; $("#pfAccountEmail").value = profile.email || ""; }
       });
-      $("#profileEditor").addEventListener("submit", function (ev) {
+      $("#profileEditor").addEventListener("submit", async function (ev) {
         ev.preventDefault();
         var name = $("#pfName").value.trim();
         if (name.length < 2) { toast("O nome precisa de ao menos 2 caracteres."); return; }
-        var accountEmail = $("#pfAccountEmail").value.trim();
-        if (accountEmail && !validEmail(accountEmail)) { toast("Confira o e-mail da conta: ele precisa ser como voce@exemplo.com."); $("#pfAccountEmail").focus(); return; }
-        profile.email = accountEmail;
         profile.name = name;
         profile.loc = $("#pfLoc").value.trim();
         profile.bio = $("#pfBio").value.trim();
-        profile.handle = "@" + name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, ".").replace(/^\.+|\.+$/g, "");
+        profile.handle = handleFromName(name);
         $("#profileHandle").textContent = profile.handle;
         $("#sideHandle").textContent = profile.handle;
         $("#profileName").textContent = displayName();
@@ -2761,8 +3198,30 @@
         $("#composerGreeting").textContent = "Olá, " + displayName().split(/\s+/)[0] + "!";
         $$("#initialSwatches .swatch").forEach(function (sw) { sw.textContent = initialsOf(); });
         syncAvatars();
-        editing = false; $("#profileEditor").classList.remove("open"); $("#editBtnLabel").textContent = "Editar Perfil";
-        toast("Perfil e estilo salvos!");
+        var btn = $("#btnSaveProfile");
+        if (!sb || !currentUser) {
+          editing = false; $("#profileEditor").classList.remove("open"); $("#editBtnLabel").textContent = "Editar Perfil";
+          toast("Perfil e estilo salvos!");
+          return;
+        }
+        setSubmitBusy(btn, true, "Salvando…");
+        try {
+          var username = profile.handle.slice(1);
+          var res = await sb.from("profiles").update({
+            name: profile.name, username: username, city: profile.loc || null
+          }).eq("id", currentUser.id).select().single();
+          if (res.error) throw res.error;
+          currentProfile = res.data;
+          await sb.auth.updateUser({ data: {
+            name: profile.name, username: username, city: profile.loc, bio: profile.bio
+          } });
+          editing = false; $("#profileEditor").classList.remove("open"); $("#editBtnLabel").textContent = "Editar Perfil";
+          toast("Perfil e estilo salvos na sua conta!");
+        } catch (err) {
+          toast("Não consegui salvar na conta agora: " + friendlyError(err));
+        } finally {
+          setSubmitBusy(btn, false);
+        }
       });
       $$(".profile-tabs .ptab").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -2818,6 +3277,7 @@
       buildCoverThumbs();
       renderProfilePosts();
       applyAccent();
+      initAuth();
     </script>
   </body>
 </html>
