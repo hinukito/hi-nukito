@@ -872,6 +872,42 @@
         font-weight: 800; font-size: 14px;
       }
       .points-chip svg { width: 16px; height: 16px; }
+      /* Insígnia de Fundador (primeiros 100 viajantes) */
+      .founder-seal {
+        margin-top: 12px; margin-left: 8px; display: inline-flex; align-items: center; gap: 7px;
+        background: linear-gradient(145deg, #FFE873, var(--yellow) 55%, #D9A400); color: var(--navy);
+        border: 2px solid var(--navy); border-radius: 999px; padding: 6px 14px 6px 10px;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 13.5px; line-height: 1.25;
+        box-shadow: 0 6px 14px rgba(183,138,0,.35), inset 0 2px 3px rgba(255,255,255,.7);
+      }
+      .founder-seal[hidden] { display: none; }
+      .founder-seal .founder-ic {
+        flex: none; width: 26px; height: 26px; border-radius: 999px; background: var(--navy); color: var(--yellow);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .founder-seal .founder-ic svg { width: 15px; height: 15px; }
+      @media (max-width: 640px) { .founder-seal { margin-left: 0; } }
+      .founder-mini {
+        display: inline-flex; align-items: center; gap: 4px; vertical-align: 2px; margin-left: 7px;
+        background: linear-gradient(145deg, #FFE873, var(--yellow) 55%, #D9A400); color: var(--navy);
+        border: 1.5px solid var(--navy); border-radius: 999px; padding: 1px 8px 1px 6px;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 11px; line-height: 1.5; white-space: nowrap;
+      }
+      .founder-mini svg { width: 12px; height: 12px; }
+      .founder-note {
+        display: flex; align-items: center; gap: 9px; margin-top: 14px; text-align: left;
+        background: linear-gradient(145deg, #FFE873, var(--yellow) 60%, #E8B90A); color: var(--navy);
+        border: 2px solid var(--navy); border-radius: 18px; padding: 11px 14px;
+        font-weight: 700; font-size: 14px; line-height: 1.4;
+      }
+      .founder-note[hidden] { display: none; }
+      .founder-note .founder-ic {
+        flex: none; width: 32px; height: 32px; border-radius: 999px; background: var(--navy); color: var(--yellow);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .founder-note .founder-ic svg { width: 18px; height: 18px; }
+      .visitor-invite p.founder-invite { color: var(--navy); }
+      @media (prefers-color-scheme: dark) { .visitor-invite p.founder-invite { color: var(--yellow); } }
       .edit-btn {
         border: 0; border-radius: 999px; color: #fff; padding: 9px 15px; min-height: 40px;
         font-family: "Sora", sans-serif; font-weight: 700; font-size: 14px;
@@ -1018,6 +1054,10 @@
       .badge-cell .bt { font-weight: 800; font-size: 13.5px; color: var(--turq-deep); margin: 2px 0 0; }
       @media (prefers-color-scheme: dark) { .badge-cell .bt { color: var(--turq); } }
       .badge-cell .bd { font-size: 12.5px; color: var(--dim); font-weight: 600; margin: 3px 0 0; line-height: 1.35; }
+      .badge-cell.founder .medal-in { color: var(--yellow); }
+      .badge-cell.founder .medal svg { width: 34px; height: 34px; }
+      .badge-cell.founder .bn { font-size: 17px; }
+      .badge-cell.founder .bt { color: var(--gold-deep); }
       .stamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
       .stamp { background: var(--surface); border: 2px dashed var(--border); border-radius: 18px; padding: 6px; position: relative; }
       .stamp img { width: 100%; height: 92px; object-fit: cover; display: block; border-radius: 12px; }
@@ -1320,6 +1360,7 @@
               </button>
               <h2 class="auth-title" tabindex="-1">Criar conta</h2>
               <p class="auth-sub">Grátis para viajantes — o app se sustenta com publicidade e destinos parceiros. Só pedimos o essencial:</p>
+              <p class="founder-note" id="founderSignupNote" hidden><span class="founder-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span><span id="founderSignupText"></span></p>
             </div>
             <form class="auth-form" id="signupForm" novalidate>
               <div class="auth-field">
@@ -1645,6 +1686,7 @@
             <div style="flex:1;min-width:220px">
               <h2>Sua jornada também merece ser contada</h2>
               <p>Crie sua conta gratuita para publicar fotos e dicas, comentar as jornadas de outros viajantes, seguir contas e montar seus roteiros.</p>
+              <p class="founder-invite" id="founderInvite" hidden></p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <button class="pill-btn btn-yellow clay-2 clay-press" type="button" data-open-auth="signup" style="padding:12px 24px;font-size:16px">Criar conta</button>
@@ -1872,7 +1914,7 @@
                 <p class="bio" id="profileBio">Conte quem você é como viajante — toque em Editar Perfil.</p>
                 <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="profileLoc">Adicione sua cidade</span></p>
                 <p class="counts">Seguindo: <span id="countFollowing" style="margin:0;color:inherit">0</span> <span>|</span> Seguidores: 0</p>
-                <span class="points-chip clay-1"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span id="profilePoints">0 NukitoPoints · Viajante Nível 1</span></span>
+                <span class="points-chip clay-1"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span id="profilePoints">0 NukitoPoints · Viajante Nível 1</span></span><span class="founder-seal" id="founderSeal" hidden title="Insígnia de Fundador do Hi Nukito"><span class="founder-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span>Fundador — um dos primeiros 100 viajantes</span>
                 <div class="logout-row">
                   <button class="pill-btn btn-light clay-1 clay-press" type="button" data-logout style="color:var(--danger)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
@@ -2062,7 +2104,7 @@
               <div class="txt">
                 <h2>Suas <span class="hl">Conquistas</span> de Viagem</h2>
                 <p>Marque os lugares que você conheceu, coleione selos especiais e construa seu passaporte de viajante.</p>
-                <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span id="achChipText">0 de 10 insígnias conquistadas</span></span>
+                <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span id="achChipText">0 de 11 insígnias conquistadas</span></span>
               </div>
               <img class="masc" src="data:image/webp;base64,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" alt="" />
             </div>
@@ -2076,7 +2118,7 @@
                 <div class="stats">
                   <div><b id="ppCountries">0</b><span>Países no diário</span></div>
                   <div><b id="ppDiaries">0</b><span>Diários de bordo</span></div>
-                  <div><b id="ppBadges">0/10</b><span>Insígnias</span></div>
+                  <div><b id="ppBadges">0/11</b><span>Insígnias</span></div>
                 </div>
               </div>
             </div>
@@ -2567,6 +2609,74 @@
         } catch (e) { return {}; }
       }
 
+      /* ---------------- Insígnia de Fundador: primeiros 100 viajantes ----------------
+         A ordem é a de cadastro real na tabela profiles (created_at, desempate por id).
+         Quem está entre os 100 primeiros perfis recebe; passou de 100, novos não recebem.
+         Nada é gravado na conta: a insígnia é sempre recalculada a partir do banco. */
+      var FOUNDER_LIMIT = 100;
+      var founderIds = {};       /* id do perfil -> posição (1..100) */
+      var founderTotal = null;   /* total real de perfis cadastrados */
+      var founderLoaded = false;
+      var ICON_CROWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>';
+      function founderSealMini(userId) {
+        if (!userId || !founderIds[userId]) return "";
+        return '<span class="founder-mini" title="Fundador — um dos primeiros 100 viajantes">' + ICON_CROWN + "Fundador</span>";
+      }
+      function syncFounderUI() {
+        var pos = (currentUser && founderIds[currentUser.id]) || 0;
+        var seal = document.getElementById("founderSeal");
+        if (seal) seal.hidden = !pos;
+        if (typeof BADGES !== "undefined") {
+          var fb = BADGES.filter(function (b) { return b.founder; })[0];
+          if (fb) {
+            fb.earned = !!pos;
+            if (pos) fb.when = "Você é o viajante nº " + pos + " do Hi Nukito";
+            else delete fb.when;
+            fb.desc = (founderLoaded && founderTotal !== null && founderTotal >= FOUNDER_LIMIT)
+              ? "As 100 vagas de fundador já foram preenchidas pelos primeiros viajantes."
+              : "Seja um dos primeiros 100 viajantes cadastrados no Hi Nukito.";
+          }
+          if (typeof renderBadges === "function") renderBadges();
+        }
+        /* convite honesto para quem ainda não tem conta: vagas reais restantes */
+        var remaining = (founderLoaded && founderTotal !== null)
+          ? Math.max(0, FOUNDER_LIMIT - founderTotal) : null;
+        var invite = document.getElementById("founderInvite");
+        if (invite) {
+          if (remaining !== null && remaining > 0) {
+            invite.textContent = "Os primeiros 100 viajantes ganham a insígnia de Fundador no perfil — ainda restam " +
+              remaining + (remaining === 1 ? " vaga." : " vagas.");
+            invite.hidden = false;
+          } else invite.hidden = true;
+        }
+        var note = document.getElementById("founderSignupNote");
+        var noteText = document.getElementById("founderSignupText");
+        if (note && noteText) {
+          if (remaining !== null && remaining > 0) {
+            noteText.textContent = "Entre agora e ganhe a insígnia de Fundador: ela é só para os primeiros 100 viajantes e ainda restam " +
+              remaining + (remaining === 1 ? " vaga." : " vagas.");
+            note.hidden = false;
+          } else note.hidden = true;
+        }
+      }
+      async function loadFounders() {
+        if (!sb) return;
+        try {
+          var res = await sb.from("profiles").select("id", { count: "exact" })
+            .order("created_at", { ascending: true })
+            .order("id", { ascending: true })
+            .limit(FOUNDER_LIMIT);
+          if (res.error) return;
+          founderIds = {};
+          (res.data || []).forEach(function (row, i) { founderIds[row.id] = i + 1; });
+          founderTotal = (typeof res.count === "number") ? res.count : (res.data || []).length;
+          founderLoaded = true;
+          syncFounderUI();
+          if (typeof POSTS !== "undefined" && POSTS.length && typeof renderFeed === "function") renderFeed();
+          if (typeof renderProfilePosts === "function") renderProfilePosts();
+        } catch (e) { /* sem contagem confirmada, nenhum selo é exibido */ }
+      }
+
       /* foto enviada -> data URL reduzida (cabe no banco e aparece para a comunidade) */
       function fileToDataURL(file, maxDim, cb) {
         if (!file) return;
@@ -2677,7 +2787,7 @@
           var earned = meta.earned_badges || [];
           var OLD_BADGE_NAMES = { "Trail Blazer": "Desbravador de Trilhas", "Summit Seeker": "Conquistador de Picos", "River Guardian": "Guardião dos Rios", "Culture Curator": "Curador Cultural" };
           earned = earned.map(function (n) { return OLD_BADGE_NAMES[n] || n; });
-          BADGES.forEach(function (b) { if (earned.indexOf(b.name) >= 0 && !b.earned) { b.earned = true; b.when = "Conquistada"; } });
+          BADGES.forEach(function (b) { if (!b.founder && earned.indexOf(b.name) >= 0 && !b.earned) { b.earned = true; b.when = "Conquistada"; } });
           if (typeof renderBadges === "function") renderBadges();
         }
         var following = meta.following_explorers || [];
@@ -2710,7 +2820,7 @@
         if (!b || b.earned) return;
         b.earned = true; b.when = "Conquistada agora";
         renderBadges();
-        saveMeta({ earned_badges: BADGES.filter(function (x) { return x.earned; }).map(function (x) { return x.name; }) });
+        saveMeta({ earned_badges: BADGES.filter(function (x) { return x.earned && !x.founder; }).map(function (x) { return x.name; }) });
         notify("badges", "Insígnia conquistada: " + name, "Você desbloqueou uma nova conquista no Hi Nukito.");
         toast("Insígnia conquistada: " + name + "!");
       }
@@ -2871,6 +2981,8 @@
           BADGES.forEach(function (b) { b.earned = false; delete b.when; });
           renderBadges();
         }
+        var founderSealEl = document.getElementById("founderSeal");
+        if (founderSealEl) founderSealEl.hidden = true;
         if (typeof INBOX !== "undefined") { INBOX.length = 0; renderInbox(inboxFilter); }
         if (typeof STORIES !== "undefined" && STORIES[0]) {
           delete STORIES[0].img; STORIES[0].sub = "";
@@ -2972,6 +3084,7 @@
           try { currentProfile = await fetchProfile(user); }
           catch (e) { currentProfile = fallbackProfile(user); }
           applyProfileToUI();
+          loadFounders();
           ["suPassword", "suPassword2", "liPassword", "npPassword", "npPassword2"].forEach(function (id) {
             var el = document.getElementById(id); if (el) el.value = "";
           });
@@ -3424,7 +3537,7 @@
           ? '<p class="body" style="font-weight:800;margin-bottom:2px">' + esc(p.title) + "</p>" : "";
         return '<article class="post clay-2" data-post="' + p.id + '">' +
           '<div class="post-head">' + avatarHTML(p, 46) +
-          '<div class="who"><div class="name">' + esc(p.name) + '</div><div class="meta">' + meta + '</div></div>' +
+          '<div class="who"><div class="name">' + esc(p.name) + founderSealMini(p.userId) + '</div><div class="meta">' + meta + '</div></div>' +
           '<div class="when">' + esc(p.when) + "</div></div>" +
           titleHTML + '<p class="body">' + linkify(p.body) + "</p>" + img +
           '<div class="post-actions">' +
@@ -4935,10 +5048,12 @@
         message: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
         users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
         utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
-        camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'
+        camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+        crown: '<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>'
       };
-      var TIERS = { GOLD: { bg: "linear-gradient(145deg,#FFE873,#FFD21F 55%,#D9A400)", label: "Ouro" }, SILVER: { bg: "linear-gradient(145deg,#eef1f2,#b9c4c9 55%,#8fa0a6)", label: "Prata" }, BRONZE: { bg: "linear-gradient(145deg,#e0a878,#b0713a 55%,#8a5527)", label: "Bronze" } };
+      var TIERS = { FOUNDER: { bg: "linear-gradient(145deg,#22314E,#17243A 60%,#0E1626)", label: "Primeiros 100" }, GOLD: { bg: "linear-gradient(145deg,#FFE873,#FFD21F 55%,#D9A400)", label: "Ouro" }, SILVER: { bg: "linear-gradient(145deg,#eef1f2,#b9c4c9 55%,#8fa0a6)", label: "Prata" }, BRONZE: { bg: "linear-gradient(145deg,#e0a878,#b0713a 55%,#8a5527)", label: "Bronze" } };
       var BADGES = [
+        { name: "Fundador", tier: "FOUNDER", icon: "crown", earned: false, founder: true, desc: "Seja um dos primeiros 100 viajantes cadastrados no Hi Nukito." },
         { name: "Desbravador de Trilhas", tier: "GOLD", icon: "compass", earned: false, desc: "Explore roteiros e trilhas pelo mundo." },
         { name: "Conquistador de Picos", tier: "GOLD", icon: "mountain", earned: false, desc: "Entre para a comunidade Amantes de Trilhas." },
         { name: "Explorador Social", tier: "GOLD", icon: "users", earned: false, desc: "Siga 3 contas oficiais da equipe." },
@@ -4953,7 +5068,7 @@
       function renderBadges() {
         $("#badgesGrid").innerHTML = BADGES.map(function (b) {
           var t = TIERS[b.tier];
-          return '<div class="badge-cell"><div class="medal' + (b.earned ? "" : " locked") + '"><div class="medal-in" style="background:' + t.bg + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON_PATHS[b.icon] + '</svg></div></div><p class="bn">' + esc(b.name) + '</p><p class="bt">' + t.label + '</p><p class="bd">' + (b.earned ? esc(b.when) : esc(b.desc)) + "</p></div>";
+          return '<div class="badge-cell' + (b.founder ? " founder" : "") + '"><div class="medal' + (b.earned ? "" : " locked") + '"><div class="medal-in" style="background:' + t.bg + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON_PATHS[b.icon] + '</svg></div></div><p class="bn">' + esc(b.name) + '</p><p class="bt">' + t.label + '</p><p class="bd">' + (b.earned ? esc(b.when) : esc(b.desc)) + "</p></div>";
         }).join("");
         var got = BADGES.filter(function (b) { return b.earned; }).length;
         $("#achChipText").textContent = got + " de " + BADGES.length + " insígnias conquistadas";
@@ -5278,6 +5393,7 @@
       var fy = $("#footerYear"); if (fy) fy.textContent = new Date().getFullYear();
       initAuth();
       /* prévia pública: feed, comunidades, conteúdos e mural em leitura, sem login */
+      loadFounders();
       loadRemotePosts();
       loadCommunityIndex();
       loadContentsPosts();
