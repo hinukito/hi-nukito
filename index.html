@@ -1655,8 +1655,30 @@
         box-shadow: 0 8px 18px rgba(23,36,58,.16);
       }
       @media (max-width: 640px) {
-        .topbar { flex-wrap: wrap; }
-        .topbar .lang-switch { order: 3; margin-left: auto; }
+        /* Barra superior no celular, no padrão da foto de referência:
+           logo à esquerda, círculos alinhados à direita na mesma linha
+           e seletor PT/EN/ES embaixo, também à direita. A grade fixa
+           cada peça no seu lugar — nada descentraliza nem corta; em
+           tela bem estreita é a logo que encolhe, nunca os círculos. */
+        .topbar {
+          display: grid !important;
+          grid-template-columns: minmax(0, 148px) minmax(0, 1fr);
+          grid-template-areas: "logo actions" "logo lang";
+          align-items: center; column-gap: 10px; row-gap: 10px;
+          padding: 12px;
+        }
+        .topbar .logo-card { grid-area: logo; justify-self: start; width: 100%; margin: 0; }
+        .topbar .icons, .topbar .auth-actions {
+          grid-area: actions; justify-self: end; margin: 0; max-width: 100%;
+        }
+        .topbar .lang-switch { grid-area: lang; justify-self: end; margin: 0; }
+        .topbar .icon-btn, .topbar #topAvatar { flex: none; }
+        /* Os quatro círculos sempre do mesmo tamanho, avatar incluído. */
+        .topbar #topAvatar { width: 46px !important; height: 46px !important; }
+      }
+      @media (max-width: 480px) {
+        .topbar { grid-template-columns: minmax(0, 118px) minmax(0, 1fr); }
+        .topbar .icon-btn, .topbar #topAvatar { width: 44px !important; height: 44px !important; }
       }
 </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"></head>
