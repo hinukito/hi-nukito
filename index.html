@@ -868,7 +868,15 @@
         position: relative; z-index: 2; margin: -64px 20px 0; max-width: 430px;
         border-radius: 26px; padding: 18px 20px;
       }
-      @media (max-width: 640px) { .profile-info { margin: -52px 12px 0; max-width: none; } .profile-info h1 { font-size: 21px !important; white-space: normal !important; overflow: visible !important; } .profile-info .handle { font-size: 13px !important; white-space: nowrap; } }
+      @media (max-width: 640px) {
+        .profile-info { margin: -52px 12px 0; max-width: none; }
+        .profile-info .top { flex-wrap: wrap; }
+        .profile-info .idrow { flex: 1 1 100%; }
+        .profile-info .idrow > div { min-width: 0; flex: 1; }
+        .profile-info h1 { font-size: 22px !important; line-height: 1.15; white-space: normal !important; overflow: visible !important; overflow-wrap: normal; word-break: normal; hyphens: none; }
+        .profile-info .handle { font-size: 13px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .profile-info .edit-btn { margin-left: 68px; }
+      }
       .profile-info .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
       .profile-info .idrow { display: flex; align-items: center; gap: 12px; min-width: 0; }
       .avatar-wrap { position: relative; flex: none; }
@@ -1314,7 +1322,9 @@
         .public-hero .in { padding: 22px 18px 20px; }
         .public-hero h1 { font-size: 25px; }
         .public-hero img.masc { display: none; }
-        .hero-search button { padding: 11px 16px; }
+        .hero-search { padding-left: 14px; gap: 6px; }
+        .hero-search input::placeholder { font-size: 14.5px; }
+        .hero-search button { padding: 11px 14px; white-space: nowrap; }
       }
       .visitor-invite { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
       .visitor-invite img.masc { width: 72px; height: auto; flex: none; filter: drop-shadow(0 6px 10px rgba(23,36,58,.25)); }
@@ -1968,7 +1978,7 @@
               <p class="lead">Jornadas, fotos, dicas e roteiros de viajantes de verdade, com contas oficiais da equipe identificadas. Explore tudo sem conta.</p>
               <form class="hero-search clay-2" id="heroSearchForm" role="search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="search" id="heroSearch" placeholder="Destino ou cidade — ex.: Kyoto" aria-label="Buscar um destino ou cidade" />
+                <input type="search" id="heroSearch" placeholder="Destino ou cidade" aria-label="Buscar um destino ou cidade" />
                 <button type="submit" class="clay-press">Buscar</button>
               </form>
               <div class="hero-chips"><span>Comece por:</span>
@@ -2067,7 +2077,7 @@
           </div>
           <div class="search-bar clay-2" style="margin-top:14px">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="exploreSearch" placeholder="Destino ou cidade — ex.: Kyoto" aria-label="Buscar um destino ou cidade" />
+            <input type="search" id="exploreSearch" placeholder="Destino ou cidade" aria-label="Buscar um destino ou cidade" />
           </div>
           <div class="dest-grid" id="destGrid"></div>
           <p class="empty-note" id="exploreEmpty" style="display:none">Nenhum destino encontrado para essa busca.</p>
@@ -8574,7 +8584,7 @@
 "Destino (ex.: Kyoto, Japão)": ["Destination (e.g. Kyoto, Japan)", "Destino (ej.: Kioto, Japón)"],
 "Destino do roteiro": ["Itinerary destination", "Destino de la ruta"],
 "Destino em destaque": ["Featured destination", "Destino destacado"],
-"Destino ou cidade — ex.: Kyoto": ["Destination or city — e.g. Kyoto", "Destino o ciudad — ej.: Kioto"],
+"Destino ou cidade": ["Destination or city", "Destino o ciudad"],
 "Destino que quer promover": ["Destination you want to promote", "Destino que quieres promocionar"],
 "Destinos": ["Destinations", "Destinos"],
 "Destinos colecionados": ["Destinations collected", "Destinos coleccionados"],
