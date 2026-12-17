@@ -664,6 +664,95 @@
       .campaign p { margin: 2px 0; font-weight: 600; }
       .campaign .until { font-weight: 800; font-size: 14px; margin-top: 6px; }
 
+      /* ---------- Povoamento: convite, instalar, desafio, destinos da equipe ---------- */
+      body:not(.is-team) [data-team-only] { display: none !important; }
+      .install-bar {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        background: var(--surface); border-radius: 22px; padding: 12px 14px; margin-bottom: 18px;
+      }
+      .install-bar[hidden] { display: none; }
+      .install-bar .ib-icon {
+        flex: none; width: 44px; height: 44px; border-radius: 999px;
+        background: var(--turq-soft); color: var(--turq-deep);
+        display: flex; align-items: center; justify-content: center;
+      }
+      @media (prefers-color-scheme: dark) { .install-bar .ib-icon { color: var(--turq); } }
+      .install-bar .ib-icon svg { width: 22px; height: 22px; }
+      .install-bar .ib-txt { flex: 1 1 220px; min-width: 0; }
+      .install-bar .ib-title { margin: 0; font-family: "Sora", sans-serif; font-weight: 800; font-size: 15.5px; line-height: 1.25; }
+      .install-bar .ib-sub { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--dim); }
+      .install-bar .ib-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+      .install-bar .ib-close {
+        flex: none; width: 40px; height: 40px; min-height: 40px; border: 0; border-radius: 999px;
+        background: var(--surface-2); color: var(--text);
+        display: flex; align-items: center; justify-content: center; padding: 0;
+      }
+      .install-bar .ib-close svg { width: 17px; height: 17px; }
+      .challenge-card, .invite-card { margin-top: 20px; border-radius: 28px; padding: 20px; }
+      .challenge-card { background: var(--surface); }
+      .challenge-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .challenge-kicker {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: var(--coral-soft); color: var(--navy); border-radius: 999px; padding: 7px 13px;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 13px;
+      }
+      @media (prefers-color-scheme: dark) { .challenge-kicker { color: var(--cream); } }
+      .challenge-kicker svg { width: 16px; height: 16px; }
+      .challenge-until { font-weight: 800; font-size: 13.5px; color: var(--dim); }
+      .challenge-card h3 { margin: 12px 0 0; font-size: 23px; line-height: 1.2; }
+      .challenge-card .ch-desc { margin: 8px 0 0; font-weight: 600; line-height: 1.55; color: var(--dim); }
+      .challenge-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .hashtag-chip {
+        border: 0; background: var(--yellow); color: var(--navy); border-radius: 999px;
+        padding: 8px 15px; min-height: 40px;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 14.5px;
+        display: inline-flex; align-items: center; gap: 7px;
+      }
+      .hashtag-chip svg { width: 15px; height: 15px; }
+      .challenge-count { font-weight: 800; font-size: 14px; color: var(--turq-deep); }
+      @media (prefers-color-scheme: dark) { .challenge-count { color: var(--turq); } }
+      .invite-card {
+        background: var(--navy); color: var(--cream);
+        display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+      }
+      .invite-card img.masc { width: 72px; height: auto; flex: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+      .invite-card .txt { flex: 1 1 280px; min-width: 0; }
+      .invite-card h3 { margin: 0; font-size: 22px; line-height: 1.2; }
+      .invite-card p { margin: 7px 0 0; font-weight: 600; line-height: 1.55; color: rgba(251,246,238,.9); }
+      .invite-card .card-actions { margin-top: 0; }
+      .invite-card .card-actions button { min-height: 46px; padding: 10px 18px; font-size: 14.5px; }
+      .invite-link-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+      .invite-link-row input {
+        flex: 1 1 240px; min-width: 0; border: 0; border-radius: 999px;
+        background: var(--surface-2); color: var(--text);
+        padding: 11px 16px; font-size: 14px; font-weight: 700; outline: none;
+      }
+      .invite-count { margin: 12px 0 0; font-weight: 800; font-size: 14.5px; color: var(--turq-deep); }
+      @media (prefers-color-scheme: dark) { .invite-count { color: var(--turq); } }
+      .invite-sheet { width: min(520px, 100%); }
+      .invite-sheet .legal-body { padding-top: 14px; }
+      .invite-preview {
+        background: var(--surface-2); border-radius: 18px; padding: 14px 16px;
+        font-weight: 600; line-height: 1.55; font-size: 14.5px; overflow-wrap: anywhere; white-space: pre-wrap;
+      }
+      .invite-options { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+      .invite-options button { justify-content: center; min-height: 52px; font-size: 16px; width: 100%; }
+      .team-form { margin-top: 18px; border-top: 1.5px dashed var(--border); padding-top: 16px; }
+      .team-form[hidden] { display: none; }
+      .team-form h4 { margin: 0 0 4px; font-size: 18px; }
+      .team-form label.flabel { font-family: "Sora", sans-serif; font-weight: 700; font-size: 14px; display: block; margin: 14px 0 6px; }
+      .team-form .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+      @media (max-width: 640px) { .team-form .grid2 { grid-template-columns: minmax(0, 1fr); } }
+      .team-form .note { font-size: 13.5px; color: var(--dim); font-weight: 600; line-height: 1.5; margin: 8px 0 0; }
+      .wd-photo-preview { margin-top: 10px; border-radius: 18px; overflow: hidden; display: none; }
+      .wd-photo-preview img { width: 100%; max-height: 240px; object-fit: cover; display: block; }
+      .team-dest-row {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        background: var(--surface-2); border-radius: 18px; padding: 12px 14px; margin-top: 10px;
+      }
+      .team-dest-row .grow { flex: 1 1 180px; min-width: 0; font-weight: 800; font-family: "Sora", sans-serif; }
+      .team-dest-row .grow small { display: block; font-family: "Inter", sans-serif; font-weight: 600; color: var(--dim); margin-top: 2px; }
+
       .feed-tabs {
         margin-top: 20px; background: var(--surface); border-radius: 999px; padding: 5px;
         display: flex; gap: 4px;
@@ -1892,6 +1981,7 @@
               <h2 class="auth-title" tabindex="-1">Criar conta</h2>
               <p class="auth-sub">Grátis para viajantes — o app se sustenta com publicidade e destinos parceiros. Só pedimos o essencial:</p>
               <p class="founder-note" id="founderSignupNote" hidden><span class="founder-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span><span id="founderSignupText"></span></p>
+              <p class="founder-note" id="referralNote" hidden><span class="founder-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span id="referralNoteText"></span></p>
             </div>
             <form class="auth-form" id="signupForm" novalidate>
               <div class="auth-field">
@@ -2196,6 +2286,20 @@
             <button class="shortcut clay-1 clay-press" data-go="contents" style="background:var(--coral-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span class="lbl">Conteúdos</span></button>
           </div>
 
+          <div class="install-bar clay-2" id="installBar" hidden>
+            <span class="ib-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
+            <div class="ib-txt">
+              <p class="ib-title">Adicionar o Hi Nukito à tela inicial</p>
+              <p class="ib-sub" id="installHint">Um toque e o Hi Nukito vira ícone na sua tela inicial, sem passar por loja de aplicativos.</p>
+            </div>
+            <div class="ib-actions">
+              <button class="pill-btn btn-yellow clay-1 clay-press" type="button" id="btnInstallApp" hidden>Instalar agora</button>
+              <button class="ib-close clay-press" type="button" id="btnInstallDismiss" aria-label="Agora não">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
           <div class="stories" id="storiesRow" aria-label="Histórias de viajantes"></div>
 
           <div class="panel clay-2 composer" data-logged-only>
@@ -2237,6 +2341,51 @@
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <button class="pill-btn btn-yellow clay-2 clay-press" type="button" data-open-auth="signup" style="padding:12px 24px;font-size:16px">Criar conta</button>
               <button class="pill-btn btn-light clay-1 clay-press" type="button" data-open-auth="login" style="padding:12px 24px;font-size:16px">Entrar</button>
+            </div>
+          </div>
+
+          <div class="challenge-card clay-2" id="challengeCard">
+            <div class="challenge-head">
+              <span class="challenge-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Desafio da semana</span>
+              <span class="challenge-until" id="challengeUntil" hidden></span>
+            </div>
+            <div id="challengeBody">
+              <p class="ch-desc">Carregando o desafio da semana…</p>
+            </div>
+            <form class="team-form" id="challengeForm" hidden>
+              <h4>Editar desafio da semana</h4>
+              <p class="note">Só a equipe vê este formulário. Ao salvar, o desafio novo aparece no feed para todo mundo.</p>
+              <label class="flabel" for="chTitle">Título do desafio</label>
+              <input class="field clay-inset" id="chTitle" type="text" maxlength="90" placeholder="Ex.: Foto da semana: seu lugar favorito no mundo" />
+              <label class="flabel" for="chDesc">Descrição</label>
+              <textarea class="field clay-inset" id="chDesc" rows="3" maxlength="400" placeholder="Conte o que a pessoa publica e por que vale participar."></textarea>
+              <div class="grid2">
+                <div>
+                  <label class="flabel" for="chHashtag">Hashtag do desafio</label>
+                  <input class="field clay-inset" id="chHashtag" type="text" maxlength="40" placeholder="#DesafioHiNukito" autocapitalize="none" spellcheck="false" />
+                </div>
+                <div>
+                  <label class="flabel" for="chEnds">Prazo (último dia)</label>
+                  <input class="field clay-inset" id="chEnds" type="date" />
+                </div>
+              </div>
+              <div class="card-actions" style="margin-top:16px">
+                <button class="pill-btn btn-yellow clay-1 clay-press" type="submit" id="chSave">Salvar desafio</button>
+                <button class="pill-btn btn-light clay-1 clay-press" type="button" id="chCancel">Cancelar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="invite-card clay-2">
+            <img class="masc" src="data:image/webp;base64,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" alt="" />
+            <div class="txt">
+              <h3>Convide amigos para o Hi Nukito</h3>
+              <p>Viagem boa fica melhor com companhia. Envie o convite com um toque: o texto e o link já vão prontos.</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-yellow clay-1 clay-press" data-invite="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Convidar amigos</button>
+              <button type="button" class="clay-1 clay-press" data-invite="whatsapp" style="background:rgba(255,255,255,.16);color:var(--cream)">WhatsApp</button>
+              <button type="button" class="clay-1 clay-press" data-invite="copy" style="background:rgba(255,255,255,.16);color:var(--cream)">Copiar link do convite</button>
             </div>
           </div>
 
@@ -2311,7 +2460,7 @@
               <h1>Destinos do mundo</h1>
               <p class="lead">Cidades, monumentos e lugares que despertam vontade de viajar — com o que ver, a melhor época e uma dica prática para planejar a próxima jornada.</p>
               <p class="photo-note">As fotos desta curadoria são livres, com crédito e licença em cada cartão. Foto de outra pessoa só entra com permissão; a sua entra do seu jeito, na comunidade do destino.</p>
-              <div class="world-jumps" aria-label="Destinos desta leva">
+              <div class="world-jumps" id="worldJumps" aria-label="Destinos desta leva">
                 <button type="button" class="clay-press" data-world-jump="edinburgh">Edimburgo</button>
                 <button type="button" class="clay-press" data-world-jump="glasgow">Glasgow</button>
                 <button type="button" class="clay-press" data-world-jump="finland">Finlândia</button>
@@ -2447,6 +2596,74 @@
                 <p class="world-status" data-world-status="germany" aria-live="polite">Comunidade aberta para ler; entre para publicar, seguir e conversar.</p>
               </div>
             </article>
+            <div id="worldTeamCards" style="display:contents"></div>
+          </div>
+
+          <div class="panel clay-2" data-team-only style="margin-top:18px">
+            <h2 class="title" style="font-size:21px">Destinos da equipe</h2>
+            <p class="muted" style="font-weight:600;margin:6px 0 0;line-height:1.55">Só a equipe vê este painel. Adicione um destino novo à curadoria: ele entra na grade acima com comunidade e sala temática, igual aos destinos fixos. Use foto livre ou própria, com crédito.</p>
+            <div id="wdTeamList"></div>
+            <form class="team-form" id="worldDestForm" style="border-top:0;padding-top:6px">
+              <h4 id="wdFormTitle">Adicionar destino</h4>
+              <div class="grid2">
+                <div>
+                  <label class="flabel" for="wdTitle">Título</label>
+                  <input class="field clay-inset" id="wdTitle" type="text" maxlength="60" placeholder="Ex.: Lisboa" />
+                </div>
+                <div>
+                  <label class="flabel" for="wdPlace">Local (cidade, país)</label>
+                  <input class="field clay-inset" id="wdPlace" type="text" maxlength="60" placeholder="Ex.: Lisboa, Portugal" />
+                </div>
+              </div>
+              <label class="flabel" for="wdKicker">Chamada curta</label>
+              <input class="field clay-inset" id="wdKicker" type="text" maxlength="80" placeholder="Ex.: Bondinhos, miradouros e pastéis de nata" />
+              <label class="flabel" for="wdLead">Descrição</label>
+              <textarea class="field clay-inset" id="wdLead" rows="3" maxlength="500" placeholder="O que faz esse lugar despertar vontade de viajar?"></textarea>
+              <label class="flabel" for="wdSee">O que ver</label>
+              <textarea class="field clay-inset" id="wdSee" rows="2" maxlength="400" placeholder="Pontos principais, bairros e passeios."></textarea>
+              <div class="grid2">
+                <div>
+                  <label class="flabel" for="wdSeason">Melhor época</label>
+                  <textarea class="field clay-inset" id="wdSeason" rows="2" maxlength="300" placeholder="Quando ir e o que muda em cada estação."></textarea>
+                </div>
+                <div>
+                  <label class="flabel" for="wdTip">Dica prática</label>
+                  <textarea class="field clay-inset" id="wdTip" rows="2" maxlength="300" placeholder="Transporte, horários, o que reservar antes."></textarea>
+                </div>
+              </div>
+              <label class="flabel" for="wdShare">Convite para compartilhar foto</label>
+              <input class="field clay-inset" id="wdShare" type="text" maxlength="160" placeholder="Ex.: Já foi a Lisboa? Compartilhe uma foto sua e conte o que mais vale a visita." />
+              <label class="flabel">Foto do destino</label>
+              <div class="card-actions" style="margin-top:0">
+                <button class="pill-btn btn-yellow clay-1 clay-press" type="button" id="wdPhotoBtn">Enviar foto</button>
+                <button class="pill-btn btn-light clay-1 clay-press" type="button" id="wdPhotoRemove" hidden>Remover foto</button>
+                <input type="file" id="wdPhotoFile" accept="image/jpeg,image/png,image/webp" hidden aria-label="Enviar foto do destino" />
+              </div>
+              <div class="wd-photo-preview" id="wdPhotoPreview"><img id="wdPhotoPreviewImg" alt="Prévia da foto do destino" /></div>
+              <p class="note">Foto livre (Wikimedia Commons, Unsplash, Pexels) ou foto própria da equipe. Sem foto, o cartão usa uma imagem de destino do app.</p>
+              <div class="grid2">
+                <div>
+                  <label class="flabel" for="wdCredit">Crédito da foto (autor)</label>
+                  <input class="field clay-inset" id="wdCredit" type="text" maxlength="80" placeholder="Ex.: Maria Silva" />
+                </div>
+                <div>
+                  <label class="flabel" for="wdCreditUrl">Link do crédito</label>
+                  <input class="field clay-inset" id="wdCreditUrl" type="url" maxlength="300" placeholder="https://…" />
+                </div>
+                <div>
+                  <label class="flabel" for="wdLicense">Licença</label>
+                  <input class="field clay-inset" id="wdLicense" type="text" maxlength="60" placeholder="Ex.: CC BY-SA 4.0" />
+                </div>
+                <div>
+                  <label class="flabel" for="wdLicenseUrl">Link da licença</label>
+                  <input class="field clay-inset" id="wdLicenseUrl" type="url" maxlength="300" placeholder="https://…" />
+                </div>
+              </div>
+              <div class="card-actions" style="margin-top:18px">
+                <button class="pill-btn btn-yellow clay-1 clay-press" type="submit" id="wdSubmit">Publicar destino</button>
+                <button class="pill-btn btn-light clay-1 clay-press" type="button" id="wdCancelEdit" hidden>Cancelar edição</button>
+              </div>
+            </form>
           </div>
 
           <div class="world-closing clay-2">
@@ -2859,6 +3076,20 @@
             </div>
           </div>
 
+
+          <div class="panel clay-2" style="margin-top:20px">
+            <h2 class="title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--turq)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Convide amigos</h2>
+            <p class="muted" style="margin:4px 0 0;font-weight:600;font-size:14px;line-height:1.55">Seu link de convite leva seu nome de usuário. Quem criar conta por ele fica registrado como vindo do seu convite — sem expor dados de ninguém.</p>
+            <div class="invite-link-row">
+              <input id="inviteLinkInput" type="text" readonly value="https://hinukito.github.io/hi-nukito/" aria-label="Seu link de convite" />
+              <button class="pill-btn btn-light clay-1 clay-press" type="button" data-invite="copy">Copiar link do convite</button>
+            </div>
+            <div class="card-actions" style="margin-top:14px">
+              <button class="pill-btn btn-yellow clay-1 clay-press" type="button" data-invite="share">Convidar amigos</button>
+              <button class="pill-btn btn-dark clay-1 clay-press" type="button" data-invite="whatsapp">WhatsApp</button>
+            </div>
+            <p class="invite-count" id="inviteCount" hidden></p>
+          </div>
 
           <div class="panel clay-2" style="margin-top:20px">
             <h2 class="title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--turq)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Termos e privacidade</h2>
@@ -3540,6 +3771,32 @@
       </div>
     </div>
 
+    <!-- ============ CONVIDAR AMIGOS ============ -->
+    <div class="legal-modal" id="inviteModal">
+      <div class="legal-card invite-sheet clay-3" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+        <div class="legal-head">
+          <div class="legal-head-top">
+            <div style="flex:1;min-width:0">
+              <h2 id="inviteTitle" tabindex="-1">Convidar amigos</h2>
+              <p class="legal-updated">Texto pronto, é só escolher onde enviar.</p>
+            </div>
+            <button class="legal-close clay-press" type="button" id="inviteClose" aria-label="Fechar convite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="legal-body">
+          <div class="invite-preview" id="invitePreview" data-i18n-skip></div>
+          <div class="invite-options">
+            <button class="pill-btn btn-yellow clay-1 clay-press" type="button" data-invite="whatsapp">Enviar pelo WhatsApp</button>
+            <button class="pill-btn btn-dark clay-1 clay-press" type="button" data-invite="share" id="inviteNativeBtn" hidden>Compartilhar…</button>
+            <button class="pill-btn btn-light clay-1 clay-press" type="button" data-invite="copy">Copiar link do convite</button>
+            <button class="pill-btn btn-light clay-1 clay-press" type="button" data-invite="copytext">Copiar texto do convite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <input type="file" id="storyFile" accept="image/jpeg,image/png,image/webp" hidden aria-label="Enviar foto da sua história" />
     <div class="toast" id="toast" role="status"></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
@@ -4185,6 +4442,8 @@
           try { currentProfile = await fetchProfile(user); }
           catch (e) { currentProfile = fallbackProfile(user); }
           applyProfileToUI();
+          if (typeof syncInviteUI === "function") syncInviteUI();
+          if (typeof persistReferral === "function") persistReferral();
           if (typeof POSTS !== "undefined") {
             POSTS.forEach(function (x) { x.mine = !!(x.userId && x.userId === user.id); });
             if (typeof renderProfilePosts === "function") renderProfilePosts();
@@ -4220,6 +4479,7 @@
         resetAccountState();
         applyProfileToUI();
         syncAuthUI();
+        if (typeof syncInviteUI === "function") syncInviteUI();
         closeAuth();
         showAuth("access");
         if (typeof go === "function") go("feed");
@@ -4396,7 +4656,8 @@
               birthdate: birth.value.trim() + "-01-01",
               birth_year: parseInt(birth.value.trim(), 10),
               lang: window.HN_LANG || "pt",
-              city: ""
+              city: "",
+              referral: (typeof pendingReferral !== "undefined" && pendingReferral) ? pendingReferral : ""
             } }
           });
           if (res.error) throw res.error;
@@ -4558,6 +4819,11 @@
           ["orlando", ["orlando", "magic kingdom", "disney"]],
           ["germany", ["alemanha", "germany", "alemania", "salzwedel", "enxaimel"]]
         ];
+        if (typeof teamDestinations !== "undefined") {
+          teamDestinations.forEach(function (d) {
+            worldMatches.push([d.id, [normText(d.title), normText(d.place || "")]]);
+          });
+        }
         var worldId = null;
         worldMatches.forEach(function (entry) {
           if (!worldId && entry[1].some(function (term) { return normalized.indexOf(term) >= 0; })) worldId = entry[0];
@@ -5586,7 +5852,8 @@
           (res.data || []).forEach(function (r) {
             var name = r.community;
             if (!name || /^Sala · /.test(name) || /^Conteúdos/.test(name) ||
-                /^Comentários · /.test(name) || /^Curtidas · /.test(name)) return;
+                /^Comentários · /.test(name) || /^Curtidas · /.test(name) ||
+                /^Desafio semanal · /.test(name) || /^Destinos do mundo · /.test(name)) return;
             if (!authorsByComm[name]) authorsByComm[name] = {};
             if (r.user_id) authorsByComm[name][r.user_id] = true;
           });
@@ -7838,7 +8105,7 @@
             .order("created_at", { ascending: false }).limit(200);
           if (res.error) throw res.error;
           var rows = (res.data || []).filter(function (r) {
-            return !/^(Sala|Comentários|Curtidas) · /.test(r.community || "");
+            return !/^(Sala|Comentários|Curtidas|Desafio semanal|Destinos do mundo) · /.test(r.community || "");
           });
           var inter = await fetchInteractions(rows.map(function (r) { return r.id; }));
           var authors = await fetchAuthors(rows);
@@ -9243,7 +9510,7 @@
           var items = [];
           (results[0].data || []).forEach(function (r) { items.push({ table: "posts", row: r, where: "Feed" }); });
           (results[1].data || []).forEach(function (r) {
-            if (/^(Sala|Comentários|Curtidas) · /.test(r.community || "")) return;
+            if (/^(Sala|Comentários|Curtidas|Desafio semanal|Destinos do mundo) · /.test(r.community || "")) return;
             items.push({ table: "community_posts", row: r, where: r.community || "Comunidade" });
           });
           items.sort(function (a, b) {
@@ -9360,6 +9627,701 @@
           }
         }
       });
+      /* ---------------- Povoamento: convite, instalar, desafio, destinos da equipe ----------------
+         Convite com 1 toque, aviso de adicionar à tela inicial, desafio
+         semanal editável pela equipe e destinos novos da curadoria.
+         Desafio e destinos da equipe ficam gravados em community_posts,
+         em comunidades reservadas ("Desafio semanal · equipe" e
+         "Destinos do mundo · equipe"), no mesmo padrão dos registros
+         internos que o app já usa. Só vale registro de conta da equipe
+         (profiles.role admin/team); o resto é ignorado na leitura. */
+      var INVITE_BASE = "https://hinukito.github.io/hi-nukito/";
+      var pendingReferral = null;
+      (function captureReferral() {
+        try {
+          var p = new URLSearchParams(location.search);
+          var v = p.get("convite") || p.get("ref");
+          if (v && /^[A-Za-z0-9._-]{2,40}$/.test(v)) {
+            pendingReferral = v.replace(/^@/, "");
+            try { sessionStorage.setItem("hi-nukito-convite", pendingReferral); } catch (e) { /* segue só nesta visita */ }
+          }
+          if (!pendingReferral) {
+            try {
+              var s = sessionStorage.getItem("hi-nukito-convite");
+              if (s && /^[A-Za-z0-9._-]{2,40}$/.test(s)) pendingReferral = s;
+            } catch (e) { /* sem sessionStorage, segue sem convite */ }
+          }
+          if (p.has("convite") || p.has("ref")) {
+            p.delete("convite"); p.delete("ref");
+            var qs = p.toString();
+            history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+          }
+        } catch (e) { /* endereço sem parâmetro de convite */ }
+      })();
+      function syncReferralNote() {
+        var note = document.getElementById("referralNote");
+        var text = document.getElementById("referralNoteText");
+        if (!note || !text) return;
+        if (pendingReferral && !currentUser) {
+          text.textContent = "Você veio pelo convite de @" + pendingReferral +
+            ". Ao criar sua conta, registramos essa origem, sem expor seus dados.";
+          note.hidden = false;
+        } else note.hidden = true;
+      }
+      var referralPersistedFor = null;
+      function persistReferral() {
+        if (!sb || !currentUser || referralPersistedFor === currentUser.id) return;
+        var meta = currentUser.user_metadata || {};
+        var ref = meta.referral || pendingReferral;
+        if (!ref || (currentProfile && currentProfile.referral)) return;
+        referralPersistedFor = currentUser.id;
+        /* campo referral no perfil, quando a coluna existir; a origem já
+           fica registrada nos metadados do cadastro de qualquer forma */
+        sb.from("profiles").update({ referral: ref }).eq("id", currentUser.id)
+          .then(function () {}, function () {});
+      }
+      function myUsername() {
+        if (currentProfile && currentProfile.username) return String(currentProfile.username).replace(/^@/, "");
+        var meta = (currentUser && currentUser.user_metadata) || {};
+        if (meta.username) return String(meta.username).replace(/^@/, "");
+        if (currentUser && typeof profile !== "undefined" && profile.handle) return profile.handle.replace(/^@/, "");
+        return "";
+      }
+      function inviteLink() {
+        var u = currentUser ? myUsername() : "";
+        return INVITE_BASE + (u ? "?convite=" + encodeURIComponent(u) : "");
+      }
+      function inviteMessage() {
+        var link = inviteLink();
+        if (window.HN_LANG === "en") return "Hi! I'm on Hi Nukito, a free travel social network to discover places through the eyes of people who have been there — and share yours. Create your account and come travel with me: " + link;
+        if (window.HN_LANG === "es") return "¡Hola! Estoy en Hi Nukito, una red social de viajes gratuita para descubrir lugares con los ojos de quienes ya fueron — y compartir los tuyos. Crea tu cuenta y ven a viajar conmigo: " + link;
+        return "Oi! Estou no Hi Nukito, uma rede social de viagens gratuita para descobrir lugares pelos olhos de quem já foi — e compartilhar os seus. Cria sua conta e vem viajar comigo: " + link;
+      }
+      function copyText(text, okMsg) {
+        function done() { toast(okMsg); }
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
+          } catch (e) { toast("Não consegui copiar agora. Copie o link do seu perfil."); }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else fallback();
+      }
+      var inviteLastFocus = null;
+      function openInviteSheet() {
+        var modal = $("#inviteModal");
+        if (!modal) return;
+        inviteLastFocus = document.activeElement;
+        $("#invitePreview").textContent = inviteMessage();
+        $("#inviteNativeBtn").hidden = !navigator.share;
+        modal.classList.add("open");
+        $("#inviteTitle").focus({ preventScroll: true });
+      }
+      function closeInviteSheet() {
+        var modal = $("#inviteModal");
+        if (!modal || !modal.classList.contains("open")) return;
+        modal.classList.remove("open");
+        if (inviteLastFocus && inviteLastFocus.focus) inviteLastFocus.focus({ preventScroll: true });
+      }
+      function shareInvite(mode) {
+        if (mode === "whatsapp") {
+          window.open("https://wa.me/?text=" + encodeURIComponent(inviteMessage()), "_blank", "noopener,noreferrer");
+          closeInviteSheet();
+          return;
+        }
+        if (mode === "copy") { copyText(inviteLink(), "Link de convite copiado!"); closeInviteSheet(); return; }
+        if (mode === "copytext") { copyText(inviteMessage(), "Texto do convite copiado!"); closeInviteSheet(); return; }
+        /* compartilhamento nativo; sem ele, abre as opções */
+        if (navigator.share) {
+          var msg = inviteMessage();
+          var link = inviteLink();
+          navigator.share({ title: "Hi Nukito", text: msg.replace(link, "").trim(), url: link })
+            .then(function () { closeInviteSheet(); }, function (err) {
+              if (err && err.name === "AbortError") return;
+              openInviteSheet();
+            });
+        } else openInviteSheet();
+      }
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-invite]");
+        if (b) { shareInvite(b.getAttribute("data-invite")); return; }
+        if (e.target.closest && e.target.closest("#inviteClose")) { closeInviteSheet(); return; }
+        if (e.target.id === "inviteModal") closeInviteSheet();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeInviteSheet();
+      });
+      var inviteCountFor = null;
+      function syncInviteUI() {
+        var input = document.getElementById("inviteLinkInput");
+        if (input) input.value = inviteLink();
+        syncReferralNote();
+        var countEl = document.getElementById("inviteCount");
+        if (!countEl) return;
+        if (!sb || !currentUser || !myUsername()) { countEl.hidden = true; return; }
+        if (inviteCountFor === currentUser.id) return;
+        inviteCountFor = currentUser.id;
+        sb.from("profiles").select("id", { count: "exact", head: true })
+          .eq("referral", myUsername())
+          .then(function (res) {
+            if (res.error || typeof res.count !== "number") { countEl.hidden = true; return; }
+            countEl.textContent = res.count === 0
+              ? "Ninguém entrou pelo seu convite ainda. Envie para a primeira pessoa!"
+              : res.count === 1
+                ? "1 viajante já entrou pelo seu convite."
+                : res.count + " viajantes já entraram pelo seu convite.";
+            countEl.hidden = false;
+          }, function () { countEl.hidden = true; });
+      }
+
+      /* ----- Adicionar à tela inicial (sem prometer loja) ----- */
+      var deferredInstallPrompt = null;
+      function isStandaloneApp() {
+        return !!((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          navigator.standalone === true);
+      }
+      function installPlatform() {
+        var ua = navigator.userAgent || "";
+        if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
+        if (/android/i.test(ua)) return "android";
+        return "desktop";
+      }
+      function installDismissed() {
+        try {
+          var ts = parseInt(localStorage.getItem("hi-nukito-install-dismissed") || "0", 10);
+          return ts > 0 && (Date.now() - ts) < 30 * 24 * 60 * 60 * 1000;
+        } catch (e) { return false; }
+      }
+      function syncInstallBar() {
+        var bar = document.getElementById("installBar");
+        if (!bar) return;
+        if (isStandaloneApp() || installDismissed()) { bar.hidden = true; return; }
+        var hint = document.getElementById("installHint");
+        var btn = document.getElementById("btnInstallApp");
+        if (deferredInstallPrompt) {
+          hint.textContent = "Um toque e o Hi Nukito vira ícone na sua tela inicial, sem passar por loja de aplicativos.";
+          btn.hidden = false;
+        } else {
+          btn.hidden = true;
+          var platform = installPlatform();
+          hint.textContent = platform === "ios"
+            ? "No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”."
+            : platform === "android"
+              ? "No menu do navegador (⋮), toque em “Adicionar à tela inicial” ou “Instalar app”."
+              : "No menu do navegador, escolha “Instalar Hi Nukito” ou “Adicionar à tela inicial”, se aparecer.";
+        }
+        bar.hidden = false;
+      }
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        syncInstallBar();
+      });
+      window.addEventListener("appinstalled", function () {
+        deferredInstallPrompt = null;
+        var bar = document.getElementById("installBar");
+        if (bar) bar.hidden = true;
+        toast("Hi Nukito adicionado à sua tela inicial!");
+      });
+      (function initInstallBar() {
+        var dismiss = document.getElementById("btnInstallDismiss");
+        if (dismiss) dismiss.addEventListener("click", function () {
+          try { localStorage.setItem("hi-nukito-install-dismissed", String(Date.now())); } catch (e) { /* some nesta visita */ }
+          document.getElementById("installBar").hidden = true;
+        });
+        var btn = document.getElementById("btnInstallApp");
+        if (btn) btn.addEventListener("click", function () {
+          if (!deferredInstallPrompt) return;
+          var promptEvent = deferredInstallPrompt;
+          deferredInstallPrompt = null;
+          promptEvent.prompt();
+          if (promptEvent.userChoice) promptEvent.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") document.getElementById("installBar").hidden = true;
+            else syncInstallBar();
+          }, function () { syncInstallBar(); });
+        });
+      })();
+
+      /* ----- Desafio semanal ----- */
+      var CHALLENGE_COMMUNITY = "Desafio semanal · equipe";
+      var CHALLENGE_SEED = {
+        title: "Foto da semana: seu lugar favorito no mundo",
+        desc: "Publique uma foto sua do lugar que você mais ama — ou do que mais sonha conhecer — e conte por que ele é especial. Use a hashtag do desafio para sua foto entrar na contagem.",
+        hashtag: "#DesafioHiNukito",
+        ends: "2026-12-24",
+        seed: true
+      };
+      var currentChallenge = CHALLENGE_SEED;
+      var challengeCount = null;
+      function validHashtag(v) {
+        return /^#[A-Za-zÀ-ÖØ-öø-ÿ0-9_]{2,39}$/.test(String(v || ""));
+      }
+      function parseTeamRecord(body, marker) {
+        var s = String(body || "");
+        if (s.indexOf(marker + " ") !== 0) return null;
+        try {
+          var data = JSON.parse(s.slice(marker.length + 1));
+          return (data && typeof data === "object") ? data : null;
+        } catch (e) { return null; }
+      }
+      function isTeamAuthor(authors, row) {
+        var a = authors && row ? authors[row.user_id] : null;
+        return !!a && (a.role === "admin" || a.role === "team");
+      }
+      function challengeEnded(ch) {
+        if (!ch || !ch.ends) return false;
+        var end = new Date(ch.ends + "T23:59:59");
+        return !isNaN(end.getTime()) && Date.now() > end.getTime();
+      }
+      function challengeDateLabel(iso) {
+        var d = new Date(iso + "T12:00:00");
+        if (isNaN(d.getTime())) return "";
+        var locale = window.HN_LANG === "en" ? "en-US" : window.HN_LANG === "es" ? "es-ES" : "pt-BR";
+        return d.toLocaleDateString(locale, { day: "numeric", month: "long" });
+      }
+      function renderChallenge() {
+        var body = document.getElementById("challengeBody");
+        var until = document.getElementById("challengeUntil");
+        if (!body) return;
+        var ch = currentChallenge;
+        var ended = challengeEnded(ch);
+        if (until) {
+          if (ch.ends && !ended) {
+            until.innerHTML = "<span>Até</span> <span data-i18n-skip>" + esc(challengeDateLabel(ch.ends)) + "</span>";
+            until.hidden = false;
+          } else until.hidden = true;
+        }
+        var skip = ch.seed ? "" : " data-i18n-skip";
+        var countHtml = "";
+        if (challengeCount !== null) {
+          countHtml = '<span class="challenge-count">' + esc(
+            challengeCount === 0 ? "Nenhuma foto ainda — seja a primeira pessoa a participar!"
+            : challengeCount === 1 ? "1 foto participando"
+            : challengeCount + " fotos participando") + "</span>";
+        }
+        body.innerHTML =
+          "<h3" + skip + ">" + esc(ch.title) + "</h3>" +
+          (ch.desc ? '<p class="ch-desc"' + skip + ">" + esc(ch.desc) + "</p>" : "") +
+          (ended ? '<p class="ch-desc">Este desafio já terminou. O próximo entra em breve — fique de olho no feed.</p>' : "") +
+          '<div class="challenge-meta">' +
+            '<button type="button" class="hashtag-chip clay-press" id="btnChallengeHashtag" aria-label="Copiar hashtag do desafio">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>' +
+              "<span data-i18n-skip>" + esc(ch.hashtag) + "</span></button>" +
+            countHtml +
+          "</div>" +
+          '<div class="card-actions" style="margin-top:16px">' +
+            (ended ? "" : '<button type="button" class="btn-yellow clay-1 clay-press" id="btnChallengeJoin" style="min-height:46px;padding:10px 20px;font-size:15px">Participar do desafio</button>') +
+            '<button type="button" class="btn-light clay-1 clay-press" id="btnEditChallenge" data-team-only style="min-height:46px;padding:10px 20px;font-size:15px">Editar desafio</button>' +
+          "</div>";
+      }
+      async function loadChallengeCount() {
+        if (!sb || !currentChallenge.hashtag) return;
+        var pattern = "%" + currentChallenge.hashtag.replace(/_/g, "\\_") + "%";
+        try {
+          var results = await Promise.all([
+            sb.from("posts").select("id", { count: "exact", head: true }).ilike("body", pattern),
+            sb.from("community_posts").select("id", { count: "exact", head: true }).ilike("body", pattern)
+              .neq("community", CHALLENGE_COMMUNITY).neq("community", DEST_COMMUNITY)
+          ]);
+          var total = 0, ok = false;
+          results.forEach(function (r) {
+            if (!r.error && typeof r.count === "number") { total += r.count; ok = true; }
+          });
+          if (ok) { challengeCount = total; renderChallenge(); }
+        } catch (e) { /* contagem fica oculta sem número inventado */ }
+      }
+      async function loadChallenge() {
+        renderChallenge();
+        if (!sb) return;
+        try {
+          var res = await sb.from("community_posts").select("*")
+            .eq("community", CHALLENGE_COMMUNITY)
+            .order("created_at", { ascending: false }).limit(20);
+          if (!res.error && res.data && res.data.length) {
+            var authors = await fetchAuthors(res.data);
+            for (var i = 0; i < res.data.length; i++) {
+              if (!isTeamAuthor(authors, res.data[i])) continue;
+              var data = parseTeamRecord(res.data[i].body, "HN_DESAFIO_V1");
+              if (data && data.title && validHashtag(data.hashtag)) {
+                currentChallenge = {
+                  title: String(data.title).slice(0, 90),
+                  desc: String(data.desc || "").slice(0, 400),
+                  hashtag: data.hashtag,
+                  ends: /^\d{4}-\d{2}-\d{2}$/.test(data.ends || "") ? data.ends : "",
+                  seed: false
+                };
+                break;
+              }
+            }
+            renderChallenge();
+          }
+        } catch (e) { /* mantém o desafio inicial na tela */ }
+        loadChallengeCount();
+      }
+      (function initChallenge() {
+        var card = document.getElementById("challengeCard");
+        if (!card) return;
+        card.addEventListener("click", function (e) {
+          if (e.target.closest("#btnChallengeHashtag")) {
+            copyText(currentChallenge.hashtag, "Hashtag copiada!");
+            return;
+          }
+          if (e.target.closest("#btnChallengeJoin")) {
+            if (!requireLogin("participar do desafio")) return;
+            var t = $("#composerText");
+            if (t && t.value.indexOf(currentChallenge.hashtag) < 0) {
+              t.value = (t.value.trim() ? t.value.trim() + " " : "") + currentChallenge.hashtag + " ";
+            }
+            go("feed");
+            setTimeout(function () {
+              if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.focus(); }
+            }, 120);
+            toast("Escreva sua jornada, escolha a foto e publique com a hashtag do desafio.");
+            return;
+          }
+          if (e.target.closest("#btnEditChallenge")) {
+            if (!isTeam()) { toast("Só a equipe pode editar o desafio da semana."); return; }
+            $("#chTitle").value = currentChallenge.title || "";
+            $("#chDesc").value = currentChallenge.desc || "";
+            $("#chHashtag").value = currentChallenge.hashtag || "";
+            $("#chEnds").value = currentChallenge.ends || "";
+            $("#challengeForm").hidden = false;
+            $("#challengeForm").scrollIntoView({ behavior: "smooth", block: "center" });
+            $("#chTitle").focus({ preventScroll: true });
+          }
+        });
+        $("#chCancel").addEventListener("click", function () { $("#challengeForm").hidden = true; });
+        $("#challengeForm").addEventListener("submit", async function (ev) {
+          ev.preventDefault();
+          if (!isTeam()) { toast("Só a equipe pode editar o desafio da semana."); return; }
+          var title = $("#chTitle").value.trim();
+          var desc = $("#chDesc").value.trim();
+          var hashtag = $("#chHashtag").value.trim().replace(/\s+/g, "");
+          if (hashtag && hashtag.charAt(0) !== "#") hashtag = "#" + hashtag;
+          var ends = $("#chEnds").value;
+          if (title.length < 4) { toast("Dê um título para o desafio."); $("#chTitle").focus(); return; }
+          if (!validHashtag(hashtag)) { toast("Confira a hashtag: use letras, números e underline, sem espaços."); $("#chHashtag").focus(); return; }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(ends)) { toast("Escolha o prazo do desafio."); $("#chEnds").focus(); return; }
+          var btn = $("#chSave");
+          setSubmitBusy(btn, true, "Salvando…");
+          try {
+            var payload = { title: title, desc: desc, hashtag: hashtag, ends: ends };
+            var res = await sb.from("community_posts").insert({
+              community: CHALLENGE_COMMUNITY, user_id: currentUser.id,
+              author_name: displayName(),
+              body: "HN_DESAFIO_V1 " + JSON.stringify(payload),
+              photo_url: null
+            }).select().single();
+            if (res.error) throw res.error;
+            currentChallenge = { title: title, desc: desc, hashtag: hashtag, ends: ends, seed: false };
+            challengeCount = null;
+            $("#challengeForm").hidden = true;
+            renderChallenge();
+            loadChallengeCount();
+            toast("Desafio da semana atualizado!");
+          } catch (err) {
+            toast("Não consegui salvar o desafio agora: " + friendlyError(err));
+          } finally {
+            setSubmitBusy(btn, false);
+          }
+        });
+      })();
+
+      /* ----- Destinos do mundo adicionados pela equipe ----- */
+      var DEST_COMMUNITY = "Destinos do mundo · equipe";
+      var teamDestinations = [];
+      var wdPhoto = null;
+      var editingWdId = null;
+      function safeExternalUrl(v) {
+        var s = String(v || "").trim();
+        return /^https:\/\/[^\s"'<>]+$/.test(s) ? s : "";
+      }
+      function teamDestCardHTML(d) {
+        var photo = safeImgSrc(d.photo) || IMAGES.coast;
+        var credit = "";
+        if (d.credit || d.license) {
+          var creditPart = d.credit
+            ? (safeExternalUrl(d.creditUrl)
+                ? '<a href="' + esc(safeExternalUrl(d.creditUrl)) + '" target="_blank" rel="noopener noreferrer" data-i18n-skip>' + esc(d.credit) + "</a>"
+                : "<span data-i18n-skip>" + esc(d.credit) + "</span>")
+            : "";
+          var licensePart = d.license
+            ? (safeExternalUrl(d.licenseUrl)
+                ? '<a href="' + esc(safeExternalUrl(d.licenseUrl)) + '" target="_blank" rel="noopener noreferrer" data-i18n-skip>' + esc(d.license) + "</a>"
+                : "<span data-i18n-skip>" + esc(d.license) + "</span>")
+            : "";
+          credit = "<figcaption><span>Foto:</span> " + creditPart +
+            (creditPart && licensePart ? " <span>·</span> " : "") + licensePart + "</figcaption>";
+        }
+        var facts = "";
+        [["O que ver", d.see], ["Melhor época", d.season], ["Dica prática", d.tip]].forEach(function (pair) {
+          if (pair[1]) facts += "<div><dt>" + pair[0] + '</dt><dd data-i18n-skip>' + esc(pair[1]) + "</dd></div>";
+        });
+        return '<article class="world-card clay-2" id="world-' + esc(d.id) + '">' +
+          "<figure>" +
+            '<img src="' + esc(photo) + '" alt="" loading="lazy" data-i18n-skip />' +
+            '<span class="place-chip" data-i18n-skip>' + esc(d.place || d.title) + "</span>" +
+            credit +
+          "</figure>" +
+          '<div class="inner">' +
+            (d.kicker ? '<p class="world-kicker" data-i18n-skip>' + esc(d.kicker) + "</p>" : "") +
+            '<h2 data-i18n-skip>' + esc(d.title) + "</h2>" +
+            (d.lead ? '<p class="lead" data-i18n-skip>' + esc(d.lead) + "</p>" : "") +
+            (facts ? '<dl class="world-facts">' + facts + "</dl>" : "") +
+            (d.share ? '<p class="world-share" data-i18n-skip>' + esc(d.share) + "</p>" : "") +
+            '<div class="card-actions world-actions">' +
+              '<button type="button" class="btn-dark clay-1 clay-press" data-world-community="' + esc(d.id) + '">Abrir comunidade</button>' +
+              '<button type="button" class="btn-turq clay-1 clay-press" data-world-room="' + esc(d.id) + '">Criar sala temática</button>' +
+              '<button type="button" class="btn-yellow clay-1 clay-press world-share-btn" data-world-share="' + esc(d.id) + '">Compartilhar minha foto</button>' +
+            "</div>" +
+            '<p class="world-status" data-world-status="' + esc(d.id) + '" aria-live="polite">Comunidade aberta para ler; entre para publicar, seguir e conversar.</p>' +
+          "</div></article>";
+      }
+      function syncTeamDestinationsUI() {
+        var wrap = document.getElementById("worldTeamCards");
+        if (wrap) wrap.innerHTML = teamDestinations.map(teamDestCardHTML).join("");
+        var jumps = document.getElementById("worldJumps");
+        if (jumps) {
+          $$(".team-jump", jumps).forEach(function (b) { b.remove(); });
+          teamDestinations.forEach(function (d) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "clay-press team-jump";
+            b.setAttribute("data-world-jump", d.id);
+            b.setAttribute("data-i18n-skip", "");
+            b.textContent = d.title;
+            jumps.appendChild(b);
+          });
+        }
+        if (typeof WORLD_DESTINATIONS !== "undefined") {
+          for (var i = WORLD_DESTINATIONS.length - 1; i >= 0; i--) {
+            if (WORLD_DESTINATIONS[i].team) WORLD_DESTINATIONS.splice(i, 1);
+          }
+          teamDestinations.forEach(function (d) {
+            WORLD_DESTINATIONS.push({
+              id: d.id, team: true,
+              community: d.place || d.title,
+              roomName: d.title + " — dicas e fotos",
+              roomTopic: "Conversa sobre " + (d.place || d.title) + ": o que ver, melhor época e dicas de quem já foi.",
+              sharePrefix: "Minha foto de " + d.title + ": ",
+              keywords: [normText(d.title), normText(d.place || "")]
+            });
+          });
+        }
+        if (typeof COMMS !== "undefined") {
+          teamDestinations.forEach(function (d) {
+            var name = d.place || d.title;
+            var existing = commByName(name);
+            if (!existing) {
+              COMMS.push({
+                img: safeImgSrc(d.photo) || "coast", name: name,
+                desc: d.lead || "Destino da curadoria do Hi Nukito: fotos, dicas e histórias de quem já foi.",
+                authors: {}, countLoaded: false, joined: false, teamDestId: d.id
+              });
+            } else if (existing.teamDestId === d.id) {
+              existing.img = safeImgSrc(d.photo) || "coast";
+              if (d.lead) existing.desc = d.lead;
+            }
+          });
+          if (typeof renderComms === "function") renderComms(currentCommFilter());
+        }
+        var list = document.getElementById("wdTeamList");
+        if (list) {
+          list.innerHTML = teamDestinations.length
+            ? teamDestinations.map(function (d) {
+                return '<div class="team-dest-row"><div class="grow"><span data-i18n-skip>' + esc(d.title) + "</span>" +
+                  "<small data-i18n-skip>" + esc(d.place || "") + "</small></div>" +
+                  '<button type="button" class="pill-btn btn-light clay-1 clay-press" data-wd-edit="' + esc(d.id) + '">Editar</button>' +
+                  '<button type="button" class="pill-btn clay-1 clay-press" data-wd-remove="' + esc(d.id) + '" style="background:var(--coral-soft);color:var(--danger)">Remover</button></div>';
+              }).join("")
+            : '<p class="muted" style="font-weight:700;margin:12px 0 0">Nenhum destino da equipe além dos fixos ainda. Adicione o primeiro no formulário abaixo.</p>';
+        }
+        if (typeof renderWorldDestinationStates === "function") renderWorldDestinationStates();
+      }
+      async function loadTeamDestinations() {
+        if (!sb) { syncTeamDestinationsUI(); return; }
+        try {
+          var res = await sb.from("community_posts").select("*")
+            .eq("community", DEST_COMMUNITY)
+            .order("created_at", { ascending: false }).limit(200);
+          if (res.error) throw res.error;
+          var rows = res.data || [];
+          var authors = await fetchAuthors(rows);
+          var seen = {}, list = [];
+          rows.forEach(function (row) {
+            if (!isTeamAuthor(authors, row)) return;
+            var data = parseTeamRecord(row.body, "HN_DESTINO_V1");
+            if (!data || !data.id || seen[data.id]) return;
+            seen[data.id] = true;
+            if (data.removed) return;
+            if (!data.title || /[<>]/.test(String(data.title)) || /[<>]/.test(String(data.place || ""))) return;
+            list.push({
+              id: String(data.id).slice(0, 80),
+              title: String(data.title).slice(0, 60),
+              place: String(data.place || "").slice(0, 60),
+              kicker: String(data.kicker || "").slice(0, 80),
+              lead: String(data.lead || "").slice(0, 500),
+              see: String(data.see || "").slice(0, 400),
+              season: String(data.season || "").slice(0, 300),
+              tip: String(data.tip || "").slice(0, 300),
+              share: String(data.share || "").slice(0, 160),
+              photo: safeImgSrc(data.photo) || "",
+              credit: String(data.credit || "").slice(0, 80),
+              creditUrl: safeExternalUrl(data.creditUrl),
+              license: String(data.license || "").slice(0, 60),
+              licenseUrl: safeExternalUrl(data.licenseUrl)
+            });
+          });
+          teamDestinations = list.reverse();
+        } catch (e) { /* mantém os destinos fixos; nenhum destino inventado */ }
+        syncTeamDestinationsUI();
+      }
+      function setWdPhoto(dataUrl) {
+        wdPhoto = dataUrl || null;
+        var prev = document.getElementById("wdPhotoPreview");
+        if (prev) {
+          prev.style.display = wdPhoto ? "block" : "none";
+          if (wdPhoto) document.getElementById("wdPhotoPreviewImg").src = wdPhoto;
+        }
+        var remove = document.getElementById("wdPhotoRemove");
+        if (remove) remove.hidden = !wdPhoto;
+      }
+      function resetWdForm() {
+        editingWdId = null;
+        ["wdTitle", "wdPlace", "wdKicker", "wdLead", "wdSee", "wdSeason", "wdTip", "wdShare",
+         "wdCredit", "wdCreditUrl", "wdLicense", "wdLicenseUrl"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        setWdPhoto(null);
+        document.getElementById("wdFormTitle").textContent = "Adicionar destino";
+        document.getElementById("wdSubmit").textContent = "Publicar destino";
+        document.getElementById("wdCancelEdit").hidden = true;
+      }
+      (function initTeamDestinations() {
+        var form = document.getElementById("worldDestForm");
+        if (!form) return;
+        document.getElementById("wdPhotoBtn").addEventListener("click", function () {
+          document.getElementById("wdPhotoFile").click();
+        });
+        document.getElementById("wdPhotoFile").addEventListener("change", function () {
+          var f = this.files && this.files[0];
+          this.value = "";
+          if (f) fileToDataURL(f, 1100, setWdPhoto);
+        });
+        document.getElementById("wdPhotoRemove").addEventListener("click", function () { setWdPhoto(null); });
+        document.getElementById("wdCancelEdit").addEventListener("click", resetWdForm);
+        document.getElementById("wdTeamList").addEventListener("click", async function (e) {
+          var editBtn = e.target.closest("[data-wd-edit]");
+          var removeBtn = e.target.closest("[data-wd-remove]");
+          if (editBtn) {
+            var d = teamDestinations.filter(function (x) { return x.id === editBtn.getAttribute("data-wd-edit"); })[0];
+            if (!d) return;
+            editingWdId = d.id;
+            $("#wdTitle").value = d.title; $("#wdPlace").value = d.place;
+            $("#wdKicker").value = d.kicker; $("#wdLead").value = d.lead;
+            $("#wdSee").value = d.see; $("#wdSeason").value = d.season;
+            $("#wdTip").value = d.tip; $("#wdShare").value = d.share;
+            $("#wdCredit").value = d.credit; $("#wdCreditUrl").value = d.creditUrl;
+            $("#wdLicense").value = d.license; $("#wdLicenseUrl").value = d.licenseUrl;
+            setWdPhoto(d.photo || null);
+            document.getElementById("wdFormTitle").textContent = "Editar destino";
+            document.getElementById("wdSubmit").textContent = "Salvar alterações";
+            document.getElementById("wdCancelEdit").hidden = false;
+            form.scrollIntoView({ behavior: "smooth", block: "start" });
+            $("#wdTitle").focus({ preventScroll: true });
+            return;
+          }
+          if (removeBtn) {
+            if (!isTeam()) { toast("Só a equipe pode remover destinos da curadoria."); return; }
+            if (!removeBtn.getAttribute("data-confirm")) {
+              removeBtn.setAttribute("data-confirm", "1");
+              removeBtn.textContent = "Confirmar remoção?";
+              setTimeout(function () {
+                if (removeBtn.isConnected) {
+                  removeBtn.removeAttribute("data-confirm");
+                  removeBtn.textContent = "Remover";
+                }
+              }, 4000);
+              return;
+            }
+            var id = removeBtn.getAttribute("data-wd-remove");
+            removeBtn.disabled = true;
+            try {
+              var res = await sb.from("community_posts").insert({
+                community: DEST_COMMUNITY, user_id: currentUser.id,
+                author_name: displayName(),
+                body: "HN_DESTINO_V1 " + JSON.stringify({ id: id, removed: true }),
+                photo_url: null
+              }).select().single();
+              if (res.error) throw res.error;
+              teamDestinations = teamDestinations.filter(function (x) { return x.id !== id; });
+              if (editingWdId === id) resetWdForm();
+              syncTeamDestinationsUI();
+              toast("Destino removido da curadoria. As publicações da comunidade continuam lá.");
+            } catch (err) {
+              toast("Não consegui remover o destino agora: " + friendlyError(err));
+              removeBtn.disabled = false;
+            }
+          }
+        });
+        form.addEventListener("submit", async function (ev) {
+          ev.preventDefault();
+          if (!isTeam()) { toast("Só a equipe pode adicionar destinos à curadoria."); return; }
+          var title = $("#wdTitle").value.trim();
+          var place = $("#wdPlace").value.trim();
+          var lead = $("#wdLead").value.trim();
+          if (title.length < 2) { toast("Informe o título do destino."); $("#wdTitle").focus(); return; }
+          if (place.length < 2) { toast("Informe o local (cidade, país)."); $("#wdPlace").focus(); return; }
+          if (/[<>]/.test(title) || /[<>]/.test(place)) { toast("Título e local não podem ter os sinais < e >."); $("#wdTitle").focus(); return; }
+          if (lead.length < 20) { toast("Conte um pouquinho mais na descrição do destino."); $("#wdLead").focus(); return; }
+          var creditUrl = $("#wdCreditUrl").value.trim();
+          var licenseUrl = $("#wdLicenseUrl").value.trim();
+          if (creditUrl && !safeExternalUrl(creditUrl)) { toast("O link do crédito precisa começar com https://"); $("#wdCreditUrl").focus(); return; }
+          if (licenseUrl && !safeExternalUrl(licenseUrl)) { toast("O link da licença precisa começar com https://"); $("#wdLicenseUrl").focus(); return; }
+          var id = editingWdId || ("team-" + normText(title).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) +
+            "-" + Date.now().toString(36));
+          var payload = {
+            id: id, title: title, place: place,
+            kicker: $("#wdKicker").value.trim(), lead: lead,
+            see: $("#wdSee").value.trim(), season: $("#wdSeason").value.trim(),
+            tip: $("#wdTip").value.trim(), share: $("#wdShare").value.trim(),
+            photo: wdPhoto || "", credit: $("#wdCredit").value.trim(),
+            creditUrl: creditUrl, license: $("#wdLicense").value.trim(),
+            licenseUrl: licenseUrl
+          };
+          var btn = $("#wdSubmit");
+          setSubmitBusy(btn, true, "Salvando…");
+          try {
+            var res = await sb.from("community_posts").insert({
+              community: DEST_COMMUNITY, user_id: currentUser.id,
+              author_name: displayName(),
+              body: "HN_DESTINO_V1 " + JSON.stringify(payload),
+              photo_url: null
+            }).select().single();
+            if (res.error) throw res.error;
+            var wasEditing = !!editingWdId;
+            await loadTeamDestinations();
+            resetWdForm();
+            toast(wasEditing ? "Destino atualizado na curadoria!" : "Destino publicado na curadoria!");
+            var card = document.getElementById("world-" + id);
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+          } catch (err) {
+            toast("Não consegui salvar o destino agora: " + friendlyError(err));
+          } finally {
+            setSubmitBusy(btn, false);
+          }
+        });
+      })();
+
       /* ---------------- Init ---------------- */
       renderStories();
       renderFeed();
@@ -9389,6 +10351,11 @@
       loadSuggestions();
       loadRooms();
       loadExchange();
+      syncInstallBar();
+      syncReferralNote();
+      syncInviteUI();
+      loadChallenge();
+      loadTeamDestinations();
     </script>
     <script>
       /* ---------------- Idiomas: português, inglês e espanhol ----------------
@@ -9400,6 +10367,103 @@
       (function () {
         "use strict";
         var DICT = {
+"Adicionar destino": ["Add destination", "Añadir destino"],
+"Adicionar o Hi Nukito à tela inicial": ["Add Hi Nukito to your home screen", "Añade Hi Nukito a tu pantalla de inicio"],
+"Agora não": ["Not now", "Ahora no"],
+"Até": ["Until", "Hasta"],
+"Cancelar edição": ["Cancel editing", "Cancelar edición"],
+"Carregando o desafio da semana…": ["Loading this week's challenge…", "Cargando el desafío de la semana…"],
+"Chamada curta": ["Short tagline", "Frase corta"],
+"Compartilhar…": ["Share…", "Compartir…"],
+"Confira a hashtag: use letras, números e underline, sem espaços.": ["Check the hashtag: use letters, numbers and underscores, no spaces.", "Revisa el hashtag: usa letras, números y guiones bajos, sin espacios."],
+"Conte o que a pessoa publica e por que vale participar.": ["Say what people post and why it's worth joining.", "Cuenta qué publica la persona y por qué vale la pena participar."],
+"Conte um pouquinho mais na descrição do destino.": ["Tell us a little more in the destination description.", "Cuenta un poco más en la descripción del destino."],
+"Convide amigos": ["Invite friends", "Invita a tus amigos"],
+"Convide amigos para o Hi Nukito": ["Invite friends to Hi Nukito", "Invita a tus amigos a Hi Nukito"],
+"Convite para compartilhar foto": ["Invitation to share a photo", "Invitación para compartir una foto"],
+"Copiar hashtag do desafio": ["Copy the challenge hashtag", "Copiar el hashtag del desafío"],
+"Copiar link": ["Copy link", "Copiar enlace"],
+"Copiar link do convite": ["Copy invite link", "Copiar enlace de invitación"],
+"Copiar texto do convite": ["Copy invite text", "Copiar texto de la invitación"],
+"Crédito da foto (autor)": ["Photo credit (author)", "Crédito de la foto (autor)"],
+"Dê um título para o desafio.": ["Give the challenge a title.", "Ponle un título al desafío."],
+"Descrição": ["Description", "Descripción"],
+"Desafio da semana": ["Challenge of the week", "Desafío de la semana"],
+"Desafio da semana atualizado!": ["Weekly challenge updated!", "¡Desafío de la semana actualizado!"],
+"Destino atualizado na curadoria!": ["Destination updated in the collection!", "¡Destino actualizado en la selección!"],
+"Destino publicado na curadoria!": ["Destination published in the collection!", "¡Destino publicado en la selección!"],
+"Destino removido da curadoria. As publicações da comunidade continuam lá.": ["Destination removed from the collection. The community posts stay there.", "Destino retirado de la selección. Las publicaciones de la comunidad siguen ahí."],
+"Destinos da equipe": ["Team destinations", "Destinos del equipo"],
+"Editar desafio": ["Edit challenge", "Editar desafío"],
+"Editar desafio da semana": ["Edit this week's challenge", "Editar el desafío de la semana"],
+"Editar destino": ["Edit destination", "Editar destino"],
+"Enviar foto": ["Upload photo", "Enviar foto"],
+"Enviar foto do destino": ["Upload destination photo", "Enviar foto del destino"],
+"Enviar pelo WhatsApp": ["Send via WhatsApp", "Enviar por WhatsApp"],
+"Escolha o prazo do desafio.": ["Choose the challenge deadline.", "Elige el plazo del desafío."],
+"Escreva sua jornada, escolha a foto e publique com a hashtag do desafio.": ["Write your journey, pick the photo and post with the challenge hashtag.", "Escribe tu viaje, elige la foto y publica con el hashtag del desafío."],
+"Este desafio já terminou. O próximo entra em breve — fique de olho no feed.": ["This challenge has ended. The next one is coming soon — keep an eye on the feed.", "Este desafío ya terminó. El próximo llega pronto — estate atento al feed."],
+"Ex.: Bondinhos, miradouros e pastéis de nata": ["E.g.: Trams, viewpoints and custard tarts", "Ej.: Tranvías, miradores y pasteles de nata"],
+"Ex.: CC BY-SA 4.0": ["E.g.: CC BY-SA 4.0", "Ej.: CC BY-SA 4.0"],
+"Ex.: Foto da semana: seu lugar favorito no mundo": ["E.g.: Photo of the week: your favorite place in the world", "Ej.: Foto de la semana: tu lugar favorito del mundo"],
+"Ex.: Já foi a Lisboa? Compartilhe uma foto sua e conte o que mais vale a visita.": ["E.g.: Been to Lisbon? Share your photo and tell us what's most worth the visit.", "Ej.: ¿Fuiste a Lisboa? Comparte tu foto y cuenta qué vale más la visita."],
+"Ex.: Lisboa": ["E.g.: Lisbon", "Ej.: Lisboa"],
+"Ex.: Lisboa, Portugal": ["E.g.: Lisbon, Portugal", "Ej.: Lisboa, Portugal"],
+"Fechar convite": ["Close invite", "Cerrar invitación"],
+"Foto da semana: seu lugar favorito no mundo": ["Photo of the week: your favorite place in the world", "Foto de la semana: tu lugar favorito del mundo"],
+"Foto do destino": ["Destination photo", "Foto del destino"],
+"Foto livre (Wikimedia Commons, Unsplash, Pexels) ou foto própria da equipe. Sem foto, o cartão usa uma imagem de destino do app.": ["Free photo (Wikimedia Commons, Unsplash, Pexels) or the team's own photo. Without a photo, the card uses a destination image from the app.", "Foto libre (Wikimedia Commons, Unsplash, Pexels) o foto propia del equipo. Sin foto, la tarjeta usa una imagen de destino de la app."],
+"Hashtag copiada!": ["Hashtag copied!", "¡Hashtag copiado!"],
+"Hashtag do desafio": ["Challenge hashtag", "Hashtag del desafío"],
+"Hi Nukito adicionado à sua tela inicial!": ["Hi Nukito added to your home screen!", "¡Hi Nukito añadido a tu pantalla de inicio!"],
+"Informe o local (cidade, país).": ["Enter the place (city, country).", "Indica el lugar (ciudad, país)."],
+"Título e local não podem ter os sinais < e >.": ["Title and place cannot contain the < and > signs.", "El título y el lugar no pueden tener los signos < y >."],
+"Informe o título do destino.": ["Enter the destination title.", "Indica el título del destino."],
+"Instalar agora": ["Install now", "Instalar ahora"],
+"Licença": ["License", "Licencia"],
+"Link de convite copiado!": ["Invite link copied!", "¡Enlace de invitación copiado!"],
+"Link da licença": ["License link", "Enlace de la licencia"],
+"Link do crédito": ["Credit link", "Enlace del crédito"],
+"Local (cidade, país)": ["Place (city, country)", "Lugar (ciudad, país)"],
+"Não consegui copiar agora. Copie o link do seu perfil.": ["I couldn't copy right now. Copy the link from your profile.", "No pude copiar ahora. Copia el enlace de tu perfil."],
+"Não consegui remover o destino agora:": ["I couldn't remove the destination right now:", "No pude retirar el destino ahora:"],
+"Não consegui salvar o desafio agora:": ["I couldn't save the challenge right now:", "No pude guardar el desafío ahora:"],
+"Não consegui salvar o destino agora:": ["I couldn't save the destination right now:", "No pude guardar el destino ahora:"],
+"Nenhum destino da equipe além dos fixos ainda. Adicione o primeiro no formulário abaixo.": ["No team destinations beyond the fixed ones yet. Add the first one in the form below.", "Aún no hay destinos del equipo además de los fijos. Añade el primero en el formulario de abajo."],
+"Nenhuma foto ainda — seja a primeira pessoa a participar!": ["No photos yet — be the first to join!", "Aún no hay fotos — ¡sé la primera persona en participar!"],
+"Ninguém entrou pelo seu convite ainda. Envie para a primeira pessoa!": ["No one has joined through your invite yet. Send it to the first person!", "Nadie entró aún con tu invitación. ¡Envíala a la primera persona!"],
+"No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.": ["In Safari, tap Share and then “Add to Home Screen”.", "En Safari, toca Compartir y luego “Añadir a pantalla de inicio”."],
+"No menu do navegador (⋮), toque em “Adicionar à tela inicial” ou “Instalar app”.": ["In the browser menu (⋮), tap “Add to Home screen” or “Install app”.", "En el menú del navegador (⋮), toca “Añadir a pantalla de inicio” o “Instalar aplicación”."],
+"No menu do navegador, escolha “Instalar Hi Nukito” ou “Adicionar à tela inicial”, se aparecer.": ["In the browser menu, choose “Install Hi Nukito” or “Add to home screen”, if it appears.", "En el menú del navegador, elige “Instalar Hi Nukito” o “Añadir a pantalla de inicio”, si aparece."],
+"O link da licença precisa começar com https://": ["The license link must start with https://", "El enlace de la licencia debe empezar con https://"],
+"O link do crédito precisa começar com https://": ["The credit link must start with https://", "El enlace del crédito debe empezar con https://"],
+"O que faz esse lugar despertar vontade de viajar?": ["What makes this place spark the urge to travel?", "¿Qué hace que este lugar despierte ganas de viajar?"],
+"Participar do desafio": ["Join the challenge", "Participar en el desafío"],
+"Pontos principais, bairros e passeios.": ["Main sights, neighborhoods and outings.", "Puntos principales, barrios y paseos."],
+"Prazo (último dia)": ["Deadline (last day)", "Plazo (último día)"],
+"Prévia da foto do destino": ["Destination photo preview", "Vista previa de la foto del destino"],
+"Publicar destino": ["Publish destination", "Publicar destino"],
+"Publique uma foto sua do lugar que você mais ama — ou do que mais sonha conhecer — e conte por que ele é especial. Use a hashtag do desafio para sua foto entrar na contagem.": ["Post your photo of the place you love most — or the one you dream of visiting — and tell us why it's special. Use the challenge hashtag so your photo joins the count.", "Publica tu foto del lugar que más amas — o del que más sueñas conocer — y cuenta por qué es especial. Usa el hashtag del desafío para que tu foto entre en la cuenta."],
+"Quando ir e o que muda em cada estação.": ["When to go and what changes each season.", "Cuándo ir y qué cambia en cada estación."],
+"Salvar desafio": ["Save challenge", "Guardar desafío"],
+"Seu link de convite": ["Your invite link", "Tu enlace de invitación"],
+"Seu link de convite leva seu nome de usuário. Quem criar conta por ele fica registrado como vindo do seu convite — sem expor dados de ninguém.": ["Your invite link carries your username. Anyone who creates an account through it is recorded as coming from your invite — without exposing anyone's data.", "Tu enlace de invitación lleva tu nombre de usuario. Quien cree una cuenta con él queda registrado como venido de tu invitación — sin exponer datos de nadie."],
+"Só a equipe pode adicionar destinos à curadoria.": ["Only the team can add destinations to the collection.", "Solo el equipo puede añadir destinos a la selección."],
+"Só a equipe pode editar o desafio da semana.": ["Only the team can edit the weekly challenge.", "Solo el equipo puede editar el desafío de la semana."],
+"Só a equipe pode remover destinos da curadoria.": ["Only the team can remove destinations from the collection.", "Solo el equipo puede retirar destinos de la selección."],
+"Só a equipe vê este formulário. Ao salvar, o desafio novo aparece no feed para todo mundo.": ["Only the team sees this form. When you save, the new challenge appears in everyone's feed.", "Solo el equipo ve este formulario. Al guardar, el nuevo desafío aparece en el feed de todos."],
+"Só a equipe vê este painel. Adicione um destino novo à curadoria: ele entra na grade acima com comunidade e sala temática, igual aos destinos fixos. Use foto livre ou própria, com crédito.": ["Only the team sees this panel. Add a new destination to the collection: it joins the grid above with a community and themed room, just like the fixed destinations. Use a free or your own photo, with credit.", "Solo el equipo ve este panel. Añade un destino nuevo a la selección: entra en la cuadrícula de arriba con comunidad y sala temática, igual que los destinos fijos. Usa una foto libre o propia, con crédito."],
+"Texto do convite copiado!": ["Invite text copied!", "¡Texto de la invitación copiado!"],
+"Texto pronto, é só escolher onde enviar.": ["Ready-made text — just choose where to send it.", "Texto listo — solo elige dónde enviarlo."],
+"Título": ["Title", "Título"],
+"Título do desafio": ["Challenge title", "Título del desafío"],
+"Transporte, horários, o que reservar antes.": ["Transport, opening hours, what to book ahead.", "Transporte, horarios, qué reservar antes."],
+"Um toque e o Hi Nukito vira ícone na sua tela inicial, sem passar por loja de aplicativos.": ["One tap and Hi Nukito becomes an icon on your home screen, no app store needed.", "Un toque y Hi Nukito se convierte en icono en tu pantalla de inicio, sin pasar por la tienda de aplicaciones."],
+"Viagem boa fica melhor com companhia. Envie o convite com um toque: o texto e o link já vão prontos.": ["A good trip gets better with company. Send the invite with one tap: the text and link are ready to go.", "Un buen viaje mejora con compañía. Envía la invitación con un toque: el texto y el enlace ya van listos."],
+"WhatsApp": ["WhatsApp", "WhatsApp"],
+"1 foto participando": ["1 photo taking part", "1 foto participando"],
+"1 viajante já entrou pelo seu convite.": ["1 traveler has already joined through your invite.", "1 viajero ya entró con tu invitación."],
+"Convidar amigos": ["Invite friends", "Invitar amigos"],
 ", troque dicas, planeje viagens e faça novos amigos!": [", swap tips, plan trips and make new friends!", ", intercambia consejos, planea viajes y haz nuevos amigos!"],
 "0 NukitoPoints": ["0 NukitoPoints", "0 NukitoPoints"],
 "0 NukitoPoints · Viajante Nível 1": ["0 NukitoPoints · Traveler Level 1", "0 NukitoPoints · Viajero Nivel 1"],
@@ -10705,6 +11769,7 @@
           "Não há plano pago nem cobrança para viajantes. O app exibe publicidade e espaços de destinos parceiros — sempre identificados como tal. Secretarias, empresas e famílias anfitriãs anunciam na área Intercâmbio e Parceiros, com conta gratuita e espaços sempre identificados.": ["There is no paid plan and no charge for travelers. The app shows advertising and partner destination spaces — always identified as such. Tourism boards, businesses, and host families advertise in the Exchange & Partners area, with a free account and spaces always identified.", "No hay plan pago ni cobro para los viajeros. La app muestra publicidad y espacios de destinos socios — siempre identificados como tales. Secretarías, empresas y familias anfitrionas anuncian en el área Intercambio y Socios, con cuenta gratuita y espacios siempre identificados."],
         };
         var ACTIONS = {
+          "participar do desafio": ["join the challenge", "participar en el desafío"],
           "continuar": ["continue", "continuar"],
           "acessar a administração": ["access the admin area", "acceder a la administración"],
           "adicionar conteúdo": ["add content", "añadir contenido"],
@@ -11020,6 +12085,14 @@
             return (l === "en" ? "Suggestion status " : "Estado de la sugerencia ") + m[1];
           if ((m = /^Story de (.+)$/.exec(s)))
             return (l === "en" ? "Story by " : "Historia de ") + m[1];
+          if ((m = /^(\d+) fotos participando$/.exec(s)))
+            return m[1] + (l === "en" ? " photos taking part" : " fotos participando");
+          if ((m = /^(\d+) viajantes já entraram pelo seu convite\.$/.exec(s)))
+            return m[1] + (l === "en" ? " travelers have already joined through your invite." : " viajeros ya entraron con tu invitación.");
+          if ((m = /^Você veio pelo convite de @([\w.-]+)\. Ao criar sua conta, registramos essa origem, sem expor seus dados\.$/.exec(s)))
+            return (l === "en"
+              ? "You came through @" + m[1] + "'s invite. When you create your account, we record that origin without exposing your data."
+              : "Viniste por la invitación de @" + m[1] + ". Al crear tu cuenta, registramos ese origen sin exponer tus datos.");
           var segs = s.split(" · ");
           if (segs.length === 4 && /^\d+ apoios$/.test(segs[3]) && isRel(segs[2]))
             return T(segs[0], l) + " · " + segs[1] + " · " + rel(segs[2], l) + " · " +
