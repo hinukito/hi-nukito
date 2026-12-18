@@ -3294,6 +3294,110 @@
       }
       .now-head .pill-btn { flex: none; margin-inline: auto; }
 
+      /* ===== Sala: topo compacto de verdade =====
+         Linha 1: voltar + nome (1 linha) + ícones. Linha 2 pequena:
+         selo + descrição em 1 linha com reticências. Descrição e
+         selos completos vão para o painel "Quem está" (Sobre a sala).
+         Cabeçalho em fluxo normal (flex none), conversa abaixo, sem
+         sobreposição. */
+      body.room-open #roomDetail { overflow: hidden; }
+      .room-topbar {
+        flex: none; position: relative; z-index: 3;
+        align-items: center; gap: 8px; padding: 8px 10px 7px;
+      }
+      .room-back { width: 36px; height: 36px; min-height: 36px; flex: none; }
+      .room-topbar #roomHead { flex: 1; min-width: 0; }
+      body.room-open .room-head {
+        padding: 7px 12px; border-radius: 16px; box-shadow: none;
+        border: 0; min-width: 0; width: 100%;
+      }
+      .room-title-line { display: block; min-width: 0; }
+      body.room-open .room-head h2 {
+        margin: 0; font-size: 16.5px; line-height: 1.25; font-weight: 800;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        display: block; -webkit-line-clamp: unset;
+      }
+      body.room-open .room-head .topic {
+        margin: 2px 0 0; font-size: 12px; line-height: 1.35; font-weight: 600;
+        color: rgba(251,246,238,.78);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        display: block; -webkit-line-clamp: unset;
+      }
+      .room-sub-badge {
+        display: inline-block; vertical-align: 1px; margin-right: 2px;
+        padding: 1px 8px; border-radius: 999px;
+        font-family: "Sora", sans-serif; font-size: 10px; font-weight: 800;
+        line-height: 1.6; color: #fff; background: var(--turq);
+      }
+      .room-sub-badge.private { background: var(--coral); }
+      .room-sub-badge.closed { background: rgba(251,246,238,.28); }
+      body.room-open .room-head .pinned-notice {
+        margin-top: 5px; padding: 4px 9px; font-size: 12px; border-radius: 10px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        display: block; -webkit-line-clamp: unset;
+      }
+      body.room-open .room-head .code-chip {
+        margin-top: 5px; padding: 2px 4px 2px 10px; font-size: 12px;
+      }
+      .room-panel-tabs { flex: none; gap: 5px; }
+      .room-panel-tabs button { width: 36px; height: 36px; min-height: 36px; }
+      .room-panel-tabs button svg { width: 17px; height: 17px; }
+      @media (max-width: 900px) {
+        .room-topbar {
+          background: var(--navy); padding: 8px 10px 8px;
+          width: 100%; max-width: none; margin: 0;
+        }
+        .room-topbar #roomHead { flex: 1; min-width: 0; width: auto; }
+        body.room-open .room-head {
+          background: transparent; padding: 0; border-radius: 0;
+          border: 0; box-shadow: none; width: 100%;
+        }
+        body.room-open .msg-list { padding-top: 12px; }
+      }
+      @media (min-width: 901px) {
+        .room-topbar { padding: 10px 12px 0; }
+        .room-panel-tabs { display: none; }
+      }
+      /* Sobre a sala (painel): descrição e selos completos */
+      .room-about { margin-bottom: 14px; }
+      .room-about .room-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+      .room-about p { margin: 8px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--dim); }
+
+      /* ===== Miniplayer expandido menor, sem texto repetido =====
+         Nada sobre o vídeo: sem escudo, sem aviso por cima. A dica é
+         uma linha só e some quando está tocando. */
+      .miniplayer .mp-shield { display: none !important; }
+      .miniplayer.expanded { max-height: min(52dvh, 460px); }
+      .miniplayer.expanded .mp-media { max-height: 200px; }
+      @media (max-width: 640px) {
+        .miniplayer.expanded { max-height: 50dvh; }
+        .miniplayer.expanded .mp-media { height: min(40vw, 158px); }
+        .miniplayer.expanded.src-spotify .mp-media { height: 152px; }
+        .miniplayer.expanded.src-audio .mp-media { height: auto; }
+      }
+      .miniplayer .mp-extra { padding: 8px 4px 2px; }
+      .miniplayer .mp-extra .volume-row { flex-wrap: nowrap; gap: 8px; }
+      .miniplayer .mp-extra .volume-row label { font-size: 12.5px; flex: none; }
+      .miniplayer .mp-extra .volume-row input[type="range"] { min-width: 56px; flex: 1; }
+      .miniplayer .mp-extra .volume-row .mini-btn {
+        flex: none; padding: 6px 10px; font-size: 12px; white-space: nowrap;
+      }
+      .miniplayer .mp-hint {
+        margin: 7px 2px 0; font-size: 12.5px; line-height: 1.45;
+        display: -webkit-box; -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .miniplayer .mp-hint:empty { display: none; }
+      .miniplayer .mp-go-room { margin-top: 8px; min-height: 36px; padding: 7px 14px; font-size: 13px; }
+      .miniplayer .mp-go-room + .mp-go-room { margin-left: 6px; }
+
+      /* Novo Post visível: primeiro atalho do feed e primeiro bloco
+         do perfil, além do + central. */
+      .shortcut.newpost, .profile-tiles button.newpost {
+        background: var(--navy); color: var(--cream);
+      }
+      .profile-tiles button.newpost svg { color: var(--yellow); }
+
 </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"></head>
   <body class="is-visitor">
@@ -3771,6 +3875,7 @@
           </div>
 
           <div class="shortcuts" role="group" aria-label="Explorar">
+            <button class="shortcut newpost clay-1 clay-press" data-go="feed" data-focus-composer="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Novo Post</span></button>
             <button class="shortcut clay-1 clay-press" data-go="explore" style="background:var(--yellow)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span class="lbl">Explorar</span></button>
             <button class="shortcut clay-1 clay-press" data-go="world" style="background:var(--coral-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span class="lbl world-lbl">Destinos do mundo</span></button>
             <button class="shortcut clay-1 clay-press" data-go="communities" style="background:var(--turq-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="lbl">Comunidades</span></button>
@@ -4472,6 +4577,7 @@
 
             <div class="profile-body">
               <div class="profile-tiles">
+                <button type="button" class="newpost clay-1 clay-press" data-go="feed" data-focus-composer="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo Post</button>
                 <button type="button" class="clay-1 clay-press" data-go="diary" style="background:var(--yellow)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Minhas Viagens</button>
                 <button type="button" class="clay-1 clay-press" data-go="diary" style="background:var(--turq-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v13.2a.5.5 0 0 0 .7.4L9 17.5l6 3 5.3-2.3a1 1 0 0 0 .7-1V4a.5.5 0 0 0-.7-.4L15 6z"/><path d="M9 3v14.5"/><path d="M15 6v14.5"/></svg>Roteiros</button>
                 <button type="button" class="clay-1 clay-press" data-go="conquistas" style="background:var(--yellow-pale)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Conquistas</button>
@@ -5153,7 +5259,6 @@
       <div class="mp-row">
         <div class="mp-media" id="mpMedia" hidden>
           <div class="mp-frame-wrap" id="mpFrameWrap"></div>
-          <button type="button" class="mp-shield" id="mpShield" aria-label="Tocar ou pausar a música"></button>
         </div>
         <button type="button" class="mp-cover" id="mpCover" aria-label="Expandir player"></button>
         <div class="mp-meta"><b id="mpTitle"></b><span id="mpSub"></span></div>
@@ -6713,7 +6818,10 @@
         if (xt && typeof setExchangeTab === "function") setExchangeTab(xt);
         if (b.getAttribute("data-focus-composer") && !currentUser) { requireLogin("publicar sua jornada"); return; }
         if (b.getAttribute("data-focus-composer")) {
-          setTimeout(function () { var t = $("#composerText"); if (t) t.focus(); }, 350);
+          setTimeout(function () {
+            var t = $("#composerText");
+            if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.focus(); }
+          }, 350);
         }
         var sc = b.getAttribute("data-scroll");
         if (sc) {
@@ -9182,15 +9290,21 @@
           codeHTML = '<div><span class="code-chip">Código de convite <code>' + esc(room.invite_code) + "</code>" +
             '<button type="button" data-room-action="copy-code">Copiar código</button></span></div>';
         }
+        /* Topo compacto: nome numa linha; selo + descrição numa
+           linha pequena abaixo. O texto completo fica no painel. */
+        var subBadge = room.is_open === false
+          ? '<span class="room-sub-badge closed">Fechada</span> '
+          : room.is_private
+            ? '<span class="room-sub-badge private">Privada</span> '
+            : '<span class="room-sub-badge">Coletiva</span> ';
         var subParts = [];
         if (room.topic) subParts.push(esc(room.topic));
         if (room.community) subParts.push(esc(room.community));
-        subParts.push("Aberta por " + esc(roomOwnerName(room)) + " · " + esc(relativeWhen(room.created_at)));
+        subParts.push("Aberta por " + esc(roomOwnerName(room)));
         head.innerHTML =
-          '<div class="room-head clay-2">' +
-          '<div class="room-title-line"><h2>' + esc(room.name) + "</h2>" +
-          '<div class="room-badges">' + roomBadgesSlimHTML(room) + "</div></div>" +
-          '<p class="topic">' + subParts.join(" · ") + "</p>" +
+          '<div class="room-head">' +
+          '<div class="room-title-line"><h2>' + esc(room.name) + "</h2></div>" +
+          '<p class="topic">' + subBadge + subParts.join(" · ") + "</p>" +
           (room.pinned_notice ? '<div class="pinned-notice"><b>' + ICON_PIN_SM + " Aviso do dono:</b> " + esc(room.pinned_notice) + "</div>" : "") +
           codeHTML +
           "</div>";
@@ -9288,7 +9402,14 @@
         }
         var tab = $("#roomMembersTab");
         if (tab) tab.textContent = String(members.length);
+        var aboutParts = [];
+        if (activeRoom.topic) aboutParts.push(esc(activeRoom.topic));
+        if (activeRoom.community) aboutParts.push(esc(activeRoom.community));
+        aboutParts.push("Aberta por " + esc(roomOwnerName(activeRoom)) + " · " + esc(relativeWhen(activeRoom.created_at)));
         panel.innerHTML =
+          '<div class="room-about"><h3>Sobre a sala</h3>' +
+          '<div class="room-badges">' + roomBadgesHTML(activeRoom) + "</div>" +
+          "<p>" + aboutParts.join(" · ") + "</p></div>" +
           "<h3>" + ICON_USERS_SM + "Quem está na sala (" + members.length + ")</h3>" +
           '<div style="margin-top:8px">' + members.map(function (m) {
             var pr = roomProfiles[m.user_id] || {};
@@ -9634,13 +9755,14 @@
           btn.innerHTML = mpState.playing ? ICON_PAUSE : ICON_PLAY;
           btn.setAttribute("aria-label", mpState.playing ? "Pausar" : "Tocar");
         }
-        /* Dica coerente com o estado real do embed. */
+        /* Dica coerente com o estado real do embed, uma só: some
+           quando está tocando, sem repetir texto no player. */
         var hint = $("#mpHint");
         if (hint && mpState.room && !mpState.ytError && mpState.source !== "spotify") {
           if (mpState.playing) {
-            hint.textContent = "Tocando dentro do Hi Nukito: navegue à vontade, a música continua.";
+            hint.textContent = "";
           } else if (mpState.ytStarted || mpState.audioStarted) {
-            hint.textContent = "Pausado. Toque no play para continuar ouvindo.";
+            hint.textContent = "Pausado. Toque no play para continuar.";
           }
         }
       }
@@ -9668,17 +9790,7 @@
           el.classList.add("mp-pulse");
           setTimeout(function () { el.classList.remove("mp-pulse"); }, 1800);
         }
-        toast(mpState.source === "youtube"
-          ? "Toque no play do vídeo, aqui no miniplayer, para ouvir com som."
-          : "Toque no play do player, aqui dentro, para ouvir com som.");
         renderMiniPlayerMeta();
-      }
-      function syncShield() {
-        /* Sem escudo por cima do embed: o toque vai direto no play do
-           vídeo/player (no iPhone, é esse toque que libera o som) e o
-           estado do botão amarelo acompanha os eventos do embed. */
-        var shield = $("#mpShield");
-        if (shield) shield.hidden = true;
       }
       function playFallbackRadio() {
         var room = mpState.room;
@@ -9722,18 +9834,17 @@
         var hint = $("#mpHint");
         if (hint) {
           hint.textContent = mpState.ytError
-            ? "Este vídeo não permite tocar fora do YouTube. Você pode ouvir uma rádio aqui dentro ou pedir ao dono da sala para trocar a música."
+            ? "Este vídeo não permite tocar fora do YouTube. Ouça uma rádio aqui dentro ou peça ao dono da sala para trocar a música."
             : room.music_source === "youtube" && !mpState.ytStarted
-              ? "Toque no play do vídeo, aqui no miniplayer, para ouvir com som."
+              ? "Toque no play do vídeo para ouvir com som."
               : !mpState.playing && (mpState.ytStarted || mpState.audioStarted)
-                ? "Pausado. Toque no play para continuar ouvindo."
-                : room.music_source === "spotify"
-                ? "Tocando no player oficial do Spotify, dentro do Hi Nukito. O volume é o do seu aparelho."
-                : "Tocando dentro do Hi Nukito: navegue à vontade, a música continua.";
+                ? "Pausado. Toque no play para continuar."
+                : "";
         }
         var alt = $("#mpRadioAlt");
         if (alt) alt.hidden = !mpState.ytError;
-        syncShield();
+        var goRoomBtn = $("#mpGoRoom");
+        if (goRoomBtn) goRoomBtn.hidden = !!(activeRoom && String(activeRoom.id) === String(room.id));
       }
       function fetchMpMeta(room) {
         var key = room.music_source + "|" + room.music_url;
@@ -9768,7 +9879,6 @@
       function buildMpMedia(room, autoplay) {
         var wrap = $("#mpFrameWrap");
         var media = $("#mpMedia");
-        var shield = $("#mpShield");
         var el = $("#miniPlayer");
         wrap.innerHTML = "";
         clearMpWatchdog();
@@ -9784,10 +9894,8 @@
         el.className = "miniplayer" + (mpState.expanded ? " expanded" : "") +
           (room.music_source === "spotify" ? " src-spotify"
             : room.music_source === "youtube" ? " src-youtube" : " src-audio");
-        shield.className = "mp-shield";
         if (room.music_source === "radio" || room.music_source === "upload") {
           media.hidden = false;
-          shield.hidden = true;
           var audio = document.createElement("audio");
           audio.id = "roomAudio";
           audio.controls = true;
@@ -9832,7 +9940,7 @@
           var iframe = document.createElement("iframe");
           iframe.id = "roomYouTube";
           iframe.title = "Player do YouTube da sala";
-          iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+          iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
           iframe.setAttribute("allowfullscreen", "");
           iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
           /* autoplay com som só fora do iOS; no iPhone o play é o toque
@@ -9842,13 +9950,13 @@
             "?enablejsapi=1&rel=0&playsinline=1&modestbranding=1" +
             (ytAutoplay ? "&autoplay=1" : "");
           iframe.addEventListener("load", function () {
-            ytCommand("listening", []);
-            setTimeout(function () { ytCommand("listening", []); }, 800);
+            ytListening();
+            setTimeout(ytListening, 600);
+            setTimeout(ytListening, 1600);
           });
           wrap.appendChild(iframe);
           setMpPlaying(false); /* só vira "tocando" quando o embed confirma */
-          syncShield();
-        } else if (room.music_source === "spotify") {
+          } else if (room.music_source === "spotify") {
           media.hidden = false;
           var holder = document.createElement("div");
           holder.id = "mpSpotifyEmbed";
@@ -9903,8 +10011,7 @@
                     clearMpWatchdog();
                     if (mpState.promptExpanded) { mpState.promptExpanded = false; setMpExpanded(false); }
                   }
-                  syncShield();
-                }
+                          }
               });
             });
           } catch (e) { spotifyFallbackEmbed(room, holder); }
@@ -9922,7 +10029,6 @@
         holder.replaceWith(iframe);
         var media = $("#mpMedia");
         if (media) media.hidden = false;
-        syncShield();
         var hint = $("#mpHint");
         if (hint) hint.textContent = "Toque no play do player oficial do Spotify, aqui dentro do Hi Nukito. O volume é o do seu aparelho.";
       }
@@ -10002,6 +10108,14 @@
           yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*");
         }
       }
+      /* Aperto de mão da API do YouTube: é o que faz o embed mandar
+         onReady/onStateChange/onError de volta para a página. */
+      function ytListening() {
+        var yt = $("#roomYouTube");
+        if (yt && yt.contentWindow) {
+          yt.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "roomYouTube" }), "*");
+        }
+      }
       function mpPlay() {
         if (!mpState.room) return;
         mpState.intentPlay = true;
@@ -10010,13 +10124,15 @@
         } else if (mpState.source === "youtube") {
           if (mpState.ytError) { setMpExpanded(true); renderMiniPlayerMeta(); return; }
           mpState.wantPlay = true;
-          ytCommand("playVideo", []);
           if (isIOSDevice() && !mpState.ytStarted) {
-            /* Tenta tocar já; se o iPhone não confirmar, o player abre
-               destacado para o toque direto no play do vídeo. */
-            if (!mpState.expanded) { mpState.promptExpanded = true; setMpExpanded(true); }
-            armMpWatchdog(1400);
+            /* iPhone/iPad: nada de play programático (começaria mudo
+               ou nem começaria). Abre o player com o vídeo livre,
+               sem camada por cima: o toque direto no play do vídeo
+               inicia com som. */
+            promptDirectTap();
           } else {
+            ytListening();
+            ytCommand("playVideo", []);
             armMpWatchdog(); /* sem confirmação do embed, pede toque direto */
           }
         } else if (mpState.source === "spotify") {
@@ -10045,15 +10161,12 @@
       }
       function initMiniPlayer() {
         var play = $("#mpPlay"), close = $("#mpClose"), expand = $("#mpExpand"),
-          cover = $("#mpCover"), shield = $("#mpShield"), goRoom = $("#mpGoRoom");
+          cover = $("#mpCover"), goRoom = $("#mpGoRoom");
         if (!play) return;
         play.addEventListener("click", mpToggle);
         close.addEventListener("click", function () { closeMiniPlayer(); });
         expand.addEventListener("click", function () { setMpExpanded(!mpState.expanded); });
         cover.addEventListener("click", function () { setMpExpanded(true); });
-        shield.addEventListener("click", function () {
-          if (mpState.playing) mpPause(); else mpPlay();
-        });
         var radioAlt = $("#mpRadioAlt");
         if (radioAlt) radioAlt.addEventListener("click", playFallbackRadio);
         if (window.visualViewport) {
@@ -10102,8 +10215,7 @@
               setMpPlaying(false);
               if (data.info === 2) mpUnexpectedPause();
             }
-            syncShield();
-          } else if (data.event === "onError") {
+              } else if (data.event === "onError") {
             /* 101/150: dono do vídeo bloqueou incorporação; 100: removido */
             mpState.ytError = true;
             mpState.wantPlay = false;
@@ -10111,7 +10223,6 @@
             setMpPlaying(false);
             setMpExpanded(true);
             renderMiniPlayerMeta();
-            toast("Este vídeo não permite tocar fora do YouTube. Você pode ouvir uma rádio aqui dentro ou pedir ao dono da sala para trocar a música.");
           }
         });
       }
@@ -10171,7 +10282,6 @@
         mpState.wantPlay = false;
         clearMpWatchdog();
         setMpPlaying(false);
-        syncShield();
       }
       function enableListening(autoplay) {
         if (!activeRoom || !activeRoom.music_source) return;
@@ -16558,6 +16668,7 @@
 "Silenciar para mim": ["Mute for me", "Silenciar para mí"],
 "Sistema": ["System", "Sistema"],
 "Sobre": ["About", "Acerca de"],
+"Sobre a sala": ["About the room", "Sobre la sala"],
 "Sobre o Hi Nukito": ["About Hi Nukito", "Acerca de Hi Nukito"],
 "Sobre o que vocês conversam?": ["What do you talk about?", "¿De qué conversan?"],
 "Sobre o que vocês vão conversar?": ["What will you talk about?", "¿De qué van a conversar?"],
@@ -17095,7 +17206,9 @@
           "Regras da sala": ["Room rules", "Reglas de la sala"],
           "Todas as salas": ["All rooms", "Todas las salas"],
           "Que bom te ver por aqui! Boa conversa — respeito sempre, sem spam nem dados pessoais.": ["Great to see you here! Happy chatting — respect always, no spam or personal data.", "¡Qué bueno verte por aquí! Buena conversación — respeto siempre, sin spam ni datos personales."],
-          "Toque no play do vídeo, aqui no miniplayer, para ouvir com som.": ["Tap play on the video, right here in the miniplayer, to listen with sound.", "Toca play en el video, aquí en el minirreproductor, para escuchar con sonido."],
+          "Toque no play do vídeo para ouvir com som.": ["Tap play on the video to listen with sound.", "Toca play en el video para escuchar con sonido."],
+"Pausado. Toque no play para continuar.": ["Paused. Tap play to keep listening.", "Pausado. Toca play para seguir escuchando."],
+"Este vídeo não permite tocar fora do YouTube. Ouça uma rádio aqui dentro ou peça ao dono da sala para trocar a música.": ["This video doesn't allow playing outside YouTube. Listen to a radio station right here or ask the room owner to change the music.", "Este video no permite reproducirse fuera de YouTube. Escucha una radio aquí dentro o pide al dueño de la sala que cambie la música."],
           "Toque no play do player, aqui dentro, para ouvir com som.": ["Tap play on the player, right here, to listen with sound.", "Toca play en el reproductor, aquí dentro, para escuchar con sonido."],
           "Este vídeo não permite tocar fora do YouTube. Você pode ouvir uma rádio aqui dentro ou pedir ao dono da sala para trocar a música.": ["This video doesn't allow playing outside YouTube. You can listen to a radio station right here or ask the room owner to change the music.", "Este video no permite reproducirse fuera de YouTube. Puedes escuchar una radio aquí dentro o pedir al dueño de la sala que cambie la música."],
           "Ouvir uma rádio": ["Listen to a radio station", "Escuchar una radio"],
