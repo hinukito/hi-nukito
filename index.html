@@ -5745,7 +5745,11 @@
           <div class="edit-post-photo-actions">
             <button type="button" class="btn-yellow clay-1 clay-press" id="editPostPhotoBtn">Trocar foto</button>
             <button type="button" class="btn-light clay-1 clay-press" id="editPostRemovePhoto">Remover foto</button>
-            <input type="file" id="editPostPhotoFile" accept="image/*" hidden aria-label="Enviar nova foto para a publicação" />
+            <!-- accept explícito (igual aos outros seletores de foto): com
+                 image/* o iPhone entrega o HEIC original da câmera e o
+                 seletor trava no ✓ sem voltar para o Editar post; pedindo
+                 jpeg/png/webp o iOS converte a foto antes de entregar. -->
+            <input type="file" id="editPostPhotoFile" accept="image/jpeg,image/png,image/webp" hidden aria-label="Enviar nova foto para a publicação" />
           </div>
           <p class="edit-post-status" id="editPostStatus" role="status" aria-live="polite"></p>
           <button type="button" class="pill-btn btn-dark clay-1 clay-press edit-post-reauth" id="editPostReauth" hidden>Entrar de novo para salvar (seu texto e foto ficam aqui)</button>
@@ -6224,7 +6228,21 @@
         if (file.size > 8000000) { fail("A foto é muito grande (máximo de 8 MB)."); return; }
         var url = URL.createObjectURL(file);
         var img = new Image();
+        /* Vigia: se a decodificação travar (HEIC grande no webview do
+           iPhone), nem onload nem onerror disparam e a tela ficava
+           parada em "Preparando a foto…" para sempre. Depois do prazo,
+           avisa e libera para tentar de novo. */
+        var settled = false;
+        var watchdog = setTimeout(function () {
+          if (settled) return;
+          settled = true;
+          URL.revokeObjectURL(url);
+          fail("Essa foto demorou demais para carregar. Toque em adicionar foto e tente de novo.");
+        }, 25000);
         img.onload = function () {
+          if (settled) return;
+          settled = true;
+          clearTimeout(watchdog);
           var out = "";
           try { out = encodeImgBudget(img, maxDim, budget); }
           catch (e) { out = ""; }
@@ -6236,7 +6254,13 @@
           if (budget && out.length > budget) { fail("Essa foto ficou pesada demais mesmo reduzida. Tente uma foto menor."); return; }
           cb(out);
         };
-        img.onerror = function () { URL.revokeObjectURL(url); fail("Não consegui ler essa foto. Tente outra."); };
+        img.onerror = function () {
+          if (settled) return;
+          settled = true;
+          clearTimeout(watchdog);
+          URL.revokeObjectURL(url);
+          fail("Não consegui ler essa foto. Tente outra.");
+        };
         img.src = url;
       }
       /* Reencolhe um data URL já guardado (recuperação de foto antiga
@@ -8656,14 +8680,21 @@
         var f = this.files && this.files[0]; this.value = "";
         if (!f) return;
         editPostPhotoProcessing = true;
+        /* Progresso dentro do próprio modal (o toast pode ficar atrás
+           dele): sem isso, voltar do seletor de fotos parecia travado. */
+        setEditPostStatus("Preparando a foto…", false);
         toast("Preparando a foto…");
         fileToDataURL(f, 1080, function (dataUrl) {
           editPostPhotoProcessing = false;
           editPostPhotoState = "new";
           editPostPhotoData = dataUrl;
           syncEditPostPhotoUI();
+          setEditPostStatus("Foto pronta! Toque em salvar alterações.", false);
           toast("Foto pronta! Toque em salvar alterações.");
-        }, 110000, function () { editPostPhotoProcessing = false; });
+        }, 110000, function () {
+          editPostPhotoProcessing = false;
+          setEditPostStatus("Não consegui preparar essa foto. Toque em Adicionar foto e tente de novo.", true);
+        });
       });
 
       document.addEventListener("click", async function (e) {
