@@ -857,6 +857,42 @@
       }
       .profile-stamps .stamp-chip svg { width: 16px; height: 16px; }
       .profile-stamps .stamp-note { margin: 8px 0 0; font-weight: 600; font-size: 13.5px; color: var(--dim); line-height: 1.5; }
+      /* Agenda de salas ao vivo + RSVP */
+      .agenda-item { border-top: 1px solid rgba(251,246,238,.22); padding: 14px 0 4px; margin-top: 14px; }
+      .agenda-item:first-of-type { border-top: 0; padding-top: 2px; }
+      .agenda-item h4 { margin: 0; font-family: "Sora", sans-serif; font-size: 18px; line-height: 1.25; }
+      .agenda-when { margin: 5px 0 0; font-weight: 800; font-size: 14.5px; color: var(--yellow); line-height: 1.45; }
+      .agenda-desc { margin: 6px 0 0; font-weight: 600; font-size: 14px; line-height: 1.55; color: rgba(251,246,238,.9); }
+      .rsvp-count { font-weight: 800; font-size: 13.5px; color: rgba(251,246,238,.92); }
+      .agenda-team { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+      .agenda-team button { border: 0; border-radius: 999px; padding: 7px 14px; min-height: 36px; font-weight: 800; font-size: 13px; background: rgba(255,255,255,.16); color: var(--cream); }
+      /* Ranking semanal honesto */
+      .rank-card { margin-top: 12px; background: var(--surface); border-radius: 24px; padding: 18px 20px; }
+      .rank-card h3 { margin: 10px 0 0; font-size: 20px; line-height: 1.2; }
+      .rank-sub { margin: 6px 0 0; font-weight: 600; font-size: 14px; line-height: 1.55; color: var(--dim); }
+      .rank-list { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+      .rank-row { display: flex; align-items: center; gap: 12px; background: var(--surface-2); border-radius: 18px; padding: 10px 14px; }
+      .rank-pos { flex: none; width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-family: "Sora", sans-serif; font-weight: 800; font-size: 15px; background: var(--navy); color: var(--yellow); }
+      .rank-row.first .rank-pos { background: var(--yellow); color: var(--navy); }
+      .rank-who { flex: 1; min-width: 0; }
+      .rank-who .nm { font-family: "Sora", sans-serif; font-weight: 800; font-size: 15.5px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+      .rank-who .meta { font-weight: 700; font-size: 13px; color: var(--dim); margin-top: 2px; line-height: 1.45; }
+      .rank-empty { margin: 14px 0 0; font-weight: 600; line-height: 1.55; }
+      /* Seguir destino/comunidade */
+      .follow-dest-btn.on { background: var(--turq) !important; color: #fff !important; }
+      .comm-hero .follow-dest-btn { background: rgba(255,255,255,.92); color: var(--navy); }
+      .comm-hero .follow-dest-btn.on { background: var(--turq); color: #fff; }
+      /* Compartilhar jornada/desafio */
+      .share-card-preview { border-radius: 22px; overflow: hidden; background: var(--navy); color: var(--cream); }
+      .share-card-preview img { width: 100%; height: 210px; object-fit: cover; display: block; }
+      .share-card-preview .sc-in { padding: 16px 18px 18px; }
+      .share-card-preview .sc-brand { font-family: "Sora", sans-serif; font-weight: 800; font-size: 13px; color: var(--yellow); }
+      .share-card-preview .sc-title { margin: 6px 0 0; font-family: "Sora", sans-serif; font-weight: 800; font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+      .share-card-preview .sc-meta { margin: 6px 0 0; font-weight: 700; font-size: 14px; color: rgba(251,246,238,.88); line-height: 1.5; }
+      .share-note { margin: 12px 2px 0; font-weight: 600; font-size: 13.5px; line-height: 1.55; color: var(--dim); }
+      .voice-soon-btn { border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-weight: 800; font-size: 14.5px; background: var(--surface-2); color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+      .voice-soon-btn svg { width: 18px; height: 18px; }
+      .voice-soon-btn .soon-tag { background: var(--yellow); color: var(--navy); border-radius: 999px; padding: 2px 9px; font-size: 12px; font-family: "Sora", sans-serif; }
 
       .feed-tabs {
         margin-top: 20px; background: var(--surface); border-radius: 999px; padding: 5px;
@@ -2400,10 +2436,10 @@
             <div id="nowRooms"><div class="now-empty clay-2"><p>Carregando as salas…</p></div></div>
             <div class="now-grid">
               <article class="live-card clay-2" id="liveCard">
-                <div id="liveBody"><p class="live-desc">Carregando a próxima sala agendada…</p></div>
+                <div id="liveBody"><p class="live-desc">Carregando a agenda de salas ao vivo…</p></div>
                 <form class="team-form" id="liveForm" hidden>
-                  <h4>Editar sala agendada</h4>
-                  <p class="note">Só a equipe vê este formulário. Ao salvar, a próxima sala agendada aparece para todo mundo.</p>
+                  <h4 id="lvFormTitle">Adicionar sala à agenda</h4>
+                  <p class="note">Só a equipe vê este formulário. Ao salvar, a sala entra na agenda para todo mundo, com dia e hora de Brasília.</p>
                   <label class="flabel" for="lvTitle">Título da sala agendada</label>
                   <input class="field clay-inset" id="lvTitle" type="text" maxlength="70" placeholder="Ex.: Orlando ao vivo" />
                   <label class="flabel" for="lvDest">Destino</label>
@@ -2429,7 +2465,7 @@
                   <label class="flabel" for="lvDesc">Descrição</label>
                   <textarea class="field clay-inset" id="lvDesc" rows="3" maxlength="320" placeholder="Conte o que vai rolar na sala e quem conduz a conversa."></textarea>
                   <div class="card-actions" style="margin-top:16px">
-                    <button class="pill-btn btn-yellow clay-1 clay-press" type="submit" id="lvSave">Salvar sala agendada</button>
+                    <button class="pill-btn btn-yellow clay-1 clay-press" type="submit" id="lvSave">Salvar na agenda</button>
                     <button class="pill-btn btn-light clay-1 clay-press" type="button" id="lvCancel">Cancelar</button>
                   </div>
                 </form>
@@ -2481,6 +2517,9 @@
               </article>
             </div>
             <div class="now-challenge clay-2" id="nowChallenge" hidden></div>
+            <div class="rank-card clay-2" id="rankCard">
+              <div id="rankBody"><p class="rank-sub">Carregando o ranking da semana…</p></div>
+            </div>
           </div>
           <button type="button" class="exchange-entry clay-2 clay-press" data-go="partners">
             <span class="ee-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
@@ -3050,6 +3089,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               </button>
               <button class="pill-btn clay-1 clay-press" type="button" id="btnJoinCode" style="background:rgba(255,255,255,.7);color:var(--navy)">Entrar com código de convite</button>
+              <button class="voice-soon-btn clay-1 clay-press" type="button" data-voice-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voz nas salas<span class="soon-tag">em breve</span></button>
             </div>
           </div>
 
@@ -3154,9 +3194,10 @@
         <section class="view" id="view-inbox">
           <div class="panel clay-2" style="margin-top:16px">
             <h2 class="title">Notificações</h2>
-            <p class="muted" style="margin:4px 0 0;font-weight:600;font-size:14px;line-height:1.55">Seguidores, comentários, curtidas, salas ao vivo, mensagens e cadastros pelo seu convite — toque em uma notificação para abrir o conteúdo.</p>
+            <p class="muted" style="margin:4px 0 0;font-weight:600;font-size:14px;line-height:1.55">Seguidores, comentários, curtidas, salas ao vivo, destinos que você segue, mensagens e cadastros pelo seu convite — toque em uma notificação para abrir o conteúdo.</p>
             <div class="chips" id="inboxChips">
               <button class="active" data-filter="all">Tudo</button>
+              <button data-filter="destinations">Destinos</button>
               <button data-filter="followers">Seguidores</button>
               <button data-filter="comments">Comentários</button>
               <button data-filter="likes">Curtidas</button>
@@ -4053,6 +4094,64 @@
       </div>
     </div>
 
+    <!-- ============ COMPARTILHAR JORNADA / DESAFIO ============ -->
+    <div class="legal-modal" id="shareModal">
+      <div class="legal-card invite-sheet clay-3" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+        <div class="legal-head">
+          <div class="legal-head-top">
+            <div style="flex:1;min-width:0">
+              <h2 id="shareTitle" tabindex="-1">Compartilhar</h2>
+              <p class="legal-updated">Cartão com foto e título, pronto para enviar.</p>
+            </div>
+            <button class="legal-close clay-press" type="button" id="shareClose" aria-label="Fechar compartilhamento">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="legal-body">
+          <div id="sharePreview"></div>
+          <div class="invite-options">
+            <button class="pill-btn btn-yellow clay-1 clay-press" type="button" data-share-mode="whatsapp">Enviar pelo WhatsApp</button>
+            <button class="pill-btn btn-dark clay-1 clay-press" type="button" data-share-mode="native" id="shareNativeBtn" hidden>Compartilhar…</button>
+            <button class="pill-btn btn-light clay-1 clay-press" type="button" data-share-mode="card">Baixar cartão em imagem (PNG)</button>
+            <button class="pill-btn btn-light clay-1 clay-press" type="button" data-share-mode="copytext">Copiar texto para o Instagram</button>
+            <button class="pill-btn btn-light clay-1 clay-press" type="button" data-share-mode="copy" id="shareCopyBtn">Copiar link da jornada</button>
+          </div>
+          <p class="share-note" id="shareNote">Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto nesta jornada aqui no Hi Nukito.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ VOZ NAS SALAS (EM BREVE, HONESTO) ============ -->
+    <div class="legal-modal" id="voiceModal">
+      <div class="legal-card invite-sheet clay-3" role="dialog" aria-modal="true" aria-labelledby="voiceTitle">
+        <div class="legal-head">
+          <div class="legal-head-top">
+            <div style="flex:1;min-width:0">
+              <h2 id="voiceTitle" tabindex="-1">Voz nas salas — em breve</h2>
+              <p class="legal-updated">Ainda não está funcionando, e a gente não finge que está.</p>
+            </div>
+            <button class="legal-close clay-press" type="button" id="voiceClose" aria-label="Fechar aviso de voz">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="legal-body">
+          <p style="font-weight:600;line-height:1.65;margin:0">Hoje as salas são de texto e música, com o dono moderando a conversa. A voz ao vivo pelo microfone do navegador entra só quando estiver segura de verdade:</p>
+          <ul style="font-weight:600;line-height:1.65;margin:12px 0 0;padding-left:20px">
+            <li>permissão de microfone pedida na hora, com botão de silenciar sempre visível;</li>
+            <li>dono da sala podendo silenciar e remover quem passar do limite;</li>
+            <li>servidor de retransmissão de áudio (TURN) para a voz funcionar em qualquer rede, inclusive 4G;</li>
+            <li>teste em aparelhos reais, Android e iPhone, antes de abrir para todo mundo.</li>
+          </ul>
+          <p style="font-weight:600;line-height:1.65;margin:12px 0 0">Enquanto isso, participe pelo chat da sala — e confirme presença na agenda de salas ao vivo para ser avisado quando a conversa começar.</p>
+          <div class="invite-options">
+            <button class="pill-btn btn-yellow clay-1 clay-press" type="button" id="voiceGoAgenda">Ver a agenda de salas ao vivo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <input type="file" id="storyFile" accept="image/jpeg,image/png,image/webp" hidden aria-label="Enviar foto da sua história" />
     <div class="toast" id="toast" role="status"></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
@@ -4415,6 +4514,7 @@
         }
         if (typeof applyNotifMeta === "function") applyNotifMeta(meta);
         if (typeof applyDailySeals === "function") applyDailySeals(meta.daily_seals || []);
+        if (typeof applyFollowedDests === "function") applyFollowedDests(meta.followed_dests || []);
         var following = meta.following_explorers || [];
         followingCount = following.length;
         var cf = $("#countFollowing"); if (cf) cf.textContent = followingCount;
@@ -4603,6 +4703,8 @@
         if (typeof DIARIES !== "undefined") { DIARIES = []; if (typeof renderDiaries === "function") renderDiaries(); }
         if (typeof dna !== "undefined") { dna.climas = []; dna.estilos = []; dna.saved = false; }
         if (typeof resetRoomsState === "function") resetRoomsState();
+        if (typeof applyFollowedDests === "function") applyFollowedDests([]);
+        if (typeof rsvpMine !== "undefined") { rsvpMine = {}; if (typeof renderAgenda === "function") renderAgenda(); }
         $$(".follow-btn").forEach(function (b) { b.textContent = "Seguir"; });
         
         if (typeof MY_IDEAS !== "undefined") { MY_IDEAS = []; ideasState = "idle"; }
@@ -4736,6 +4838,8 @@
           if (typeof loadContentsPosts === "function") loadContentsPosts();
           if (typeof loadRooms === "function") loadRooms();
           if (typeof loadExchange === "function") loadExchange();
+          if (typeof loadRsvps === "function") loadRsvps();
+          if (typeof loadRanking === "function") loadRanking(true);
           if (typeof startNotifications === "function") startNotifications();
         })();
         try {
@@ -5281,6 +5385,8 @@
           '<button type="button" class="act-like clay-1 clay-press' + (p.liked ? " liked" : "") + '">' + ICON_HEART + "Curtir · " + fmt(p.likes) + "</button>" +
           '<button type="button" class="act-comment clay-1 clay-press">' + ICON_COMMENT + "Comentar · " + p.comments.length + "</button>" +
           '<button type="button" class="act-repost clay-1 clay-press' + (p.reposted ? " reposted" : "") + '">' + ICON_REPOST + (p.reposted ? "Repostado · " : "Repostar · ") + fmt(p.reposts) + "</button>" +
+          ((p.remoteId || p.communityPostId)
+            ? '<button type="button" class="act-share clay-1 clay-press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>Compartilhar</button>' : "") +
           (((p.mine || (typeof isAdmin === "function" && isAdmin())) && (p.remote || p.communityPostId))
             ? '<button type="button" class="act-delete clay-1 clay-press">' + (!p.mine ? "Remover (admin)" : "Excluir") + "</button>" : "") +
           "</div>" +
@@ -5784,6 +5890,7 @@
           '<button type="button" class="btn-yellow clay-1 clay-press" data-dest-action="map" data-key="' + d.img + '">Ver no mapa</button>' +
           '<button type="button" class="btn-light clay-1 clay-press" data-dest-action="collect" data-key="' + d.img + '">' + (collected ? "Nos meus lugares ✓" : "Salvar lugar") + "</button>" +
           '<button type="button" class="btn-light clay-1 clay-press" data-dest-action="roteiro" data-key="' + d.img + '">Criar roteiro</button>' +
+          (typeof followDestBtnHTML === "function" ? followDestBtnHTML(d.name) : "") +
           "</div></div></article>";
       }
       function renderDests(q) {
@@ -6038,6 +6145,7 @@
             '<div class="card-actions">' +
             '<button type="button" class="btn-yellow clay-1 clay-press" data-comm-open="' + esc(c.name) + '">Abrir comunidade</button>' +
             '<button type="button" class="clay-1 clay-press comm-join" data-i="' + x.i + '" style="background:' + (c.joined ? "var(--surface-2)" : "var(--navy)") + ";color:" + (c.joined ? "var(--text)" : "var(--cream)") + '">' + (c.joined ? "Seguindo ✓" : "Entrar") + "</button>" +
+            (typeof followDestBtnHTML === "function" ? followDestBtnHTML(c.name) : "") +
             "</div></div></article>";
         }).join("");
         $("#commEmpty").style.display = list.length ? "none" : "block";
@@ -6128,7 +6236,8 @@
             if (!name || /^Sala · /.test(name) || /^Conteúdos/.test(name) ||
                 /^Comentários · /.test(name) || /^Curtidas · /.test(name) || /^Carimbos · /.test(name) ||
                 /^Desafio semanal · /.test(name) || /^Destinos do mundo · /.test(name) ||
-                /^Missão diária · /.test(name) || /^Live agendada · /.test(name)) return;
+                /^Missão diária · /.test(name) || /^Live agendada · /.test(name) ||
+                /^Agenda de salas · /.test(name) || /^RSVP · /.test(name)) return;
             if (!authorsByComm[name]) authorsByComm[name] = {};
             if (r.user_id) authorsByComm[name][r.user_id] = true;
           });
@@ -6230,7 +6339,8 @@
         head.innerHTML =
           '<div class="comm-hero clay-2"><img src="' + esc(safeImgSrc(c.img) || IMAGES.coast) + '" alt="' + esc(c.name) + '" /><div class="shade"></div>' +
           '<div class="txt"><h2>' + esc(c.name) + "</h2><p>" + esc(c.desc) + '</p><p class="members">' + esc(commMembersLabel(c)) + "</p>" +
-          '<div class="card-actions"><button type="button" class="clay-1 clay-press" id="btnCommJoinDetail" style="background:' + (c.joined ? "rgba(255,255,255,.92)" : "var(--yellow)") + ';color:var(--navy)">' + (c.joined ? "Seguindo ✓ (sair)" : "Entrar na comunidade") + "</button></div>" +
+          '<div class="card-actions"><button type="button" class="clay-1 clay-press" id="btnCommJoinDetail" style="background:' + (c.joined ? "rgba(255,255,255,.92)" : "var(--yellow)") + ';color:var(--navy)">' + (c.joined ? "Seguindo ✓ (sair)" : "Entrar na comunidade") + "</button>" +
+          (typeof followDestBtnHTML === "function" ? followDestBtnHTML(c.name) : "") + "</div>" +
           "</div></div>";
         $("#btnCommJoinDetail").addEventListener("click", function () { toggleJoinComm(c); });
       }
@@ -7250,6 +7360,7 @@
           '<p class="topic" style="font-size:13.5px">Aberta por ' + esc(roomOwnerName(room)) + " · " + esc(relativeWhen(room.created_at)) + "</p>" +
           (room.pinned_notice ? '<div class="pinned-notice"><b>' + ICON_PIN_SM + " Aviso do dono:</b> " + esc(room.pinned_notice) + "</div>" : "") +
           codeHTML +
+          '<div class="card-actions" style="margin-top:12px"><button type="button" class="voice-soon-btn clay-1 clay-press" data-voice-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voz na sala<span class="soon-tag">em breve</span></button></div>' +
           "</div>";
         syncComposerState();
       }
@@ -8330,7 +8441,8 @@
         { kind: "followers", label: "Novos seguidores", desc: "Quando alguém começar a seguir você ou sua página." },
         { kind: "comments", label: "Comentários e respostas", desc: "Comentários nas suas jornadas e respostas onde você comentou." },
         { kind: "likes", label: "Curtidas", desc: "Quando alguém curtir uma jornada sua." },
-        { kind: "rooms", label: "Salas ao vivo", desc: "Conversa acontecendo em sala que você participa." },
+        { kind: "rooms", label: "Salas ao vivo", desc: "Conversa acontecendo em sala que você participa e lembrete da sala que você confirmou presença." },
+        { kind: "destinations", label: "Destinos que você segue", desc: "Sala nova e jornada nova dos destinos e comunidades com avisos ligados." },
         { kind: "messages", label: "Mensagens novas", desc: "Mensagens de Intercâmbio e Parceiros para você." },
         { kind: "invites", label: "Cadastros pelo seu convite", desc: "Quando alguém criar conta pelo seu link de convite." },
         { kind: "badges", label: "Insígnias", desc: "Insígnias conquistadas no Hi Nukito." },
@@ -8511,6 +8623,27 @@
             }
             inviteRows.forEach(function (r) { actor(r.id); });
           }
+          /* lembrete: sala da agenda que eu confirmei presença e já começou */
+          var myRsvpRows = await notifQuery(sb.from("community_posts").select("*")
+            .like("community", "RSVP · %").eq("user_id", me)
+            .order("created_at", { ascending: false }).limit(100));
+          /* destinos/comunidades seguidos: sala nova e jornada nova */
+          var followed = (typeof FOLLOWED_DESTS !== "undefined") ? FOLLOWED_DESTS : [];
+          var destRoomRows = [], destPostRows = [], destCommRows = [];
+          if (followed.length) {
+            destRoomRows = await notifQuery(sb.from("chat_rooms")
+              .select("id,name,topic,community,owner_id,created_at,is_open,is_private")
+              .order("created_at", { ascending: false }).limit(100));
+            destPostRows = await notifQuery(sb.from("posts")
+              .select("id,title,body,place,user_id,created_at")
+              .order("created_at", { ascending: false }).limit(100));
+            destCommRows = await notifQuery(sb.from("community_posts").select("*")
+              .in("community", followed.map(function (f) { return f.name; }))
+              .order("created_at", { ascending: false }).limit(100));
+            destRoomRows.forEach(function (r) { actor(r.owner_id); });
+            destPostRows.forEach(function (r) { actor(r.user_id); });
+            destCommRows.forEach(function (r) { actor(r.user_id); });
+          }
           /* tabela notifications (seguidores + triggers), se já existir */
           var tableRows = await notifQuery(sb.from("notifications").select("*")
             .or(notifRecipientFilter())
@@ -8602,6 +8735,68 @@
               sort: r.created_at ? new Date(r.created_at).getTime() : 0,
               actorId: r.id, actorName: name
             }));
+          });
+          /* sala confirmada que começou (janela de 1 hora do horário marcado) */
+          myRsvpRows.forEach(function (r) {
+            var data = null;
+            try { data = JSON.parse(r.body || "{}"); } catch (e) { data = null; }
+            if (!data || !data.d || !data.time) return;
+            var dp = String(data.d).split("-"), tp = String(data.time).split(":");
+            var start = Date.UTC(+dp[0], +dp[1] - 1, +dp[2], (+tp[0] || 0) + 3, +tp[1] || 0);
+            if (!start || Date.now() < start || Date.now() > start + 60 * 60000) return;
+            items.push(notifItem({
+              id: "rsvp-live:" + (data.a || r.id) + ":" + data.d, kind: "rooms",
+              title: "Começou: " + (data.t || "Sala ao vivo"),
+              preview: (data.dest ? data.dest + " · " : "") + "Você confirmou presença. Toque para entrar na sala.",
+              sort: start, actorId: null, actorName: "Hi Nukito", agendaStart: true
+            }));
+          });
+          /* sala nova / jornada nova de destino seguido (só depois de seguir) */
+          followed.forEach(function (f) {
+            var sinceMs = f.since ? new Date(f.since).getTime() : (Date.now() - 7 * 24 * 3600000);
+            var parts = [normText(f.name), normText(String(f.name).split(",")[0])]
+              .filter(function (x, i, arr) { return x && x.length >= 3 && arr.indexOf(x) === i; });
+            function matches(hay) {
+              var h = normText(hay || "");
+              return parts.some(function (part) { return h.indexOf(part) >= 0; });
+            }
+            destRoomRows.forEach(function (r) {
+              if (r.owner_id === me || r.is_private) return;
+              var t = r.created_at ? new Date(r.created_at).getTime() : 0;
+              if (!t || t <= sinceMs) return;
+              if (!matches((r.name || "") + " " + (r.topic || "") + " " + (r.community || ""))) return;
+              items.push(notifItem({
+                id: "dest-room:" + r.id + ":" + normText(f.name), kind: "destinations",
+                title: "Sala nova de " + f.name + ": " + (r.name || "Sala de bate-papo"),
+                preview: nameOf(r.owner_id) + " abriu uma sala desse destino. Toque para entrar.",
+                sort: t, actorId: r.owner_id, actorName: nameOf(r.owner_id), roomId: r.id
+              }));
+            });
+            destPostRows.forEach(function (r) {
+              if (r.user_id === me) return;
+              var t = r.created_at ? new Date(r.created_at).getTime() : 0;
+              if (!t || t <= sinceMs) return;
+              if (!matches((r.place || "") + " " + (r.title || "") + " " + (r.body || ""))) return;
+              items.push(notifItem({
+                id: "dest-post:" + r.id + ":" + normText(f.name), kind: "destinations",
+                title: "Jornada nova de " + f.name,
+                preview: nameOf(r.user_id) + ": " + String(r.title || r.body || "").slice(0, 90),
+                sort: t, actorId: r.user_id, actorName: nameOf(r.user_id), postId: "sb-" + r.id
+              }));
+            });
+            destCommRows.forEach(function (r) {
+              if (r.user_id === me || r.community !== f.name) return;
+              if (/^(Carimbos|RSVP|Comentários|Curtidas) · /.test(r.community || "")) return;
+              var t = r.created_at ? new Date(r.created_at).getTime() : 0;
+              if (!t || t <= sinceMs) return;
+              items.push(notifItem({
+                id: "dest-cp:" + r.id + ":" + normText(f.name), kind: "destinations",
+                title: "Jornada nova de " + f.name,
+                preview: nameOf(r.user_id, r.author_name) + ": " + String(r.body || "").slice(0, 90),
+                sort: t, actorId: r.user_id, actorName: nameOf(r.user_id, r.author_name),
+                communityName: r.community
+              }));
+            });
           });
           tableRows.forEach(function (r) {
             if (r.actor_id === me) return;
@@ -8701,6 +8896,12 @@
           if (!n) return;
           markNotifRead(n);
           if (n.kind === "badges") { go("conquistas"); return; }
+          if (n.agendaStart) { go("rooms"); return; }
+          if (n.communityName) {
+            go("communities");
+            if (typeof openCommunity === "function") setTimeout(function () { openCommunity(n.communityName); }, 150);
+            return;
+          }
           if (n.roomId) {
             go("rooms");
             if (typeof openRoom === "function") setTimeout(function () { openRoom(n.roomId); }, 120);
@@ -8787,7 +8988,7 @@
             .order("created_at", { ascending: false }).limit(200);
           if (res.error) throw res.error;
           var rows = (res.data || []).filter(function (r) {
-            return !/^(Sala|Comentários|Curtidas|Carimbos|Desafio semanal|Destinos do mundo|Missão diária|Live agendada) · /.test(r.community || "");
+            return !/^(Sala|Comentários|Curtidas|Carimbos|Desafio semanal|Destinos do mundo|Missão diária|Live agendada|Agenda de salas|RSVP) · /.test(r.community || "");
           });
           var inter = await fetchInteractions(rows.map(function (r) { return r.id; }));
           var authors = await fetchAuthors(rows);
@@ -10195,7 +10396,7 @@
           var items = [];
           (results[0].data || []).forEach(function (r) { items.push({ table: "posts", row: r, where: "Feed" }); });
           (results[1].data || []).forEach(function (r) {
-            if (/^(Sala|Comentários|Curtidas|Carimbos|Desafio semanal|Destinos do mundo|Missão diária|Live agendada) · /.test(r.community || "")) return;
+            if (/^(Sala|Comentários|Curtidas|Carimbos|Desafio semanal|Destinos do mundo|Missão diária|Live agendada|Agenda de salas|RSVP) · /.test(r.community || "")) return;
             items.push({ table: "community_posts", row: r, where: r.community || "Comunidade" });
           });
           items.sort(function (a, b) {
@@ -10605,6 +10806,7 @@
           "</div>" +
           '<div class="card-actions" style="margin-top:16px">' +
             (ended ? "" : '<button type="button" class="btn-yellow clay-1 clay-press" id="btnChallengeJoin" style="min-height:46px;padding:10px 20px;font-size:15px">Participar do desafio</button>') +
+            '<button type="button" class="btn-light clay-1 clay-press" id="btnShareChallenge" style="min-height:46px;padding:10px 20px;font-size:15px">Compartilhar desafio</button>' +
             '<button type="button" class="btn-light clay-1 clay-press" id="btnEditChallenge" data-team-only style="min-height:46px;padding:10px 20px;font-size:15px">Editar desafio</button>' +
           "</div>";
         var strip = document.getElementById("nowChallenge");
@@ -10630,7 +10832,8 @@
             sb.from("community_posts").select("id", { count: "exact", head: true }).ilike("body", pattern)
               .neq("community", CHALLENGE_COMMUNITY).neq("community", DEST_COMMUNITY)
               .not("community", "like", "Carimbos · %").not("community", "like", "Missão diária · %")
-              .not("community", "like", "Live agendada · %")
+              .not("community", "like", "Live agendada · %").not("community", "like", "Agenda de salas · %")
+              .not("community", "like", "RSVP · %")
           ]);
           var total = 0, ok = false;
           results.forEach(function (r) {
@@ -10828,75 +11031,249 @@
         wrap.innerHTML = '<div class="now-rooms">' + rooms.slice(0, 3).map(nowRoomCardHTML).join("") + "</div>";
       }
 
-      /* Próxima sala de destino agendada pela equipe (editável, como o desafio) */
+      /* Agenda de salas ao vivo: próximas salas de destino com dia/hora de
+         Brasília, editável pela equipe (registros HN_AGENDA_V1, como o
+         desafio). "Quero participar" grava RSVP real em community_posts
+         (comunidade "RSVP · <sala> · <data>"): a contagem é de pessoas
+         reais e o lembrete entra nas notificações quando a sala começa.
+         A sala única antiga (HN_LIVE_V1) continua valendo como primeiro
+         item se a equipe já a tiver editado e ainda não houver agenda. */
       var LIVE_COMMUNITY = "Live agendada · equipe";
-      var LIVE_SEED = {
-        title: "Orlando ao vivo", dest: "Orlando, Flórida", weekday: 4, time: "20:00",
+      var AGENDA_COMMUNITY = "Agenda de salas · equipe";
+      var AGENDA_SEED = [{
+        id: "orlando-ao-vivo", title: "Orlando ao vivo", dest: "Orlando, Flórida",
+        weekday: 4, time: "20:00",
         desc: "Encontro ao vivo na sala de bate-papo do Hi Nukito, com a equipe: parques, hospedagem, custos e dúvidas dos viajantes no chat. Traga suas perguntas sobre Orlando!",
         seed: true
-      };
-      var currentLive = LIVE_SEED;
-      function nextLiveInfo() {
+      }];
+      var agendaItems = AGENDA_SEED.slice();
+      var agendaLoaded = false;
+      var rsvpCounts = {};   /* chave sala|data -> pessoas reais confirmadas */
+      var rsvpMine = {};     /* chave sala|data -> id do meu RSVP */
+      var rsvpLoaded = false;
+      function agendaKey(item, occ) { return item.id + "|" + occ.dateKey; }
+      function nextOccurrence(item) {
         var sp = spNow();
-        var parts = String(currentLive.time || "20:00").split(":");
+        var parts = String(item.time || "20:00").split(":");
         var hh = Math.min(23, Math.max(0, parseInt(parts[0], 10) || 0));
         var mm = Math.min(59, Math.max(0, parseInt(parts[1], 10) || 0));
         var targetMin = hh * 60 + mm;
         var nowMin = sp.getUTCHours() * 60 + sp.getUTCMinutes();
-        var delta = (currentLive.weekday - sp.getUTCDay() + 7) % 7;
+        var delta = (item.weekday - sp.getUTCDay() + 7) % 7;
         var happening = delta === 0 && nowMin >= targetMin && nowMin <= targetMin + 60;
         if (delta === 0 && nowMin > targetMin + 60) delta = 7;
-        var instant = new Date(Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate() + delta, hh + 3, mm));
-        return { instant: instant, happening: happening, hh: hh, mm: mm };
+        var day = new Date(Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate() + delta));
+        var mo = String(day.getUTCMonth() + 1), dd = String(day.getUTCDate());
+        return {
+          instant: new Date(Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate() + delta, hh + 3, mm)),
+          happening: happening, hh: hh, mm: mm,
+          dateKey: day.getUTCFullYear() + "-" + (mo.length < 2 ? "0" + mo : mo) + "-" + (dd.length < 2 ? "0" + dd : dd)
+        };
       }
       function liveTimeLabel(hh, mm) { return hh + "h" + (mm ? String(mm < 10 ? "0" + mm : mm) : ""); }
-      function renderLive() {
+      function upcomingAgenda() {
+        return agendaItems.map(function (item) {
+          return { item: item, occ: nextOccurrence(item) };
+        }).sort(function (a, b) { return a.occ.instant - b.occ.instant; });
+      }
+      function renderAgenda() {
         var body = document.getElementById("liveBody");
         if (!body) return;
-        var info = nextLiveInfo();
         var locale = window.HN_LANG === "en" ? "en-US" : window.HN_LANG === "es" ? "es-ES" : "pt-BR";
-        var dateLabel = info.instant.toLocaleDateString(locale, { day: "numeric", month: "long", timeZone: "America/Sao_Paulo" });
-        var skip = currentLive.seed ? "" : " data-i18n-skip";
+        var list = upcomingAgenda().slice(0, 4);
+        var items = list.map(function (x, idx) {
+          var item = x.item, occ = x.occ;
+          var skip = item.seed ? "" : " data-i18n-skip";
+          var dateLabel = occ.instant.toLocaleDateString(locale, { day: "numeric", month: "long", timeZone: "America/Sao_Paulo" });
+          var key = agendaKey(item, occ);
+          var count = rsvpCounts[key];
+          var mine = !!rsvpMine[key];
+          var countHtml = "";
+          if (rsvpLoaded && typeof count === "number") {
+            countHtml = '<span class="rsvp-count">' + esc(
+              count === 0 ? "Ninguém confirmou ainda — seja a primeira pessoa!"
+              : count === 1 ? "1 pessoa confirmou presença"
+              : count + " pessoas confirmaram presença") + "</span>";
+          }
+          var actions;
+          if (occ.happening) {
+            actions = '<button type="button" class="btn-yellow clay-1 clay-press" data-go="rooms" style="min-height:44px;padding:10px 18px;font-size:15px">Entrar nas salas</button>';
+          } else {
+            actions = '<button type="button" class="' + (mine ? "clay-1 clay-press" : "btn-yellow clay-1 clay-press") + '" data-rsvp="' + esc(item.id) + '"' +
+              ' aria-pressed="' + (mine ? "true" : "false") + '" style="min-height:44px;padding:10px 18px;font-size:15px' +
+              (mine ? ";background:rgba(255,255,255,.18);color:var(--cream)" : "") + '">' +
+              (mine ? "Participando ✓" : "Quero participar") + "</button>";
+          }
+          return '<div class="agenda-item">' +
+            (occ.happening ? '<span class="now-active-badge" style="margin-bottom:8px"><span class="live-dot" style="width:9px;height:9px;box-shadow:none;background:#fff"></span>Sala ao vivo agora</span>' : "") +
+            "<h4" + skip + ">" + esc(item.title) + "</h4>" +
+            '<p class="agenda-when"><span' + skip + ">" + esc(item.dest) + "</span> · <span>" +
+              esc(WEEKDAY_NAMES[item.weekday] || "") + '</span>, <span data-i18n-skip>' + esc(dateLabel) +
+              '</span> · <span data-i18n-skip>' + esc(liveTimeLabel(occ.hh, occ.mm)) + "</span> <span>(horário de Brasília)</span></p>" +
+            (item.desc ? '<p class="agenda-desc"' + skip + ">" + esc(item.desc) + "</p>" : "") +
+            '<div class="card-actions" style="margin-top:12px;align-items:center">' + actions + countHtml + "</div>" +
+            '<div class="agenda-team" data-team-only>' +
+              '<button type="button" data-agenda-edit="' + esc(item.id) + '">Editar</button>' +
+              '<button type="button" data-agenda-remove="' + esc(item.id) + '">Remover da agenda</button>' +
+            "</div></div>";
+        }).join("");
         body.innerHTML =
-          '<span class="now-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>' +
-          (info.happening ? "Sala ao vivo agora" : "Próxima sala ao vivo") + "</span>" +
-          "<h3" + skip + ">" + esc(currentLive.title) + "</h3>" +
-          '<p class="live-when"><span' + skip + ">" + esc(currentLive.dest) + "</span> · <span>" +
-            esc(WEEKDAY_NAMES[currentLive.weekday] || "") + '</span>, <span data-i18n-skip>' + esc(dateLabel) +
-            '</span> · <span data-i18n-skip>' + esc(liveTimeLabel(info.hh, info.mm)) + "</span> <span>(horário de Brasília)</span></p>" +
-          (info.happening ? '<p class="live-desc">É agora: a sala está acontecendo. Entre e participe da conversa.</p>' : "") +
-          (currentLive.desc ? '<p class="live-desc"' + skip + ">" + esc(currentLive.desc) + "</p>" : "") +
+          '<span class="now-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda de salas ao vivo</span>' +
+          (list.length ? items
+            : '<p class="live-desc" style="margin-top:12px">Nenhuma sala agendada no momento. A equipe anuncia a próxima sala de destino aqui — enquanto isso, as salas abertas estão logo acima.</p>') +
           '<div class="card-actions" style="margin-top:16px">' +
-            '<button type="button" class="btn-yellow clay-1 clay-press" data-go="rooms" style="min-height:46px;padding:10px 20px;font-size:15px">' +
-              (info.happening ? "Entrar nas salas" : "Ver salas de bate-papo") + "</button>" +
-            '<button type="button" class="clay-1 clay-press" id="btnEditLive" data-team-only style="min-height:46px;padding:10px 20px;font-size:15px;background:rgba(255,255,255,.16);color:var(--cream)">Editar sala agendada</button>' +
-          "</div>";
+            '<button type="button" class="clay-1 clay-press" data-go="rooms" style="min-height:44px;padding:10px 18px;font-size:15px;background:rgba(255,255,255,.16);color:var(--cream)">Ver salas de bate-papo</button>' +
+            '<button type="button" class="clay-1 clay-press" id="btnAddAgenda" data-team-only style="min-height:44px;padding:10px 18px;font-size:15px;background:rgba(255,255,255,.16);color:var(--cream)">Adicionar sala à agenda</button>' +
+          "</div>" +
+          '<p class="live-desc" style="margin-top:12px;font-size:13.5px">Confirme presença e a gente avisa nas suas notificações quando a sala começar.</p>';
       }
-      async function loadLive() {
-        renderLive();
+      function renderLive() { renderAgenda(); }
+      async function loadRsvps() {
+        if (!sb) return;
+        var keys = upcomingAgenda().map(function (x) {
+          return "RSVP · " + x.item.id + " · " + x.occ.dateKey;
+        });
+        if (!keys.length) { rsvpLoaded = true; renderAgenda(); return; }
+        try {
+          var res = await sb.from("community_posts").select("id,community,user_id")
+            .in("community", keys).limit(2000);
+          if (res.error) return; /* sem leitura, nenhuma contagem é afirmada */
+          var counts = {}, mine = {}, seen = {};
+          (res.data || []).forEach(function (r) {
+            var m = /^RSVP · (.+) · (\d{4}-\d{2}-\d{2})$/.exec(r.community || "");
+            if (!m) return;
+            var key = m[1] + "|" + m[2];
+            var dedupe = key + "|" + r.user_id;
+            if (!seen[dedupe]) { seen[dedupe] = true; counts[key] = (counts[key] || 0) + 1; }
+            if (currentUser && r.user_id === currentUser.id) mine[key] = r.id;
+          });
+          keys.forEach(function (k) {
+            var m = /^RSVP · (.+) · (\d{4}-\d{2}-\d{2})$/.exec(k);
+            if (m && counts[m[1] + "|" + m[2]] === undefined) counts[m[1] + "|" + m[2]] = 0;
+          });
+          rsvpCounts = counts;
+          rsvpMine = mine;
+          rsvpLoaded = true;
+          renderAgenda();
+        } catch (e) { /* contagem fica oculta sem número inventado */ }
+      }
+      async function toggleRsvp(itemId, btn) {
+        if (!requireLogin("confirmar presença na sala")) return;
+        var x = upcomingAgenda().filter(function (y) { return y.item.id === itemId; })[0];
+        if (!x || !sb) return;
+        var key = agendaKey(x.item, x.occ);
+        var community = "RSVP · " + x.item.id + " · " + x.occ.dateKey;
+        btn.disabled = true;
+        try {
+          if (rsvpMine[key]) {
+            var del = await sb.from("community_posts").delete()
+              .eq("id", rsvpMine[key]).eq("user_id", currentUser.id).select();
+            if (del.error) throw del.error;
+            if (!del.data || !del.data.length) throw new Error("sem permissão para cancelar a presença");
+            delete rsvpMine[key];
+            rsvpCounts[key] = Math.max(0, (rsvpCounts[key] || 1) - 1);
+            renderAgenda();
+            toast("Presença cancelada. Você pode confirmar de novo quando quiser.");
+          } else {
+            var ins = await sb.from("community_posts").insert({
+              community: community, user_id: currentUser.id,
+              author_name: displayName(),
+              body: JSON.stringify({ a: x.item.id, d: x.occ.dateKey, t: x.item.title, dest: x.item.dest, time: x.item.time, weekday: x.item.weekday }),
+              photo_url: null
+            }).select().single();
+            if (ins.error) throw ins.error;
+            rsvpMine[key] = ins.data.id;
+            rsvpCounts[key] = (rsvpCounts[key] || 0) + 1;
+            rsvpLoaded = true;
+            renderAgenda();
+            toast("Presença confirmada! Avisamos nas notificações quando a sala começar.");
+          }
+        } catch (err) {
+          btn.disabled = false;
+          toast("Não consegui salvar sua presença agora: " + friendlyError(err));
+        }
+      }
+      function validAgendaData(data) {
+        return data && data.id && data.title && data.dest &&
+          data.weekday >= 0 && data.weekday <= 6 && /^\d{2}:\d{2}$/.test(data.time || "");
+      }
+      async function loadAgenda() {
+        renderAgenda();
+        loadRsvps();
         if (!sb) return;
         try {
           var res = await sb.from("community_posts").select("*")
-            .eq("community", LIVE_COMMUNITY)
-            .order("created_at", { ascending: false }).limit(20);
-          if (!res.error && res.data && res.data.length) {
-            var authors = await fetchAuthors(res.data);
-            for (var i = 0; i < res.data.length; i++) {
-              if (!isTeamAuthor(authors, res.data[i])) continue;
-              var data = parseTeamRecord(res.data[i].body, "HN_LIVE_V1");
-              if (data && data.title && data.dest &&
-                  data.weekday >= 0 && data.weekday <= 6 && /^\d{2}:\d{2}$/.test(data.time || "")) {
-                currentLive = {
-                  title: String(data.title).slice(0, 70), dest: String(data.dest).slice(0, 60),
-                  weekday: data.weekday, time: data.time,
-                  desc: String(data.desc || "").slice(0, 320), seed: false
-                };
-                break;
+            .eq("community", AGENDA_COMMUNITY)
+            .order("created_at", { ascending: false }).limit(200);
+          var rows = (!res.error && res.data) ? res.data : [];
+          if (rows.length) {
+            var authors = await fetchAuthors(rows);
+            var seen = {}, list = [];
+            rows.forEach(function (row) {
+              if (!isTeamAuthor(authors, row)) return;
+              var data = parseTeamRecord(row.body, "HN_AGENDA_V1");
+              if (!data || !data.id || seen[data.id]) return;
+              seen[data.id] = true;
+              if (data.removed || !validAgendaData(data)) return;
+              list.push({
+                id: String(data.id).slice(0, 60),
+                title: String(data.title).slice(0, 70),
+                dest: String(data.dest).slice(0, 60),
+                weekday: data.weekday, time: data.time,
+                desc: String(data.desc || "").slice(0, 320), seed: false
+              });
+            });
+            if (Object.keys(seen).length) agendaItems = list.reverse();
+          } else {
+            /* compatível com a sala única antiga editada pela equipe */
+            var legacy = await sb.from("community_posts").select("*")
+              .eq("community", LIVE_COMMUNITY)
+              .order("created_at", { ascending: false }).limit(20);
+            if (!legacy.error && legacy.data && legacy.data.length) {
+              var lauthors = await fetchAuthors(legacy.data);
+              for (var i = 0; i < legacy.data.length; i++) {
+                if (!isTeamAuthor(lauthors, legacy.data[i])) continue;
+                var ldata = parseTeamRecord(legacy.data[i].body, "HN_LIVE_V1");
+                if (ldata && ldata.title && ldata.dest &&
+                    ldata.weekday >= 0 && ldata.weekday <= 6 && /^\d{2}:\d{2}$/.test(ldata.time || "")) {
+                  agendaItems = [{
+                    id: "sala-agendada", title: String(ldata.title).slice(0, 70),
+                    dest: String(ldata.dest).slice(0, 60), weekday: ldata.weekday,
+                    time: ldata.time, desc: String(ldata.desc || "").slice(0, 320), seed: false
+                  }];
+                  break;
+                }
               }
             }
-            renderLive();
           }
-        } catch (e) { /* mantém a sala agendada inicial na tela */ }
+          agendaLoaded = true;
+          renderAgenda();
+          loadRsvps();
+        } catch (e) { /* mantém a agenda inicial na tela */ }
+      }
+      function loadLive() { return loadAgenda(); }
+      var editingAgendaId = null;
+      function openAgendaForm(item) {
+        if (!isTeam()) { toast("Só a equipe pode editar a agenda de salas."); return; }
+        editingAgendaId = item ? item.id : null;
+        $("#lvFormTitle").textContent = item ? "Editar sala da agenda" : "Adicionar sala à agenda";
+        $("#lvTitle").value = item ? item.title : "";
+        $("#lvDest").value = item ? item.dest : "";
+        $("#lvWeekday").value = String(item ? item.weekday : 4);
+        $("#lvTime").value = item ? item.time : "20:00";
+        $("#lvDesc").value = item ? (item.desc || "") : "";
+        $("#liveForm").hidden = false;
+        $("#liveForm").scrollIntoView({ behavior: "smooth", block: "center" });
+        $("#lvTitle").focus({ preventScroll: true });
+      }
+      async function saveAgendaRecord(payload) {
+        var res = await sb.from("community_posts").insert({
+          community: AGENDA_COMMUNITY, user_id: currentUser.id,
+          author_name: displayName(),
+          body: "HN_AGENDA_V1 " + JSON.stringify(payload),
+          photo_url: null
+        }).select().single();
+        if (res.error) throw res.error;
       }
 
       /* Missão diária: quiz "adivinhe a cidade" com foto, resposta e selo do dia.
@@ -11186,22 +11563,48 @@
         }, 60000);
         var liveCard = document.getElementById("liveCard");
         if (liveCard) {
-          liveCard.addEventListener("click", function (e) {
-            if (!e.target.closest("#btnEditLive")) return;
-            if (!isTeam()) { toast("Só a equipe pode editar a sala agendada."); return; }
-            $("#lvTitle").value = currentLive.title || "";
-            $("#lvDest").value = currentLive.dest || "";
-            $("#lvWeekday").value = String(currentLive.weekday);
-            $("#lvTime").value = currentLive.time || "20:00";
-            $("#lvDesc").value = currentLive.desc || "";
-            $("#liveForm").hidden = false;
-            $("#liveForm").scrollIntoView({ behavior: "smooth", block: "center" });
-            $("#lvTitle").focus({ preventScroll: true });
+          liveCard.addEventListener("click", async function (e) {
+            var rsvpBtn = e.target.closest("[data-rsvp]");
+            if (rsvpBtn) { toggleRsvp(rsvpBtn.getAttribute("data-rsvp"), rsvpBtn); return; }
+            if (e.target.closest("#btnAddAgenda")) { openAgendaForm(null); return; }
+            var editBtn = e.target.closest("[data-agenda-edit]");
+            if (editBtn) {
+              var item = agendaItems.filter(function (x) { return x.id === editBtn.getAttribute("data-agenda-edit"); })[0];
+              if (item) openAgendaForm(item);
+              return;
+            }
+            var removeBtn = e.target.closest("[data-agenda-remove]");
+            if (removeBtn) {
+              if (!isTeam()) { toast("Só a equipe pode editar a agenda de salas."); return; }
+              if (!removeBtn.getAttribute("data-confirm")) {
+                removeBtn.setAttribute("data-confirm", "1");
+                removeBtn.textContent = "Confirmar remoção?";
+                setTimeout(function () {
+                  if (removeBtn.isConnected) {
+                    removeBtn.removeAttribute("data-confirm");
+                    removeBtn.textContent = "Remover da agenda";
+                  }
+                }, 4000);
+                return;
+              }
+              var rid = removeBtn.getAttribute("data-agenda-remove");
+              removeBtn.disabled = true;
+              try {
+                await saveAgendaRecord({ id: rid, removed: true });
+                agendaItems = agendaItems.filter(function (x) { return x.id !== rid; });
+                renderAgenda();
+                loadRsvps();
+                toast("Sala removida da agenda. As confirmações de presença ficam guardadas.");
+              } catch (err) {
+                removeBtn.disabled = false;
+                toast("Não consegui remover a sala agora: " + friendlyError(err));
+              }
+            }
           });
-          $("#lvCancel").addEventListener("click", function () { $("#liveForm").hidden = true; });
+          $("#lvCancel").addEventListener("click", function () { $("#liveForm").hidden = true; editingAgendaId = null; });
           $("#liveForm").addEventListener("submit", async function (ev) {
             ev.preventDefault();
-            if (!isTeam()) { toast("Só a equipe pode editar a sala agendada."); return; }
+            if (!isTeam()) { toast("Só a equipe pode editar a agenda de salas."); return; }
             var title = $("#lvTitle").value.trim();
             var dest = $("#lvDest").value.trim();
             var weekday = parseInt($("#lvWeekday").value, 10);
@@ -11213,18 +11616,34 @@
             var btn = $("#lvSave");
             setSubmitBusy(btn, true, "Salvando…");
             try {
-              var payload = { title: title, dest: dest, weekday: weekday, time: time, desc: desc };
-              var res = await sb.from("community_posts").insert({
-                community: LIVE_COMMUNITY, user_id: currentUser.id,
-                author_name: displayName(),
-                body: "HN_LIVE_V1 " + JSON.stringify(payload),
-                photo_url: null
-              }).select().single();
-              if (res.error) throw res.error;
-              currentLive = { title: title, dest: dest, weekday: weekday, time: time, desc: desc, seed: false };
+              var id = editingAgendaId || ("sala-" + normText(title).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 36) +
+                "-" + Date.now().toString(36));
+              var payload = { id: id, title: title, dest: dest, weekday: weekday, time: time, desc: desc };
+              /* ao salvar a primeira sala, a inicial (Orlando) entra na agenda
+                 gravada também, para não sumir da tela sem a equipe pedir */
+              if (!agendaLoaded || agendaItems.some(function (x) { return x.seed; })) {
+                for (var i = 0; i < agendaItems.length; i++) {
+                  var seedItem = agendaItems[i];
+                  if (seedItem.seed && seedItem.id !== id) {
+                    await saveAgendaRecord({ id: seedItem.id, title: seedItem.title, dest: seedItem.dest, weekday: seedItem.weekday, time: seedItem.time, desc: seedItem.desc });
+                  }
+                }
+              }
+              await saveAgendaRecord(payload);
+              var existing = agendaItems.filter(function (x) { return x.id === id; })[0];
+              if (existing) {
+                existing.title = title; existing.dest = dest; existing.weekday = weekday;
+                existing.time = time; existing.desc = desc; existing.seed = false;
+              } else {
+                agendaItems.push({ id: id, title: title, dest: dest, weekday: weekday, time: time, desc: desc, seed: false });
+              }
+              agendaItems.forEach(function (x) { x.seed = false; });
+              agendaLoaded = true;
+              editingAgendaId = null;
               $("#liveForm").hidden = true;
-              renderLive();
-              toast("Sala agendada atualizada!");
+              renderAgenda();
+              loadRsvps();
+              toast("Agenda de salas atualizada!");
             } catch (err) {
               toast("Não consegui salvar a sala agendada agora: " + friendlyError(err));
             } finally {
@@ -11334,6 +11753,7 @@
               '<button type="button" class="btn-dark clay-1 clay-press" data-world-community="' + esc(d.id) + '">Abrir comunidade</button>' +
               '<button type="button" class="btn-turq clay-1 clay-press" data-world-room="' + esc(d.id) + '">Criar sala temática</button>' +
               '<button type="button" class="btn-yellow clay-1 clay-press world-share-btn" data-world-share="' + esc(d.id) + '">Compartilhar minha foto</button>' +
+              (typeof followDestBtnHTML === "function" ? followDestBtnHTML(d.place || d.title) : "") +
             "</div>" +
             '<p class="world-status" data-world-status="' + esc(d.id) + '" aria-live="polite">Comunidade aberta para ler; entre para publicar, seguir e conversar.</p>' +
           "</div></article>";
@@ -11575,6 +11995,394 @@
         });
       })();
 
+      /* ----- Seguir destinos/comunidades com avisos reais -----
+         A lista fica salva na conta (metadados do login), com a data em
+         que a pessoa começou a seguir: as notificações só trazem sala
+         nova e jornada nova daquele destino depois dessa data. */
+      var FOLLOWED_DESTS = [];
+      function isFollowingDest(name) {
+        var key = normText(name || "");
+        return FOLLOWED_DESTS.some(function (f) { return normText(f.name) === key; });
+      }
+      function followDestBtnHTML(name) {
+        var on = isFollowingDest(name);
+        return '<button type="button" class="btn-light clay-1 clay-press follow-dest-btn' + (on ? " on" : "") + '"' +
+          ' data-follow-dest="' + esc(name) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' +
+          (on ? "Avisos ligados ✓" : "Receber avisos") + "</button>";
+      }
+      function syncFollowButtons() {
+        $$("[data-follow-dest]").forEach(function (b) {
+          var on = isFollowingDest(b.getAttribute("data-follow-dest"));
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          var label = b.querySelector("[data-follow-label]");
+          if (label) label.textContent = on ? "Avisos ligados ✓" : "Receber avisos";
+          else b.childNodes.forEach(function (n) {
+            if (n.nodeType === 3 && n.nodeValue.trim()) n.nodeValue = on ? "Avisos ligados ✓" : "Receber avisos";
+          });
+        });
+      }
+      function applyFollowedDests(list) {
+        FOLLOWED_DESTS = (Array.isArray(list) ? list : [])
+          .filter(function (f) { return f && f.name; })
+          .map(function (f) { return { name: String(f.name).slice(0, 80), since: f.since || null }; })
+          .slice(0, 60);
+        syncFollowButtons();
+      }
+      function toggleFollowDest(name) {
+        if (!requireLogin("seguir destinos e receber avisos")) return;
+        if (isFollowingDest(name)) {
+          FOLLOWED_DESTS = FOLLOWED_DESTS.filter(function (f) { return normText(f.name) !== normText(name); });
+          saveMeta({ followed_dests: FOLLOWED_DESTS });
+          syncFollowButtons();
+          toast("Avisos de " + name + " desligados.");
+        } else {
+          FOLLOWED_DESTS.push({ name: name, since: new Date().toISOString() });
+          saveMeta({ followed_dests: FOLLOWED_DESTS });
+          syncFollowButtons();
+          toast("Agora você recebe avisos de " + name + ": sala nova e jornada nova desse destino.");
+          if (typeof loadNotifications === "function") setTimeout(function () { loadNotifications(true); }, 600);
+        }
+      }
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-follow-dest]");
+        if (b) toggleFollowDest(b.getAttribute("data-follow-dest"));
+      });
+
+      /* ----- Ranking semanal honesto -----
+         Só atividade real dos últimos 7 dias: carimbos recebidos de
+         outros viajantes + jornadas publicadas. Sem atividade, estado
+         vazio honesto — ninguém entra no ranking por enfeite. */
+      var rankingLoadedAt = 0;
+      function renderRanking(rows, state) {
+        var body = document.getElementById("rankBody");
+        if (!body) return;
+        var head = '<span class="now-kicker" style="background:var(--turq-soft);color:var(--turq-deep)">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Ranking da semana</span>' +
+          "<h3>Viajantes em destaque</h3>" +
+          '<p class="rank-sub">Carimbos recebidos e jornadas publicadas nos últimos 7 dias. Só entra quem teve atividade de verdade.</p>';
+        if (state === "error") {
+          body.innerHTML = head + '<p class="rank-empty">Não consegui carregar o ranking agora. Confira sua conexão e volte daqui a pouco.</p>';
+          return;
+        }
+        if (!rows || !rows.length) {
+          body.innerHTML = head +
+            '<p class="rank-empty"><b>Ninguém pontuou ainda nesta semana.</b> Publique uma jornada, receba carimbos de outros viajantes e apareça aqui.</p>' +
+            '<div class="card-actions" style="margin-top:14px"><button type="button" class="btn-yellow clay-1 clay-press" data-go="feed" data-focus-composer="1" style="min-height:44px;padding:10px 18px">Publicar minha jornada</button></div>';
+          return;
+        }
+        body.innerHTML = head + '<ol class="rank-list">' + rows.map(function (r, i) {
+          return '<li class="rank-row clay-1' + (i === 0 ? " first" : "") + '">' +
+            '<span class="rank-pos" data-i18n-skip>' + (i + 1) + "</span>" +
+            '<span class="avatar clay-1" style="width:42px;height:42px;background:' + safeColor(colorForId(r.id)) + ';font-size:15px">' + esc(initialsFromName(r.name)) + "</span>" +
+            '<span class="rank-who"><span class="nm"><span data-i18n-skip>' + esc(r.name) + "</span>" +
+              teamSealMini(r.role) + founderSealMini(r.id) + "</span>" +
+              '<span class="meta"><span data-i18n-skip>' + r.stamps + "</span> <span>" +
+                (r.stamps === 1 ? "carimbo recebido" : "carimbos recebidos") + "</span> · <span data-i18n-skip>" + r.journeys + "</span> <span>" +
+                (r.journeys === 1 ? "jornada publicada" : "jornadas publicadas") + "</span></span></span></li>";
+        }).join("") + "</ol>";
+      }
+      async function loadRanking(force) {
+        if (!sb) { renderRanking([], "error"); return; }
+        if (!force && Date.now() - rankingLoadedAt < 120000) return;
+        rankingLoadedAt = Date.now();
+        var since = new Date(Date.now() - 7 * 24 * 3600000).toISOString();
+        try {
+          var results = await Promise.all([
+            sb.from("posts").select("user_id,created_at").gte("created_at", since).limit(1000),
+            sb.from("community_posts").select("body,user_id,created_at")
+              .like("community", "Carimbos · %").gte("created_at", since).limit(2000)
+          ]);
+          if (results[0].error && results[1].error) throw results[0].error;
+          var agg = {};
+          function slot(id) {
+            if (!agg[id]) agg[id] = { id: id, stamps: 0, journeys: 0 };
+            return agg[id];
+          }
+          (results[0].data || []).forEach(function (r) {
+            if (r.user_id) slot(r.user_id).journeys += 1;
+          });
+          var seen = {};
+          (results[1].data || []).forEach(function (r) {
+            var st = null;
+            try { st = JSON.parse(r.body || "{}"); } catch (e) { st = null; }
+            if (!st || !st.to || !st.s) return;
+            var key = r.user_id + "|" + st.s + "|" + (st.post || "");
+            if (seen[key]) return;
+            seen[key] = true;
+            slot(st.to).stamps += 1;
+          });
+          var rows = Object.keys(agg).map(function (id) { return agg[id]; })
+            .filter(function (r) { return r.stamps > 0 || r.journeys > 0; })
+            .sort(function (a, b) { return (b.stamps - a.stamps) || (b.journeys - a.journeys); })
+            .slice(0, 5);
+          if (rows.length) {
+            var authors = await fetchAuthors(rows.map(function (r) { return { user_id: r.id }; }));
+            rows.forEach(function (r) {
+              var a = authors[r.id] || {};
+              r.name = a.name || "Viajante Hi Nukito";
+              r.role = a.role || null;
+            });
+          }
+          renderRanking(rows, "ready");
+        } catch (e) {
+          rankingLoadedAt = 0;
+          renderRanking([], "error");
+        }
+      }
+
+      /* ----- Compartilhar jornada/desafio com cartão bonito -----
+         Link direto para a jornada (?jornada= / ?comunidade= / ?desafio=1),
+         texto pronto para WhatsApp e cartão em imagem (PNG) para o
+         Instagram, gerado no aparelho a partir da foto e do título. */
+      var SHARE_BASE = "https://hinukito.github.io/hi-nukito/";
+      var shareState = null;
+      var shareLastFocus = null;
+      function shareMessage() {
+        if (!shareState) return "";
+        if (window.HN_LANG === "en") return "Look at this on Hi Nukito: “" + shareState.title + "” — discover places through the eyes of people who have been there. " + shareState.url;
+        if (window.HN_LANG === "es") return "Mira esto en Hi Nukito: «" + shareState.title + "» — descubre lugares con los ojos de quienes ya fueron. " + shareState.url;
+        return "Olha isso no Hi Nukito: “" + shareState.title + "” — descubra lugares pelos olhos de quem já foi. " + shareState.url;
+      }
+      function openShareSheet(data) {
+        shareState = data;
+        var modal = $("#shareModal");
+        if (!modal) return;
+        shareLastFocus = document.activeElement;
+        var photo = safeImgSrc(data.photo);
+        $("#sharePreview").innerHTML =
+          '<div class="share-card-preview clay-1">' +
+            (photo ? '<img src="' + esc(photo) + '" alt="" />' : "") +
+            '<div class="sc-in"><span class="sc-brand">Hi Nukito</span>' +
+            '<p class="sc-title" data-i18n-skip>' + esc(data.title) + "</p>" +
+            (data.meta ? '<p class="sc-meta" data-i18n-skip>' + esc(data.meta) + "</p>" : "") +
+            "</div></div>";
+        $("#shareNativeBtn").hidden = !navigator.share;
+        var copyBtn = $("#shareCopyBtn");
+        if (copyBtn) copyBtn.textContent = data.kind === "challenge" ? "Copiar link do desafio" : "Copiar link da jornada";
+        var note = $("#shareNote");
+        if (note) note.textContent = data.kind === "challenge"
+          ? "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto neste desafio aqui no Hi Nukito."
+          : "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto nesta jornada aqui no Hi Nukito.";
+        modal.classList.add("open");
+        $("#shareTitle").focus({ preventScroll: true });
+      }
+      function closeShareSheet() {
+        var modal = $("#shareModal");
+        if (!modal || !modal.classList.contains("open")) return;
+        modal.classList.remove("open");
+        if (shareLastFocus && shareLastFocus.focus) shareLastFocus.focus({ preventScroll: true });
+      }
+      function sharePostData(p) {
+        var title = (p.title && p.title !== p.body) ? p.title : String(p.body || "").slice(0, 90);
+        var url = SHARE_BASE + (p.remoteId ? "?jornada=" + encodeURIComponent(p.remoteId)
+          : p.communityPostId ? "?comunidade=" + encodeURIComponent(p.communityPostId) : "");
+        var meta = p.name + (p.location ? " · " + p.location : p.community ? " · " + p.community : "");
+        return { title: title || "Jornada no Hi Nukito", url: url, photo: p.img || "", meta: meta };
+      }
+      function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+        var words = String(text || "").split(/\s+/).filter(Boolean);
+        var lines = [], line = "";
+        words.forEach(function (w) {
+          var test = line ? line + " " + w : w;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line); line = w;
+          } else line = test;
+        });
+        if (line) lines.push(line);
+        if (lines.length > maxLines) {
+          lines = lines.slice(0, maxLines);
+          lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, "") + "…";
+        }
+        return lines;
+      }
+      function drawShareCard(img) {
+        var canvas = document.createElement("canvas");
+        canvas.width = 1080; canvas.height = 1350;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#17243A"; ctx.fillRect(0, 0, 1080, 1350);
+        if (img && img.naturalWidth) {
+          var scale = Math.max(1080 / img.naturalWidth, 840 / img.naturalHeight);
+          var w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+          ctx.drawImage(img, (1080 - w) / 2, (840 - h) / 2, w, h);
+          var grad = ctx.createLinearGradient(0, 560, 0, 840);
+          grad.addColorStop(0, "rgba(23,36,58,0)");
+          grad.addColorStop(1, "rgba(23,36,58,1)");
+          ctx.fillStyle = grad; ctx.fillRect(0, 560, 1080, 280);
+        } else {
+          ctx.fillStyle = "#FFD21F"; ctx.beginPath(); ctx.arc(900, 180, 260, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#079E91"; ctx.beginPath(); ctx.arc(140, 700, 200, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#FFD21F";
+        ctx.font = "800 44px Sora, sans-serif";
+        ctx.fillText("Hi Nukito", 72, 940);
+        ctx.fillStyle = "#FBF6EE";
+        ctx.font = "800 64px Sora, sans-serif";
+        var lines = wrapCanvasText(ctx, shareState.title, 936, 3);
+        lines.forEach(function (line, i) { ctx.fillText(line, 72, 1030 + i * 78); });
+        var y = 1030 + lines.length * 78 + 16;
+        if (shareState.meta) {
+          ctx.fillStyle = "rgba(251,246,238,.88)";
+          ctx.font = "600 38px Inter, sans-serif";
+          wrapCanvasText(ctx, shareState.meta, 936, 1).forEach(function (line) { ctx.fillText(line, 72, y); });
+          y += 58;
+        }
+        ctx.fillStyle = "#FFD21F";
+        ctx.font = "700 34px Inter, sans-serif";
+        ctx.fillText("hinukito.github.io/hi-nukito", 72, Math.min(y + 30, 1290));
+        return canvas;
+      }
+      function downloadShareCard() {
+        if (!shareState) return;
+        var photo = safeImgSrc(shareState.photo);
+        function save(canvas) {
+          canvas.toBlob(function (blob) {
+            if (!blob) { toast("Não consegui gerar o cartão agora. Tente de novo."); return; }
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "hi-nukito-cartao.png";
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+            toast("Cartão baixado! Poste no Instagram com o texto copiado.");
+          }, "image/png");
+        }
+        if (!photo) { save(drawShareCard(null)); return; }
+        var img = new Image();
+        img.onload = function () {
+          try { save(drawShareCard(img)); }
+          catch (e) { save(drawShareCard(null)); }
+        };
+        img.onerror = function () { save(drawShareCard(null)); };
+        img.src = photo;
+      }
+      document.addEventListener("click", function (e) {
+        var shareBtn = e.target.closest && e.target.closest(".act-share");
+        if (shareBtn) {
+          var p = findPostFromEl(shareBtn);
+          if (p) openShareSheet(sharePostData(p));
+          return;
+        }
+        if (e.target.closest && e.target.closest("#btnShareChallenge")) {
+          openShareSheet({
+            kind: "challenge",
+            title: currentChallenge.title,
+            url: SHARE_BASE + "?desafio=1",
+            photo: IMAGES.positano,
+            meta: currentChallenge.hashtag
+          });
+          return;
+        }
+        var modeBtn = e.target.closest && e.target.closest("[data-share-mode]");
+        if (modeBtn && shareState) {
+          var mode = modeBtn.getAttribute("data-share-mode");
+          if (mode === "whatsapp") {
+            window.open("https://wa.me/?text=" + encodeURIComponent(shareMessage()), "_blank", "noopener,noreferrer");
+          } else if (mode === "copy") {
+            copyText(shareState.url, "Link copiado!");
+          } else if (mode === "copytext") {
+            copyText(shareMessage(), "Texto copiado! Cole no Instagram.");
+          } else if (mode === "card") {
+            downloadShareCard();
+          } else if (mode === "native" && navigator.share) {
+            navigator.share({ title: shareState.title, text: shareMessage().replace(shareState.url, "").trim(), url: shareState.url })
+              .then(function () { closeShareSheet(); }, function (err) {
+                if (err && err.name === "AbortError") return;
+                toast("Não consegui abrir o compartilhamento agora.");
+              });
+          }
+          return;
+        }
+        if (e.target.closest && e.target.closest("#shareClose")) { closeShareSheet(); return; }
+        if (e.target.id === "shareModal") closeShareSheet();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeShareSheet(); closeVoiceSheet(); }
+      });
+
+      /* Link direto compartilhado: abre na jornada/desafio certo */
+      async function initShareDeepLink() {
+        var params;
+        try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+        if (params.get("desafio")) {
+          setTimeout(function () {
+            var card = document.getElementById("challengeCard");
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 700);
+          return;
+        }
+        var journeyId = params.get("jornada");
+        var commId = params.get("comunidade");
+        if (!journeyId && !commId) return;
+        var domId = journeyId ? "sb-" + journeyId : "cp-" + commId;
+        function highlight() {
+          var art = document.querySelector('[data-post="' + domId + '"]');
+          if (!art) return false;
+          art.scrollIntoView({ behavior: "smooth", block: "center" });
+          art.style.outline = "3px solid var(--yellow)";
+          setTimeout(function () { art.style.outline = ""; }, 4000);
+          return true;
+        }
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries += 1;
+          if (highlight() || tries > 20) clearInterval(timer);
+        }, 400);
+        if (!sb) return;
+        try {
+          if (journeyId) {
+            var res = await sb.from("posts").select("*").eq("id", journeyId).maybeSingle();
+            if (!res.error && res.data) {
+              var authors = await fetchAuthors([res.data]);
+              mergePosts([mapRemotePost(res.data, authors[res.data.user_id])]);
+              renderFeed();
+              setTimeout(highlight, 300);
+            }
+          } else {
+            var cres = await sb.from("community_posts").select("*").eq("id", commId).maybeSingle();
+            if (!cres.error && cres.data && !/^(Carimbos|RSVP|Comentários|Curtidas) · /.test(cres.data.community || "")) {
+              var cauthors = await fetchAuthors([cres.data]);
+              mergePosts([mapCommunityPost(cres.data, cauthors[cres.data.user_id])]);
+              renderFeed();
+              setTimeout(highlight, 300);
+            }
+          }
+        } catch (e) { /* o feed normal continua na tela */ }
+      }
+
+      /* ----- Voz nas salas: em breve, sem fingir -----
+         Áudio ao vivo seguro precisa de servidor TURN, moderação que o
+         dono consegue impor e teste em aparelhos reais. Sem isso, o
+         botão abre a explicação honesta em vez de um microfone falso. */
+      var voiceLastFocus = null;
+      function openVoiceSheet() {
+        var modal = $("#voiceModal");
+        if (!modal) return;
+        voiceLastFocus = document.activeElement;
+        modal.classList.add("open");
+        $("#voiceTitle").focus({ preventScroll: true });
+      }
+      function closeVoiceSheet() {
+        var modal = $("#voiceModal");
+        if (!modal || !modal.classList.contains("open")) return;
+        modal.classList.remove("open");
+        if (voiceLastFocus && voiceLastFocus.focus) voiceLastFocus.focus({ preventScroll: true });
+      }
+      document.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("[data-voice-soon]")) { openVoiceSheet(); return; }
+        if (e.target.closest && e.target.closest("#voiceClose")) { closeVoiceSheet(); return; }
+        if (e.target.id === "voiceModal") closeVoiceSheet();
+        if (e.target.closest && e.target.closest("#voiceGoAgenda")) {
+          closeVoiceSheet();
+          go("feed");
+          setTimeout(function () {
+            var card = document.getElementById("liveCard");
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 200);
+        }
+      });
+
       /* ---------------- Init ---------------- */
       renderStories();
       renderFeed();
@@ -11611,6 +12419,8 @@
       loadChallenge();
       loadTeamDestinations();
       if (typeof initNowSection === "function") initNowSection();
+      if (typeof loadRanking === "function") loadRanking();
+      if (typeof initShareDeepLink === "function") initShareDeepLink();
     </script>
     <script>
       /* ---------------- Idiomas: português, inglês e espanhol ----------------
@@ -13178,6 +13988,71 @@
           "Salvar alterações": ["Save changes", "Guardar cambios"],
           "Confirmar exclusão?": ["Confirm deletion?", "¿Confirmar eliminación?"],
           "Não há plano pago nem cobrança para viajantes. O app exibe publicidade e espaços de destinos parceiros — sempre identificados como tal. Secretarias, empresas e famílias anfitriãs anunciam na área Intercâmbio e Parceiros, com conta gratuita e espaços sempre identificados.": ["There is no paid plan and no charge for travelers. The app shows advertising and partner destination spaces — always identified as such. Tourism boards, businesses, and host families advertise in the Exchange & Partners area, with a free account and spaces always identified.", "No hay plan pago ni cobro para los viajeros. La app muestra publicidad y espacios de destinos socios — siempre identificados como tales. Secretarías, empresas y familias anfitrionas anuncian en el área Intercambio y Socios, con cuenta gratuita y espacios siempre identificados."],
+          "Agenda de salas ao vivo": ["Live room schedule", "Agenda de salas en vivo"],
+          "Carregando a agenda de salas ao vivo…": ["Loading the live room schedule…", "Cargando la agenda de salas en vivo…"],
+          "Adicionar sala à agenda": ["Add room to schedule", "Añadir sala a la agenda"],
+          "Editar sala da agenda": ["Edit scheduled room", "Editar sala de la agenda"],
+          "Só a equipe vê este formulário. Ao salvar, a sala entra na agenda para todo mundo, com dia e hora de Brasília.": ["Only the team sees this form. When you save, the room joins the schedule for everyone, with Brasília day and time.", "Solo el equipo ve este formulario. Al guardar, la sala entra en la agenda para todos, con día y hora de Brasilia."],
+          "Salvar na agenda": ["Save to schedule", "Guardar en la agenda"],
+          "Quero participar": ["I want to join", "Quiero participar"],
+          "Participando ✓": ["Joining ✓", "Participando ✓"],
+          "Ninguém confirmou ainda — seja a primeira pessoa!": ["Nobody has confirmed yet — be the first!", "Nadie confirmó todavía: ¡sé la primera persona!"],
+          "1 pessoa confirmou presença": ["1 person confirmed", "1 persona confirmó su presencia"],
+          "Remover da agenda": ["Remove from schedule", "Quitar de la agenda"],
+          "Nenhuma sala agendada no momento. A equipe anuncia a próxima sala de destino aqui — enquanto isso, as salas abertas estão logo acima.": ["No scheduled room right now. The team announces the next destination room here — meanwhile, open rooms are just above.", "Ninguna sala programada por ahora. El equipo anuncia la próxima sala de destino aquí; mientras tanto, las salas abiertas están justo arriba."],
+          "Confirme presença e a gente avisa nas suas notificações quando a sala começar.": ["Confirm your spot and we'll notify you when the room starts.", "Confirma tu presencia y te avisamos en tus notificaciones cuando empiece la sala."],
+          "Só a equipe pode editar a agenda de salas.": ["Only the team can edit the room schedule.", "Solo el equipo puede editar la agenda de salas."],
+          "Presença cancelada. Você pode confirmar de novo quando quiser.": ["Spot canceled. You can confirm again anytime.", "Presencia cancelada. Puedes confirmar de nuevo cuando quieras."],
+          "Presença confirmada! Avisamos nas notificações quando a sala começar.": ["You're in! We'll notify you when the room starts.", "¡Presencia confirmada! Te avisamos en las notificaciones cuando empiece la sala."],
+          "Não consegui salvar sua presença agora:": ["I couldn't save your spot right now:", "No pude guardar tu presencia ahora:"],
+          "Não consegui remover a sala agora:": ["I couldn't remove the room right now:", "No pude quitar la sala ahora:"],
+          "Sala removida da agenda. As confirmações de presença ficam guardadas.": ["Room removed from the schedule. Confirmations stay saved.", "Sala quitada de la agenda. Las confirmaciones quedan guardadas."],
+          "Agenda de salas atualizada!": ["Room schedule updated!", "¡Agenda de salas actualizada!"],
+          "Ranking da semana": ["Weekly ranking", "Ranking de la semana"],
+          "Viajantes em destaque": ["Featured travelers", "Viajeros destacados"],
+          "Carimbos recebidos e jornadas publicadas nos últimos 7 dias. Só entra quem teve atividade de verdade.": ["Stamps received and journeys posted in the last 7 days. Only travelers with real activity make the list.", "Sellos recibidos y viajes publicados en los últimos 7 días. Solo entra quien tuvo actividad de verdad."],
+          "carimbo recebido": ["stamp received", "sello recibido"],
+          "carimbos recebidos": ["stamps received", "sellos recibidos"],
+          "jornada publicada": ["journey posted", "viaje publicado"],
+          "jornadas publicadas": ["journeys posted", "viajes publicados"],
+          "Ninguém pontuou ainda nesta semana.": ["Nobody has scored yet this week.", "Nadie sumó puntos todavía esta semana."],
+          "Publique uma jornada, receba carimbos de outros viajantes e apareça aqui.": ["Post a journey, receive stamps from other travelers and show up here.", "Publica un viaje, recibe sellos de otros viajeros y aparece aquí."],
+          "Não consegui carregar o ranking agora. Confira sua conexão e volte daqui a pouco.": ["I couldn't load the ranking right now. Check your connection and come back soon.", "No pude cargar el ranking ahora. Revisa tu conexión y vuelve en un rato."],
+          "Carregando o ranking da semana…": ["Loading the weekly ranking…", "Cargando el ranking de la semana…"],
+          "Receber avisos": ["Get alerts", "Recibir avisos"],
+          "Avisos ligados ✓": ["Alerts on ✓", "Avisos activados ✓"],
+          "Compartilhar": ["Share", "Compartir"],
+          "Compartilhar desafio": ["Share challenge", "Compartir desafío"],
+          "Cartão com foto e título, pronto para enviar.": ["A card with photo and title, ready to send.", "Tarjeta con foto y título, lista para enviar."],
+          "Fechar compartilhamento": ["Close sharing", "Cerrar compartir"],
+          "Baixar cartão em imagem (PNG)": ["Download card image (PNG)", "Descargar tarjeta en imagen (PNG)"],
+          "Copiar texto para o Instagram": ["Copy text for Instagram", "Copiar texto para Instagram"],
+          "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto nesta jornada aqui no Hi Nukito.": ["For Instagram: download the card image and post it to your stories or feed, pasting the copied text. The link opens straight to this journey on Hi Nukito.", "Para Instagram: descarga la tarjeta en imagen y publícala en historias o en el feed, pegando el texto copiado. El enlace abre directo en este viaje aquí en Hi Nukito."],
+          "Copiar link da jornada": ["Copy journey link", "Copiar enlace del viaje"],
+          "Copiar link do desafio": ["Copy challenge link", "Copiar enlace del desafío"],
+          "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto neste desafio aqui no Hi Nukito.": ["For Instagram: download the card image and post it to your stories or feed, pasting the copied text. The link opens straight to this challenge on Hi Nukito.", "Para Instagram: descarga la tarjeta en imagen y publícala en historias o en el feed, pegando el texto copiado. El enlace abre directo en este desafío aquí en Hi Nukito."],
+          "Link copiado!": ["Link copied!", "¡Enlace copiado!"],
+          "Texto copiado! Cole no Instagram.": ["Text copied! Paste it on Instagram.", "¡Texto copiado! Pégalo en Instagram."],
+          "Cartão baixado! Poste no Instagram com o texto copiado.": ["Card downloaded! Post it on Instagram with the copied text.", "¡Tarjeta descargada! Publícala en Instagram con el texto copiado."],
+          "Não consegui gerar o cartão agora. Tente de novo.": ["I couldn't create the card right now. Try again.", "No pude generar la tarjeta ahora. Inténtalo de nuevo."],
+          "Não consegui abrir o compartilhamento agora.": ["I couldn't open sharing right now.", "No pude abrir el compartir ahora."],
+          "Voz nas salas": ["Voice in rooms", "Voz en las salas"],
+          "Voz na sala": ["Voice in this room", "Voz en la sala"],
+          "em breve": ["coming soon", "muy pronto"],
+          "Voz nas salas — em breve": ["Voice in rooms — coming soon", "Voz en las salas — muy pronto"],
+          "Ainda não está funcionando, e a gente não finge que está.": ["It isn't working yet, and we won't pretend it is.", "Todavía no funciona, y no fingimos que sí."],
+          "Fechar aviso de voz": ["Close voice notice", "Cerrar aviso de voz"],
+          "Ver a agenda de salas ao vivo": ["See the live room schedule", "Ver la agenda de salas en vivo"],
+          "Hoje as salas são de texto e música, com o dono moderando a conversa. A voz ao vivo pelo microfone do navegador entra só quando estiver segura de verdade:": ["Today rooms are text and music, with the owner moderating the conversation. Live voice through the browser microphone arrives only when it is truly safe:", "Hoy las salas son de texto y música, con el dueño moderando la conversación. La voz en vivo por el micrófono del navegador llega solo cuando sea segura de verdad:"],
+          "permissão de microfone pedida na hora, com botão de silenciar sempre visível;": ["microphone permission asked on the spot, with a mute button always visible;", "permiso de micrófono pedido en el momento, con botón de silencio siempre visible;"],
+          "dono da sala podendo silenciar e remover quem passar do limite;": ["room owner able to mute and remove anyone who crosses the line;", "dueño de la sala pudiendo silenciar y retirar a quien se pase del límite;"],
+          "servidor de retransmissão de áudio (TURN) para a voz funcionar em qualquer rede, inclusive 4G;": ["an audio relay server (TURN) so voice works on any network, including 4G;", "servidor de retransmisión de audio (TURN) para que la voz funcione en cualquier red, incluso 4G;"],
+          "teste em aparelhos reais, Android e iPhone, antes de abrir para todo mundo.": ["testing on real devices, Android and iPhone, before opening to everyone.", "pruebas en aparatos reales, Android y iPhone, antes de abrirlo a todos."],
+          "Enquanto isso, participe pelo chat da sala — e confirme presença na agenda de salas ao vivo para ser avisado quando a conversa começar.": ["Meanwhile, join through the room chat — and confirm your spot in the live room schedule to be notified when the conversation starts.", "Mientras tanto, participa por el chat de la sala y confirma tu presencia en la agenda de salas en vivo para recibir el aviso cuando empiece la conversación."],
+          "Destinos que você segue": ["Destinations you follow", "Destinos que sigues"],
+          "Sala nova e jornada nova dos destinos e comunidades com avisos ligados.": ["New rooms and new journeys from destinations and communities with alerts on.", "Sala nueva y viaje nuevo de los destinos y comunidades con avisos activados."],
+          "Conversa acontecendo em sala que você participa e lembrete da sala que você confirmou presença.": ["Conversation happening in a room you join, plus a reminder for the room you confirmed.", "Conversación en una sala en la que participas y recordatorio de la sala que confirmaste."],
+          "Seguidores, comentários, curtidas, salas ao vivo, destinos que você segue, mensagens e cadastros pelo seu convite — toque em uma notificação para abrir o conteúdo.": ["Followers, comments, likes, live rooms, destinations you follow, messages and sign-ups from your invite — tap a notification to open the content.", "Seguidores, comentarios, me gusta, salas en vivo, destinos que sigues, mensajes y registros por tu invitación: toca una notificación para abrir el contenido."],
         };
         var ACTIONS = {
           "participar do desafio": ["join the challenge", "participar en el desafío"],
@@ -13216,7 +14091,9 @@
           "cadastrar sua empresa": ["register your business", "registrar tu empresa"],
           "enviar mensagem": ["send a message", "enviar un mensaje"],
           "denunciar": ["report", "denunciar"],
-          "bloquear esta pessoa": ["block this person", "bloquear a esta persona"]
+          "bloquear esta pessoa": ["block this person", "bloquear a esta persona"],
+          "confirmar presença na sala": ["confirm your spot in the room", "confirmar tu presencia en la sala"],
+          "seguir destinos e receber avisos": ["follow destinations and get alerts", "seguir destinos y recibir avisos"]
         };
         var META = {
           pt: {
@@ -13534,6 +14411,20 @@
             return (m[1] === "Dar carimbo"
               ? (l === "en" ? "Give stamp " : "Dar sello ")
               : (l === "en" ? "Remove stamp " : "Retirar sello ")) + T(m[2], l);
+          if ((m = /^(\d+) pessoas confirmaram presença$/.exec(s)))
+            return m[1] + (l === "en" ? " people confirmed" : " personas confirmaron su presencia");
+          if ((m = /^Avisos de (.+) desligados\.$/.exec(s)))
+            return (l === "en" ? "Alerts for " : "Avisos de ") + T(m[1], l) + (l === "en" ? " turned off." : " desactivados.");
+          if ((m = /^Agora você recebe avisos de (.+): sala nova e jornada nova desse destino\.$/.exec(s)))
+            return l === "en"
+              ? "You'll now get alerts for " + T(m[1], l) + ": new rooms and new journeys from this destination."
+              : "Ahora recibes avisos de " + T(m[1], l) + ": sala nueva y viaje nuevo de ese destino.";
+          if ((m = /^Começou: (.+)$/.exec(s)))
+            return (l === "en" ? "Started: " : "Empezó: ") + m[1];
+          if ((m = /^Sala nova de (.+): (.+)$/.exec(s)))
+            return (l === "en" ? "New room for " : "Sala nueva de ") + T(m[1], l) + ": " + m[2];
+          if ((m = /^Jornada nova de (.+)$/.exec(s)))
+            return (l === "en" ? "New journey from " : "Viaje nuevo de ") + T(m[1], l);
           var segs = s.split(" · ");
           if (segs.length === 4 && /^\d+ apoios$/.test(segs[3]) && isRel(segs[2]))
             return T(segs[0], l) + " · " + segs[1] + " · " + rel(segs[2], l) + " · " +
