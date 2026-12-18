@@ -3390,6 +3390,30 @@
       .miniplayer .mp-hint:empty { display: none; }
       .miniplayer .mp-go-room { margin-top: 8px; min-height: 36px; padding: 7px 14px; font-size: 13px; }
       .miniplayer .mp-go-room + .mp-go-room { margin-left: 6px; }
+      /* YouTube/Spotify: caminho garantido é o app/site oficial.
+         Botão amarelo sempre visível no miniplayer (mesmo recolhido)
+         e no painel da sala; o embed continua como tentativa aqui
+         dentro, sem camada por cima dele. */
+      .miniplayer .mp-external {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 46px; padding: 10px 16px; border-radius: 999px;
+        background: var(--yellow); color: var(--navy); text-decoration: none;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 15px; line-height: 1.2;
+        text-align: center;
+      }
+      .miniplayer .mp-external[hidden] { display: none; }
+      .miniplayer .mp-external svg { width: 18px; height: 18px; flex: none; }
+      .music-box .music-external {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%; min-height: 52px; margin-top: 12px; padding: 12px 18px;
+        border-radius: 999px; background: var(--yellow); color: var(--navy);
+        text-decoration: none; font-family: "Sora", sans-serif;
+        font-weight: 800; font-size: 16px; line-height: 1.2; text-align: center;
+      }
+      .music-box .music-external svg { width: 19px; height: 19px; flex: none; }
+      body.room-open.has-miniplayer.has-external-music .msg-list { padding-bottom: 132px; }
+      body.has-miniplayer.has-external-music .toast { bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 206px + var(--kb, 0px)); }
+      body.room-open.has-miniplayer.has-external-music .toast { bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 184px + var(--kb, 0px)); }
 
       /* Novo Post visível: primeiro atalho do feed e primeiro bloco
          do perfil, além do + central. */
@@ -3397,6 +3421,26 @@
         background: var(--navy); color: var(--cream);
       }
       .profile-tiles button.newpost svg { color: var(--yellow); }
+
+      /* Cartão amarelo das salas: título e texto centralizados e os
+         três botões centralizados/alinhados, quebrando para a linha de
+         baixo quando não cabem — sem deslize lateral nem botão cortado
+         na borda (antes a linha rolável escondia o "Entrar com código
+         de convite"). */
+      .rooms-hero { text-align: center; }
+      .rooms-hero h1, .rooms-hero p { margin-inline: auto; }
+      .rooms-hero .rooms-actions {
+        flex-wrap: wrap !important; overflow: visible;
+        justify-content: center; align-items: center;
+        mask-image: none; -webkit-mask-image: none;
+        scroll-snap-type: none; padding-inline: 0;
+      }
+      .rooms-hero .rooms-actions > button {
+        flex: 0 1 auto; max-width: 100%;
+        white-space: normal; text-align: center; justify-content: center;
+        margin-inline: 0 !important;
+        height: auto; min-height: 46px;
+      }
 
 </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"></head>
@@ -4451,7 +4495,7 @@
               <div id="crLinkWrap" hidden>
                 <label class="flabel" for="crMusicLink" id="crMusicLinkLabel">Link da música</label>
                 <input class="field clay-inset" id="crMusicLink" type="url" inputmode="url" placeholder="Cole o link aqui" />
-                <p class="hint">Toca no player oficial, dentro da sala. Cada pessoa controla o próprio volume.</p>
+                <p class="hint">Na sala aparece o botão “Ouvir no YouTube/Spotify”, que abre o app/site oficial com som, e o player incorporado como segunda opção.</p>
               </div>
             </div>
             <div id="crUploadWrap" hidden style="margin-top:14px">
@@ -5266,6 +5310,7 @@
         <button type="button" class="mp-btn" id="mpExpand" aria-label="Expandir player" aria-expanded="false"></button>
         <button type="button" class="mp-btn" id="mpClose" aria-label="Fechar player"></button>
       </div>
+      <a class="mp-external" id="mpExternal" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
       <div class="mp-extra" id="mpExtra" hidden>
         <div id="mpVolumeWrap"></div>
         <p class="mp-hint" id="mpHint"></p>
@@ -8582,7 +8627,7 @@
         expanded: false, title: "", thumb: "", wantPlay: false,
         spotifyController: null, spotifyReady: false, spotifyFallback: false,
         ytReady: false, ytStarted: false, ytError: false, spotifyStarted: false,
-        fallbackRadio: false, promptExpanded: false };
+        fallbackRadio: false, promptExpanded: false, audioLoading: false, audioError: false };
       var mpMetaCache = {};
       /* Boas-vindas: uma vez por sala nesta sessão, sem spam ao reentrar. */
       var welcomedRoomIds = {};
@@ -8787,75 +8832,135 @@
       }
       /* Colunas da sala sem o código de convite: ele só é buscado para
          salas do próprio dono, nunca na lista geral. */
-      /* welcome_message é coluna nova: enquanto o SQL de boas-vindas
-         não roda no Supabase, pedi-la derrubava a lista inteira de
-         salas ("Não consegui carregar as salas agora"). A consulta
-         tenta com a coluna e, se ela não existir, repete sem ela e
-         lembra disso na sessão; quando a coluna existir, volta a
-         carregar a mensagem personalizada sozinha. */
-      var ROOM_COLS_BASE = "id,name,topic,community,is_private,is_open,owner_id,created_at,music_source,music_url,music_label,pinned_notice";
-      var roomWelcomeCol = true;
-      function roomCols() { return ROOM_COLS_BASE + (roomWelcomeCol ? ",welcome_message" : ""); }
-      function isWelcomeColError(err) {
-        return /welcome_message/.test(String((err && (err.message || err.details)) || ""));
+      /* Fallback de colunas em camadas (conferido ao vivo em 18/dez/2026:
+         welcome_message ainda NÃO existe no Supabase e pedi-la devolve
+         42703; sem ela a lista carrega). A consulta tenta da mais
+         completa para a mínima e lembra o nível que funcionou na sessão:
+         2 = base + welcome_message, 1 = base (música/aviso),
+         0 = só o essencial. Quando o SQL de boas-vindas rodar, o nível 2
+         volta a funcionar sozinho. roomCols() (usado no retorno de
+         criar/editar sala) nunca pede welcome_message antes de uma
+         leitura confirmar que a coluna existe — senão a gravação
+         acontecia e a resposta vinha com erro. */
+      var ROOM_COLS_MIN = "id,name,topic,community,is_private,is_open,owner_id,created_at";
+      var ROOM_COLS_BASE = ROOM_COLS_MIN + ",music_source,music_url,music_label,pinned_notice";
+      var roomColsLevel = 2;
+      var roomWelcomeConfirmed = false;
+      function roomColsForLevel(level) {
+        if (level >= 2) return ROOM_COLS_BASE + ",welcome_message";
+        if (level === 1) return ROOM_COLS_BASE;
+        return ROOM_COLS_MIN;
+      }
+      function roomCols() {
+        return roomColsForLevel(roomWelcomeConfirmed ? roomColsLevel : Math.min(roomColsLevel, 1));
+      }
+      function isRoomColumnError(err) {
+        var code = err && err.code;
+        var msg = String((err && (err.message || err.details || err.hint)) || "");
+        return code === "42703" || code === "PGRST204" ||
+          /does not exist|could not find.*column|column.*not found|schema cache/i.test(msg);
       }
       async function selectRooms(build) {
-        var res = await build(roomCols());
-        if (res && res.error && roomWelcomeCol && isWelcomeColError(res.error)) {
-          roomWelcomeCol = false;
-          res = await build(roomCols());
+        for (;;) {
+          var level = roomColsLevel;
+          var res = await build(roomColsForLevel(level));
+          if (res && !res.error) {
+            if (level >= 2) roomWelcomeConfirmed = true;
+            return res;
+          }
+          if (res && res.error && level > 0 && isRoomColumnError(res.error)) {
+            roomColsLevel = level - 1;
+            continue;
+          }
+          return res;
         }
-        return res;
+      }
+      function withRoomTimeout(promise, ms) {
+        return Promise.race([promise, new Promise(function (resolve, reject) {
+          setTimeout(function () { reject(new Error("rooms-timeout")); }, ms);
+        })]);
+      }
+      /* Reserva: se a biblioteca do Supabase não carregar (CDN fora do
+         ar ou bloqueada), a lista de salas ainda lê direto da API REST
+         com a chave pública — salas coletivas aparecem para todo mundo. */
+      async function restSelect(table, params) {
+        var r = await fetch(SUPABASE_URL + "/rest/v1/" + table + "?" + params, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY }
+        });
+        var body = null;
+        try { body = await r.json(); } catch (e) { /* corpo vazio */ }
+        if (!r.ok) return { data: null, error: body || { message: "HTTP " + r.status } };
+        return { data: body, error: null };
       }
       async function loadRooms() {
-        if (!sb) {
-          roomsState = "error";
+        /* Já carregando: agenda uma nova passada ao terminar (ex.: o
+           login terminou no meio) em vez de descartar o pedido. */
+        if (roomsLoadingPromise) { roomsReloadQueued = true; return; }
+        roomsLoadingPromise = true;
+        var hadRooms = allRooms.length > 0;
+        if (!hadRooms) {
+          roomsState = "loading";
           renderRoomsList(); renderNowRooms();
           if (currentComm) renderCommunityRooms(currentComm.name);
-          return;
         }
-        if (roomsState === "loading") return;
-        var hadRooms = roomsState === "ready";
-        roomsState = "loading";
-        renderRoomsList(); renderNowRooms();
-        if (currentComm) renderCommunityRooms(currentComm.name);
         var lastError = null;
-        for (var attempt = 0; attempt < 2; attempt++) {
+        for (var attempt = 0; attempt < 3; attempt++) {
           try {
-            var res = await selectRooms(function (cols) {
-              return sb.from("chat_rooms").select(cols)
-                .order("created_at", { ascending: false }).limit(100);
-            });
+            var res = await withRoomTimeout(selectRooms(function (cols) {
+              if (sb) {
+                return sb.from("chat_rooms").select(cols)
+                  .order("created_at", { ascending: false }).limit(100);
+              }
+              return restSelect("chat_rooms",
+                "select=" + encodeURIComponent(cols) + "&order=created_at.desc&limit=100");
+            }), 12000);
             if (res.error) throw res.error;
             var memberRows = [];
-            if (currentUser) {
-              var mr = await sb.from("room_members").select("room_id,role")
-                .eq("user_id", currentUser.id).limit(200);
+            if (sb && currentUser) {
+              var mr = await withRoomTimeout(sb.from("room_members").select("room_id,role")
+                .eq("user_id", currentUser.id).limit(200), 12000);
               if (!mr.error) memberRows = mr.data || [];
             }
             var counts = {};
-            var cr = await sb.from("room_members").select("room_id").limit(2000);
-            if (!cr.error) (cr.data || []).forEach(function (r) {
-              counts[r.room_id] = (counts[r.room_id] || 0) + 1;
-            });
+            var cr = await withRoomTimeout(sb
+              ? sb.from("room_members").select("room_id").limit(2000)
+              : restSelect("room_members", "select=room_id&limit=2000"), 12000);
+            if (!cr.error) {
+              (cr.data || []).forEach(function (r) {
+                counts[r.room_id] = (counts[r.room_id] || 0) + 1;
+              });
+              roomMemberCounts = counts;
+            }
             allRooms = (res.data || []).map(function (r) {
-              r.member_count = counts[r.id] || 0;
+              r.member_count = roomMemberCounts[r.id] || 0;
               return r;
             });
-            myRoomIds = {};
-            memberRows.forEach(function (r) { myRoomIds[r.room_id] = r.role; });
+            myRoomRoles = {};
+            memberRows.forEach(function (r) { myRoomRoles[r.room_id] = r.role; });
+            /* nome de quem abriu cada sala (não derruba a lista se falhar) */
+            try {
+              var owners = await withRoomTimeout(fetchAuthors(allRooms.map(function (r) {
+                return { user_id: r.owner_id };
+              })), 8000);
+              Object.keys(owners).forEach(function (id) { roomProfiles[id] = owners[id]; });
+            } catch (e2) { /* segue sem o nome do dono */ }
             roomsState = "ready";
             lastError = null;
             break;
           } catch (e) {
             lastError = e;
-            /* falha transitória: tenta de novo uma vez antes de
-               mostrar erro para quem está logado e conectado */
-            if (attempt === 0) await new Promise(function (r) { setTimeout(r, 900); });
+            /* erro de coluna já esgotou o fallback: repetir não ajuda.
+               Falha de rede/timeout: tenta de novo com espera crescente
+               antes de mostrar erro para quem está conectado. */
+            if (isRoomColumnError(e)) break;
+            if (attempt < 2) {
+              await new Promise(function (r) { setTimeout(r, attempt === 0 ? 700 : 1600); });
+            }
           }
         }
         if (lastError && !hadRooms) roomsState = "error";
-        else if (lastError) roomsState = "ready"; /* mantém as salas já na tela */
+        else roomsState = "ready"; /* mantém as salas já na tela */
+        roomsLoadingPromise = null;
         renderRoomsList();
         renderNowRooms();
         if (currentComm) renderCommunityRooms(currentComm.name);
@@ -8865,6 +8970,10 @@
             activeRoom = fresh;
             if (typeof maybeRenderMusicBox === "function") maybeRenderMusicBox();
           }
+        }
+        if (roomsReloadQueued) {
+          roomsReloadQueued = false;
+          loadRooms();
         }
       }
       function populateRoomSelects() {
@@ -9172,11 +9281,13 @@
         syncMusicEnabled();
         renderRoomDetail();
         renderRoomsList();
+        /* Música antes de qualquer await: no iPhone o play da rádio
+           precisa sair ainda dentro do toque em "Entrar e ouvir". */
+        if (opts.listen && room.music_source) { ensureAudible(); enableListening(true); }
         await Promise.all([loadActiveRoomMembers(), loadActiveRoomMessages(true)]);
         startRoomPolling();
         subscribeRoomChannel(room, function () { announceRoomEntry(room); });
         announceRoomEntry(room);
-        if (opts.listen && room.music_source) enableListening(true);
       }
       function closeRoomDetail() {
         stopRoomPolling();
@@ -9660,6 +9771,49 @@
           "</div>" +
           '<p class="hint" style="font-size:13px;color:var(--dim);font-weight:600;margin:8px 2px 0">Você é o dono: tocar, pausar e pular valem para quem estiver ouvindo. Cada pessoa ajusta o próprio volume.</p>';
       }
+      var ICON_EXTERNAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+      /* Link oficial canônico: no iPhone abre o app do YouTube/Spotify
+         (universal link); sem o app, abre o site oficial. É o caminho
+         que não depende do embed responder dentro da página. */
+      function externalMusicUrl(room) {
+        if (!room) return "";
+        if (room.music_source === "youtube") {
+          var vid = parseYouTubeId(room.music_url);
+          return vid ? "https://www.youtube.com/watch?v=" + vid : "";
+        }
+        if (room.music_source === "spotify") {
+          var sp = parseSpotify(room.music_url);
+          return sp ? "https://open.spotify.com/" + sp.type + "/" + sp.id : "";
+        }
+        return "";
+      }
+      function externalMusicName(room) {
+        return room && room.music_source === "spotify" ? "Spotify" : "YouTube";
+      }
+      function externalMusicAnchorHTML(room) {
+        var url = externalMusicUrl(room);
+        if (!url) return "";
+        return '<a class="music-external clay-1 clay-press" href="' + esc(url) +
+          '" target="_blank" rel="noopener noreferrer">Ouvir no ' +
+          externalMusicName(room) + ICON_EXTERNAL + "</a>";
+      }
+      /* Toque explícito em play = quer som: desfaz mudo/volume zero
+         deixados de antes, senão a rádio "toca" sem ninguém ouvir. */
+      function ensureAudible() {
+        if (roomVolume <= 0) roomVolume = 0.8;
+        if (musicMuted) musicMuted = false;
+        var audio = $("#roomAudio");
+        if (audio) { audio.muted = false; audio.volume = roomVolume; }
+        $$('[data-room-action="mute"]').forEach(function (btn) {
+          btn.textContent = "Silenciar para mim";
+          btn.setAttribute("aria-pressed", "false");
+        });
+        ["roomVolume", "mpVolume"].forEach(function (id) {
+          var slider = document.getElementById(id);
+          if (slider) slider.value = Math.round(roomVolume * 100);
+        });
+        applyYouTubeVolume();
+      }
       function renderMusicBox(force) {
         var panel = $("#roomMusicPanel");
         var room = activeRoom;
@@ -9685,8 +9839,18 @@
         var html = "<h3>" + ICON_MUSIC_SM + "Música da sala</h3>" +
           '<div class="music-box"><p class="music-now">' + esc(roomMusicLabel(room)) +
           '<br /><span class="src">' + esc(roomMusicSourceLabel(room)) + " · escolhida pelo dono da sala</span></p>";
+        var externalAnchor = externalMusicAnchorHTML(room);
         if (listening) {
-          html += '<p class="hint" style="font-size:13.5px;color:var(--dim);font-weight:700;margin:10px 2px 0">Tocando no miniplayer, dentro do app. Pode navegar e conversar: a música continua.</p>' +
+          /* Estado honesto: só diz "tocando" se o player confirmou. */
+          html += '<p class="hint" style="font-size:13.5px;color:var(--dim);font-weight:700;margin:10px 2px 0">' +
+            (mpState.playing
+              ? "Tocando no miniplayer, dentro do app. Pode navegar e conversar: a música continua."
+              : mpState.audioLoading
+                ? "Carregando a música no miniplayer…"
+                : externalAnchor
+                  ? "O player aqui dentro ainda não confirmou som. Toque no play do vídeo — ou ouça direto no " + externalMusicName(room) + ", pelo botão amarelo."
+                  : "Player aberto no miniplayer, pausado. Toque no play para ouvir com som.") + "</p>" +
+            externalAnchor +
             '<div class="card-actions">' +
             '<button type="button" class="btn-yellow clay-1 clay-press" data-room-action="mp-open">Abrir player</button>' +
             '<button type="button" class="btn-light clay-1 clay-press" data-room-action="mp-stop">Parar de ouvir</button></div>';
@@ -9701,12 +9865,24 @@
             }
           }
         } else {
-          html += '<div class="card-actions"><button type="button" class="btn-yellow clay-1 clay-press" data-room-action="listen-enable" style="padding:11px 22px;font-size:15px">Entrar e ouvir</button></div>' +
-            '<p class="hint" style="font-size:13px;color:var(--dim);font-weight:600;margin:8px 2px 0">A música toca no miniplayer, dentro do Hi Nukito — sem abrir outro app. Dá para silenciar quando quiser.' +
+          html += externalAnchor +
+            '<div class="card-actions"><button type="button" class="btn-yellow clay-1 clay-press" data-room-action="listen-enable" style="padding:11px 22px;font-size:15px">' +
+            (externalAnchor ? "Tentar ouvir aqui no app" : "Entrar e ouvir") + "</button></div>" +
+            '<p class="hint" style="font-size:13px;color:var(--dim);font-weight:600;margin:8px 2px 0">' +
+            (externalAnchor
+              ? "O botão amarelo abre o app/site oficial do " + externalMusicName(room) + ", com som. Aqui dentro o player incorporado nem sempre responde no iPhone — por isso ele é a segunda opção."
+              : "A rádio toca no miniplayer, dentro do Hi Nukito, com som no toque. Pode navegar: ela continua tocando. Dá para silenciar quando quiser.") +
             (mpState.room ? " Você está ouvindo outra sala agora; tocar aqui troca a música." : "") + "</p>";
         }
         html += ownerMusicControlsHTML(room) + "</div>";
         panel.innerHTML = html;
+        if (room.music_source === "upload") {
+          var prePaths = parseMusicPaths(room);
+          if (prePaths.length) {
+            signedUrlForPath(prePaths[Math.min(currentTrackIndex, prePaths.length - 1)])
+              .catch(function () { /* busca de novo no play */ });
+          }
+        }
       }
       function mpDefaultTitle(room) {
         if (room.music_source === "upload") {
@@ -9758,10 +9934,12 @@
         /* Dica coerente com o estado real do embed, uma só: some
            quando está tocando, sem repetir texto no player. */
         var hint = $("#mpHint");
-        if (hint && mpState.room && !mpState.ytError && mpState.source !== "spotify") {
+        if (hint && mpState.room && !mpState.ytError && !mpState.audioError) {
           if (mpState.playing) {
             hint.textContent = "";
-          } else if (mpState.ytStarted || mpState.audioStarted) {
+          } else if (mpState.audioLoading) {
+            hint.textContent = "Carregando…";
+          } else if (mpState.ytStarted || mpState.audioStarted || mpState.spotifyStarted) {
             hint.textContent = "Pausado. Toque no play para continuar.";
           }
         }
@@ -9831,18 +10009,34 @@
         if (volWrap) {
           volWrap.innerHTML = room.music_source === "spotify" ? "" : volumeRowHTML("mpVolume");
         }
+        var ext = $("#mpExternal");
+        var extUrl = mpState.fallbackRadio ? "" : externalMusicUrl(room);
+        if (ext) {
+          ext.hidden = !extUrl;
+          if (extUrl) {
+            ext.href = extUrl;
+            ext.innerHTML = "Ouvir no " + externalMusicName(room) + ICON_EXTERNAL;
+          }
+        }
+        document.body.classList.toggle("has-external-music", !!extUrl);
         var hint = $("#mpHint");
         if (hint) {
           hint.textContent = mpState.ytError
-            ? "Este vídeo não permite tocar fora do YouTube. Ouça uma rádio aqui dentro ou peça ao dono da sala para trocar a música."
-            : room.music_source === "youtube" && !mpState.ytStarted
-              ? "Toque no play do vídeo para ouvir com som."
-              : !mpState.playing && (mpState.ytStarted || mpState.audioStarted)
-                ? "Pausado. Toque no play para continuar."
-                : "";
+            ? "Este vídeo não permite tocar aqui dentro. Use o botão amarelo para ouvir no YouTube, ou ouça uma rádio aqui."
+            : mpState.audioError
+              ? "Não consegui carregar esta música. Toque no play para tentar de novo, ou ouça uma rádio aqui dentro."
+              : mpState.audioLoading && !mpState.playing
+                ? "Carregando…"
+                : room.music_source === "youtube" && !mpState.ytStarted
+                  ? "Toque no play do vídeo aqui — ou ouça direto no YouTube pelo botão amarelo."
+                  : room.music_source === "spotify" && !mpState.spotifyStarted && !mpState.playing
+                    ? "Toque no play do player aqui — ou ouça direto no Spotify pelo botão amarelo."
+                    : !mpState.playing && (mpState.ytStarted || mpState.audioStarted || mpState.spotifyStarted)
+                      ? "Pausado. Toque no play para continuar."
+                      : "";
         }
         var alt = $("#mpRadioAlt");
-        if (alt) alt.hidden = !mpState.ytError;
+        if (alt) alt.hidden = !(mpState.ytError || mpState.audioError);
         var goRoomBtn = $("#mpGoRoom");
         if (goRoomBtn) goRoomBtn.hidden = !!(activeRoom && String(activeRoom.id) === String(room.id));
       }
@@ -9889,6 +10083,8 @@
         mpState.ytReady = false;
         mpState.ytStarted = false;
         mpState.audioStarted = false;
+        mpState.audioLoading = false;
+        mpState.audioError = false;
         mpState.ytError = false;
         mpState.wantPlay = !!autoplay;
         el.className = "miniplayer" + (mpState.expanded ? " expanded" : "") +
@@ -9899,13 +10095,28 @@
           var audio = document.createElement("audio");
           audio.id = "roomAudio";
           audio.controls = true;
-          audio.preload = "none";
+          audio.preload = "metadata";
+          audio.setAttribute("playsinline", "");
           audio.setAttribute("aria-label", "Player de música da sala");
           audio.volume = roomVolume;
           audio.muted = musicMuted;
-          audio.addEventListener("play", function () { mpState.audioStarted = true; setMpPlaying(true); });
-          audio.addEventListener("playing", function () { setMpPlaying(true); clearMpWatchdog(); });
-          audio.addEventListener("pause", function () { setMpPlaying(false); mpUnexpectedPause(); });
+          /* Só "playing" confirma som; "play"/"waiting" é carregando. */
+          audio.addEventListener("play", function () {
+            mpState.audioStarted = true; mpState.audioError = false;
+            mpState.audioLoading = true; setMpPlaying(false); renderMiniPlayerMeta();
+          });
+          audio.addEventListener("playing", function () {
+            mpState.audioLoading = false; mpState.audioError = false;
+            setMpPlaying(true); clearMpWatchdog(); renderMiniPlayerMeta();
+            if (activeRoom && mpIsRoom(activeRoom)) renderMusicBox(true);
+          });
+          audio.addEventListener("waiting", function () {
+            if (!audio.paused) { mpState.audioLoading = true; setMpPlaying(false); }
+          });
+          audio.addEventListener("pause", function () {
+            mpState.audioLoading = false; setMpPlaying(false); mpUnexpectedPause();
+            if (activeRoom && mpIsRoom(activeRoom)) renderMusicBox(true);
+          });
           audio.addEventListener("ended", function () {
             if (mpState.room && mpState.room.music_source === "upload") {
               nextTrack(isRoomOwner(mpState.room));
@@ -9918,7 +10129,15 @@
               delete signedTrackUrls[path];
               audio.removeAttribute("data-path");
               startAudioPlayback();
+              return;
             }
+            if (!audio.src) return;
+            mpState.audioLoading = false;
+            mpState.audioError = true;
+            mpState.intentPlay = false;
+            setMpPlaying(false);
+            setMpExpanded(true);
+            renderMiniPlayerMeta();
           });
           wrap.appendChild(audio);
           /* rádio já com endereço pronto: o play sai no próprio toque;
@@ -10030,7 +10249,7 @@
         var media = $("#mpMedia");
         if (media) media.hidden = false;
         var hint = $("#mpHint");
-        if (hint) hint.textContent = "Toque no play do player oficial do Spotify, aqui dentro do Hi Nukito. O volume é o do seu aparelho.";
+        if (hint) hint.textContent = "Toque no play do player do Spotify aqui — ou ouça direto no Spotify pelo botão amarelo.";
       }
       function openMiniPlayer(room, autoplay) {
         if (!room || !room.music_source) return false;
@@ -10085,6 +10304,13 @@
         mpState.ytError = false;
         mpState.fallbackRadio = false;
         mpState.promptExpanded = false;
+        mpState.audioLoading = false;
+        mpState.audioError = false;
+        mpState.audioStarted = false;
+        mpState.spotifyStarted = false;
+        document.body.classList.remove("has-external-music");
+        var extBtn = $("#mpExternal");
+        if (extBtn) extBtn.hidden = true;
         clearMpWatchdog();
         setMpPlaying(false);
         setMpExpanded(false);
@@ -10157,7 +10383,8 @@
       function mpPause() { pauseLocalMusic(); }
       function mpToggle() {
         if (!mpState.room) return;
-        if (mpState.playing) mpPause(); else mpPlay();
+        if (mpState.playing) mpPause();
+        else { ensureAudible(); mpPlay(); }
       }
       function initMiniPlayer() {
         var play = $("#mpPlay"), close = $("#mpClose"), expand = $("#mpExpand"),
@@ -10248,7 +10475,9 @@
             if (currentTrackIndex >= paths.length) currentTrackIndex = 0;
             var path = paths[currentTrackIndex];
             if (audio.getAttribute("data-path") !== path) {
-              var url = await signedUrlForPath(path);
+              /* Link já pré-buscado: usa sem await, para o play sair
+                 ainda dentro do toque (exigência do iPhone). */
+              var url = signedTrackUrls[path] || await signedUrlForPath(path);
               if (!mpState.room || String(mpState.room.id) !== String(room.id)) return;
               audio.src = url;
               audio.setAttribute("data-path", path);
@@ -10262,16 +10491,24 @@
           if (typeof position === "number" && isFinite(position) && position > 0) {
             try { audio.currentTime = position; } catch (e) { /* stream ao vivo não busca posição */ }
           }
-          await audio.play();
+          audio.volume = roomVolume;
+          if (!musicMuted) audio.muted = false;
+          mpState.audioLoading = true;
+          mpState.audioError = false;
+          var playPromise = audio.play(); /* chamado no próprio toque */
+          if (playPromise) await playPromise;
         } catch (err) {
+          mpState.audioLoading = false;
           setMpPlaying(false);
+          renderMiniPlayerMeta();
           toast(err && err.name === "NotAllowedError"
-            ? "Toque no play do player, aqui dentro, para ouvir com som."
+            ? "Toque no play amarelo do miniplayer para ouvir com som."
             : "Não consegui tocar a música agora. Toque no play do miniplayer para tentar de novo.");
         }
       }
       function pauseLocalMusic() {
         mpState.intentPlay = false;
+        mpState.audioLoading = false;
         mpState.guardUntil = 0;
         var audio = $("#roomAudio");
         if (audio && !audio.paused) audio.pause();
@@ -10332,9 +10569,12 @@
         if (!activeRoom || !isRoomOwner(activeRoom)) return;
         if (!musicEnabled) enableListening(false);
         if (action === "play") {
+          ensureAudible();
           mpPlay();
           broadcastMusicControl("play");
-          toast("Tocando para quem está ouvindo na sala.");
+          toast(activeRoom.music_source === "youtube" || activeRoom.music_source === "spotify"
+            ? "Pedido de play enviado. Quem estiver no iPhone pode precisar tocar no play do vídeo ou usar o botão Ouvir no " + externalMusicName(activeRoom) + "."
+            : "Tocando para quem está ouvindo na sala.");
         } else if (action === "pause") {
           pauseLocalMusic();
           broadcastMusicControl("pause");
@@ -10863,7 +11103,16 @@
           if (!btn) return;
           var act = btn.getAttribute("data-room-action");
           if (act === "open") openRoom(btn.getAttribute("data-room-id"), { listen: false });
-          else if (act === "listen") openRoom(btn.getAttribute("data-room-id"), { listen: true });
+          else if (act === "listen") {
+            /* Rádio começa já neste toque, antes de entrar na sala:
+               depois dos awaits da entrada o iPhone recusaria o som. */
+            var primeRoom = roomById(btn.getAttribute("data-room-id"));
+            if (primeRoom && primeRoom.music_source === "radio" && currentUser) {
+              ensureAudible();
+              openMiniPlayer(primeRoom, true);
+            }
+            openRoom(btn.getAttribute("data-room-id"), { listen: true });
+          }
           else if (act === "login") requireLogin("entrar na sala de bate-papo");
           else if (act === "create") openCreateRoom(null);
           else if (act === "create-community") openCreateRoom(btn.getAttribute("data-community"));
@@ -10874,7 +11123,7 @@
             var wrap = $("#roomsListWrap");
             if (wrap) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
           }
-          else if (act === "listen-enable") enableListening(true);
+          else if (act === "listen-enable") { ensureAudible(); enableListening(true); }
           else if (act === "mp-open") { setMpExpanded(true); }
           else if (act === "mp-stop") closeMiniPlayer();
           else if (act === "mute") toggleRoomMute();
@@ -10883,6 +11132,7 @@
           else if (act === "owner-next") ownerMusicControl("next");
           else if (act === "track-play") {
             currentTrackIndex = +btn.getAttribute("data-track") || 0;
+            ensureAudible();
             enableListening(false);
             startAudioPlayback(0);
             broadcastMusicControl("play");
@@ -17171,6 +17421,16 @@
           "Ir para a sala": ["Go to the room", "Ir a la sala"],
           "Abrir player": ["Open player", "Abrir reproductor"],
           "Parar de ouvir": ["Stop listening", "Dejar de escuchar"],
+          "Ouvir no YouTube": ["Listen on YouTube", "Escuchar en YouTube"],
+          "Ouvir no Spotify": ["Listen on Spotify", "Escuchar en Spotify"],
+          "Tentar ouvir aqui no app": ["Try listening here in the app", "Intentar escuchar aquí en la app"],
+          "Carregando…": ["Loading…", "Cargando…"],
+          "Carregando a música no miniplayer…": ["Loading the music in the miniplayer…", "Cargando la música en el minirreproductor…"],
+          "Player aberto no miniplayer, pausado. Toque no play para ouvir com som.": ["Player open in the miniplayer, paused. Tap play to listen with sound.", "Reproductor abierto en el minirreproductor, en pausa. Toca play para escuchar con sonido."],
+          "A rádio toca no miniplayer, dentro do Hi Nukito, com som no toque. Pode navegar: ela continua tocando. Dá para silenciar quando quiser.": ["The radio plays in the miniplayer, inside Hi Nukito, with sound on tap. Browse away: it keeps playing. You can mute it anytime.", "La radio suena en el minirreproductor, dentro de Hi Nukito, con sonido al tocar. Navega: sigue sonando. Puedes silenciarla cuando quieras."],
+          "Toque no play do vídeo aqui — ou ouça direto no YouTube pelo botão amarelo.": ["Tap play on the video here — or listen straight on YouTube with the yellow button.", "Toca play en el video aquí, o escucha directo en YouTube con el botón amarillo."],
+          "Toque no play do player aqui — ou ouça direto no Spotify pelo botão amarelo.": ["Tap play on the player here — or listen straight on Spotify with the yellow button.", "Toca play en el reproductor aquí, o escucha directo en Spotify con el botón amarillo."],
+          "Não consegui carregar esta música. Toque no play para tentar de novo, ou ouça uma rádio aqui dentro.": ["I couldn't load this music. Tap play to try again, or listen to a radio here.", "No pude cargar esta música. Toca play para intentarlo de nuevo, o escucha una radio aquí."],
           "Tocando no miniplayer, dentro do app. Pode navegar e conversar: a música continua.": ["Playing in the miniplayer, inside the app. Browse and chat away: the music keeps going.", "Sonando en el minirreproductor, dentro de la app. Navega y conversa: la música sigue."],
           "A música toca no miniplayer, dentro do Hi Nukito — sem abrir outro app. Dá para silenciar quando quiser.": ["The music plays in the miniplayer, inside Hi Nukito — without opening another app. You can mute it anytime.", "La música suena en el minirreproductor, dentro de Hi Nukito, sin abrir otra app. Puedes silenciarla cuando quieras."],
           "Você está ouvindo outra sala agora; tocar aqui troca a música.": ["You're listening to another room right now; tapping here switches the music.", "Ahora estás escuchando otra sala; tocar aquí cambia la música."],
@@ -17791,7 +18051,7 @@
         var SEL = ".hn-row, .hero-chips, .shortcuts, .stories, .quiz-options, " +
           ".agenda-actions, .agenda-foot, .chips, .interest-row, .map-filters, " +
           ".feed-tabs, .profile-tabs, .legal-tabs, .card-actions, .back-row, " +
-          ".story-actions, .world-jumps, .rooms-actions, .exchange-filters, " +
+          ".story-actions, .world-jumps, .exchange-filters, " +
           ".exchange-actions, .lang-picker, .idea-cats, .dna-chips, .frame-opts, " +
           ".swatches, .cover-thumbs, .photo-grid, .mini-photo-grid, " +
           ".profile-tiles, .partners-points, .listing-card .tags, " +
@@ -17801,7 +18061,7 @@
           ".idea-item .meta, .msg-tools, .member-row .spacer, .code-chip";
         var CENTER_SEL = ".hn-row, .hero-chips, .quiz-options, .agenda-actions, " +
           ".agenda-foot, .chips, .interest-row, .map-filters, .card-actions, " +
-          ".world-jumps, .rooms-actions, .exchange-actions, .lang-picker, " +
+          ".world-jumps, .exchange-actions, .lang-picker, " +
           ".idea-cats, .dna-chips, .frame-opts, .swatches, .cover-thumbs, " +
           ".photo-grid, .mini-photo-grid, .profile-tiles, .partners-points, " +
           ".listing-card .tags, .listing-card .lang-chips, .room-badges, " +
