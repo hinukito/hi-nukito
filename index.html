@@ -3598,7 +3598,11 @@
       .edit-post-photo-actions {
         display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
       }
-      .edit-post-photo-actions button { min-height: 42px; }
+      .edit-post-photo-actions button {
+        min-height: 42px; border: 0; border-radius: 999px;
+        padding: 10px 18px; font: inherit; font-weight: 800;
+        cursor: pointer;
+      }
       .edit-post-status {
         margin: 12px 2px 0; font-size: 14px; font-weight: 800;
         line-height: 1.5; color: var(--turq-deep); min-height: 21px;
@@ -5942,6 +5946,34 @@
                 lastKnownSession;
             } catch (eSet) { session = lastKnownSession; }
           }
+          /* Token gigante (foto/capa antigas embutidas nos
+             metadados): o servidor recusa o cabeçalho Authorization
+             e responde 401 no_authorization, mesmo com login novo.
+             Tenta a limpeza automática; se o token continuar
+             gigante, o erro nomeia a causa e a solução (SQL de
+             migração), em vez de mandar sair/entrar em loop. */
+          if (session && session.access_token &&
+              session.access_token.length > 12000) {
+            var cleaned = false;
+            try {
+              cleaned = await cleanupBloatedMeta(
+                session.user || currentUser || {});
+            } catch (eClean) { cleaned = false; }
+            if (cleaned) {
+              try {
+                var rr2 = await sb.auth.refreshSession(
+                  session.refresh_token
+                    ? { refresh_token: session.refresh_token } : undefined);
+                if (rr2 && rr2.data && rr2.data.session) {
+                  session = rr2.data.session;
+                  rememberSession(session);
+                }
+              } catch (eRef2) { /* confere o tamanho abaixo */ }
+            }
+            if (session.access_token.length > 12000) {
+              throw tokenGiganteError(session.access_token.length);
+            }
+          }
           var now = Math.floor(Date.now() / 1000);
           var exp = (session && session.expires_at) || 0;
           /* Renova com o refresh token explícito, sem depender de o
@@ -6367,9 +6399,144 @@
         return meta.profile_cover || row.cover_url || row.cover ||
           meta.cover_url || meta.cover || null;
       }
+      /* ===== Foto/capa FORA dos metadados da conta (18/dez/2026) =====
+         Causa raiz do "sessão inválida" ao editar post/carregar foto:
+         profile_avatar/profile_cover (data URLs de dezenas/centenas
+         de KB) eram gravados em user_metadata, e o Supabase embute
+         user_metadata inteiro no token de sessão (JWT). O pedido
+         saía com um Authorization gigante, o servidor recusava o
+         cabeçalho e respondia 401 "no_authorization · This endpoint
+         requires a valid Bearer token" — mesmo logo após logout e
+         login, porque todo token novo nascia gigante. Login entrava
+         (não usa o token do usuário), mas nenhuma gravação passava.
+         Foto/capa agora moram na tabela profiles (avatar_url/
+         cover_url) e no cache deste aparelho — nunca nos metadados.
+         Contas antigas inchadas são migradas e limpas na abertura
+         (cleanupBloatedMeta); se o token estiver gigante demais até
+         para o pedido de limpeza, o SQL em
+         data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIEhpIE51a2l0byDigJQgRGVzdHJhdmFyIGdyYXZhw6fDo286IGZvdG8vY2FwYSBmb3JhIGRvcyBtZXRhZGFkb3MKLS0gUm9kYXIgVU1BIHZleiBubyBTUUwgRWRpdG9yIGRvIFN1cGFiYXNlIChwcm9qZXRvIGhpLW51a2l0bykuCi0tIElkZW1wb3RlbnRlOiBwb2RlIHJvZGFyIGRlIG5vdm8gc2VtIGFwYWdhciBuYWRhLgotLQotLSBEaWFnbsOzc3RpY28gKDE4L2Rlei8yMDI2KTogZm90byBkZSBwZXJmaWwgZSBjYXBhIGVyYW0gZ3JhdmFkYXMKLS0gbm9zIG1ldGFkYWRvcyBkYSBjb250YSAoYXV0aC51c2Vycy5yYXdfdXNlcl9tZXRhX2RhdGEpLCBlIG8KLS0gU3VwYWJhc2UgZW1idXRlIG9zIG1ldGFkYWRvcyBpbnRlaXJvcyBubyB0b2tlbiBkZSBzZXNzw6NvIChKV1QpLgotLSBDb20gZm90bytjYXBhIGzDoSBkZW50cm8sIG8gdG9rZW4gZmljYSBnaWdhbnRlLCBvIHNlcnZpZG9yCi0tIHJlY3VzYSBvIGNhYmXDp2FsaG8gQXV0aG9yaXphdGlvbiBlIFRPREEgZ3JhdmHDp8OjbyB2b2x0YQotLSA0MDEgIm5vX2F1dGhvcml6YXRpb24gwrcgVGhpcyBlbmRwb2ludCByZXF1aXJlcyBhIHZhbGlkIEJlYXJlcgotLSB0b2tlbiIg4oCUIGVkaXRhciBwb3N0LCBjYXJyZWdhciBpbWFnZW0sIGN1cnRpciwgY29tZW50YXIg4oCUIG1lc21vCi0tIGRlcG9pcyBkZSBzYWlyIGUgZW50cmFyIGRlIG5vdm8gKHRvZG8gdG9rZW4gbm92byBuYXNjZSBnaWdhbnRlKS4KLS0KLS0gRXN0ZSBzY3JpcHQsIHNlbSBhcGFnYXIgZm90byBuZW5odW1hOgotLSAgIDEpIGNyaWEgcHJvZmlsZXMuYXZhdGFyX3VybCAvIGNvdmVyX3VybCAoc2UgbsOjbyBleGlzdGlyZW0pOwotLSAgIDIpIGNvcGlhIGEgZm90by9jYXBhIGRvcyBtZXRhZGFkb3MgcGFyYSBvIHBlcmZpbCBkZSBjYWRhIGNvbnRhCi0tICAgICAgKHPDsyBvbmRlIG8gcGVyZmlsIGFpbmRhIG7Do28gdGVtIGZvdG8vY2FwYSk7Ci0tICAgMykgcmVtb3ZlIHByb2ZpbGVfYXZhdGFyL3Byb2ZpbGVfY292ZXIgZG9zIG1ldGFkYWRvcywgcGFyYSBvCi0tICAgICAgcHLDs3hpbW8gbG9naW4gZ2VyYXIgdW0gdG9rZW4gcGVxdWVubyBlIGEgZ3JhdmHDp8OjbyB2b2x0YXI7Ci0tICAgNCkgZ2FyYW50ZSBsZWl0dXJhIHDDumJsaWNhIGRvIHBlcmZpbCBlIGVkacOnw6NvIHPDsyBkbyBwcsOzcHJpby4KLS0KLS0gRGVwb2lzIGRlIHJvZGFyOiBzYWlyIGRhIGNvbnRhIGUgZW50cmFyIGRlIG5vdm8gbm8gYXBwL3NpdGUgZQotLSBzYWx2YXIgYSBlZGnDp8OjbyBkbyBwb3N0LiBPIGFwcCBhdHVhbGl6YWRvIGrDoSBncmF2YSBmb3RvL2NhcGEKLS0gZGlyZXRvIGVtIHByb2ZpbGVzIGUgbnVuY2EgbWFpcyBub3MgbWV0YWRhZG9zLgotLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCi0tIDEpIENvbHVuYXMgZGEgZm90by9jYXBhIG5vIHBlcmZpbAphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMKICBhZGQgY29sdW1uIGlmIG5vdCBleGlzdHMgYXZhdGFyX3VybCB0ZXh0LAogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBjb3Zlcl91cmwgdGV4dDsKCi0tIDIpIE1pZ3JhIGEgZm90by9jYXBhIGRvcyBtZXRhZGFkb3MgcGFyYSBvIHBlcmZpbCAoc2VtIHNvYnJlc2NyZXZlcgotLSAgICBmb3RvL2NhcGEgcXVlIGrDoSBlc3RlamFtIG5vIHBlcmZpbCkKdXBkYXRlIHB1YmxpYy5wcm9maWxlcyBwCnNldCBhdmF0YXJfdXJsID0gY29hbGVzY2UocC5hdmF0YXJfdXJsLCB1LnJhd191c2VyX21ldGFfZGF0YSAtPj4gJ3Byb2ZpbGVfYXZhdGFyJyksCiAgICBjb3Zlcl91cmwgID0gY29hbGVzY2UocC5jb3Zlcl91cmwsICB1LnJhd191c2VyX21ldGFfZGF0YSAtPj4gJ3Byb2ZpbGVfY292ZXInKQpmcm9tIGF1dGgudXNlcnMgdQp3aGVyZSB1LmlkID0gcC5pZAogIGFuZCAodS5yYXdfdXNlcl9tZXRhX2RhdGEgPyAncHJvZmlsZV9hdmF0YXInCiAgICAgICBvciB1LnJhd191c2VyX21ldGFfZGF0YSA/ICdwcm9maWxlX2NvdmVyJyk7CgotLSAzKSBMaW1wYSBmb3RvL2NhcGEgZG9zIG1ldGFkYWRvcyAow6kgaXNzbyBxdWUgZW5jb2xoZSBvIHRva2VuKQp1cGRhdGUgYXV0aC51c2VycwpzZXQgcmF3X3VzZXJfbWV0YV9kYXRhID0KICAgICAgKHJhd191c2VyX21ldGFfZGF0YSAtICdwcm9maWxlX2F2YXRhcicgLSAncHJvZmlsZV9jb3ZlcicpCndoZXJlIHJhd191c2VyX21ldGFfZGF0YSA/ICdwcm9maWxlX2F2YXRhcicKICAgb3IgcmF3X3VzZXJfbWV0YV9kYXRhID8gJ3Byb2ZpbGVfY292ZXInOwoKLS0gNCkgUGVybWlzc8O1ZXMgZG8gcGVyZmlsOiBsZWl0dXJhIHBhcmEgdG9kb3MsIGVkacOnw6NvIHPDsyBkbyBkb25vCmdyYW50IHNlbGVjdCBvbiBwdWJsaWMucHJvZmlsZXMgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKZ3JhbnQgaW5zZXJ0LCB1cGRhdGUgb24gcHVibGljLnByb2ZpbGVzIHRvIGF1dGhlbnRpY2F0ZWQ7CgphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMgZW5hYmxlIHJvdyBsZXZlbCBzZWN1cml0eTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAicHJvZmlsZXNfc2VsZWN0X3B1YmxpYyIgb24gcHVibGljLnByb2ZpbGVzOwpjcmVhdGUgcG9saWN5ICJwcm9maWxlc19zZWxlY3RfcHVibGljIiBvbiBwdWJsaWMucHJvZmlsZXMKICBmb3Igc2VsZWN0IHRvIGFub24sIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAodHJ1ZSk7Cgpkcm9wIHBvbGljeSBpZiBleGlzdHMgInByb2ZpbGVzX3VwZGF0ZV9vd24iIG9uIHB1YmxpYy5wcm9maWxlczsKY3JlYXRlIHBvbGljeSAicHJvZmlsZXNfdXBkYXRlX293biIgb24gcHVibGljLnByb2ZpbGVzCiAgZm9yIHVwZGF0ZSB0byBhdXRoZW50aWNhdGVkCiAgdXNpbmcgKGF1dGgudWlkKCkgPSBpZCkKICB3aXRoIGNoZWNrIChhdXRoLnVpZCgpID0gaWQpOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9maWxlc19pbnNlcnRfb3duIiBvbiBwdWJsaWMucHJvZmlsZXM7CmNyZWF0ZSBwb2xpY3kgInByb2ZpbGVzX2luc2VydF9vd24iIG9uIHB1YmxpYy5wcm9maWxlcwogIGZvciBpbnNlcnQgdG8gYXV0aGVudGljYXRlZAogIHdpdGggY2hlY2sgKGF1dGgudWlkKCkgPSBpZCk7CgotLSBDb25mZXLDqm5jaWEgKG9wY2lvbmFsKTogbmVuaHVtYSBjb250YSBwb2RlIHJlc3RhciBjb20gZm90byBub3MKLS0gbWV0YWRhZG9zOyBvIHJlc3VsdGFkbyBkZXZlIHNlciAwLgotLSBzZWxlY3QgY291bnQoKikgYXMgY29udGFzX2FpbmRhX2luY2hhZGFzCi0tIGZyb20gYXV0aC51c2VycwotLSB3aGVyZSByYXdfdXNlcl9tZXRhX2RhdGEgPyAncHJvZmlsZV9hdmF0YXInCi0tICAgIG9yIHJhd191c2VyX21ldGFfZGF0YSA/ICdwcm9maWxlX2NvdmVyJzsK faz a mesma migração no
+         banco, uma vez, sem apagar foto nenhuma. */
+      var photoProfileSaveState = {}; /* kind -> "ok"|"sem-coluna"|"erro" */
+      var photoMigrateTried = {};
+      var bloatedCleanupPromise = null, bloatedCleanupDoneFor = null;
+      function isDataPhoto(v) {
+        return typeof v === "string" && v.indexOf("data:image/") === 0 && v.length > 2000;
+      }
+      /* Foto no cache local (metaCache + aparelho), sem enfileirar
+         para os metadados: dirty protege a escolha local na
+         reconciliação, pending nunca recebe foto. */
+      function cachePhotoLocal(kind, value) {
+        var key = "profile_" + kind;
+        metaCache[key] = value || null;
+        metaDirty[key] = Date.now();
+        delete metaPending[key];
+        if (currentUser && currentUser.user_metadata &&
+            !isDataPhoto(currentUser.user_metadata[key])) {
+          currentUser.user_metadata[key] = value || null;
+        }
+        persistMetaCache();
+      }
+      /* Grava a foto na tabela profiles e confirma relendo a linha.
+         Coluna ainda inexistente (SQL não rodado) volta "sem-coluna"
+         e a foto fica no cache do aparelho, sem fingir sucesso. */
+      async function savePhotoToProfile(kind, value) {
+        if (!sb || !currentUser) return "erro";
+        var col = kind === "avatar" ? "avatar_url" : "cover_url";
+        var patch = {}; patch[col] = value || null;
+        try {
+          var res = await sb.from("profiles").update(patch)
+            .eq("id", currentUser.id).select("id," + col).single();
+          if (res.error) throw res.error;
+          if (!res.data || (res.data[col] || null) !== (value || null)) {
+            throw new Error("o servidor não confirmou a foto no perfil");
+          }
+          if (currentProfile) currentProfile[col] = value || null;
+          photoProfileSaveState[kind] = "ok";
+          return "ok";
+        } catch (e) {
+          var m = String((e && e.message) || e || "");
+          photoProfileSaveState[kind] =
+            /avatar_url|cover_url|schema cache|column/i.test(m) ? "sem-coluna" : "erro";
+          return photoProfileSaveState[kind];
+        }
+      }
+      /* Migra uma foto recuperada (cache/metadados antigos) para a
+         tabela profiles, uma tentativa por foto nesta visita. */
+      function migratePhotoToProfile(kind, value) {
+        if (!currentUser || !value) return;
+        var sig = currentUser.id + ":" + kind + ":" + value.length + ":" +
+          value.slice(-24);
+        if (photoMigrateTried[sig]) return;
+        photoMigrateTried[sig] = true;
+        cachePhotoLocal(kind, value);
+        savePhotoToProfile(kind, value);
+      }
+      /* Conta antiga com foto/capa dentro dos metadados: preserva as
+         fotos (cache + profiles) e limpa os metadados, para o
+         próximo token nascer pequeno. Devolve true se limpou (ou se
+         não havia nada para limpar). */
+      async function cleanupBloatedMeta(user) {
+        var meta = (user && user.user_metadata) || {};
+        var bloated = PHOTO_META_KEYS.filter(function (k) {
+          return isDataPhoto(meta[k]);
+        });
+        if (!bloated.length) return true;
+        if (bloatedCleanupPromise) return bloatedCleanupPromise;
+        if (bloatedCleanupDoneFor === user.id) return false;
+        bloatedCleanupPromise = (async function () {
+          bloated.forEach(function (k) {
+            migratePhotoToProfile(k === "profile_avatar" ? "avatar" : "cover", meta[k]);
+          });
+          try {
+            var res = await sb.auth.updateUser({ data: {
+              profile_avatar: null, profile_cover: null
+            } });
+            if (res.error) throw res.error;
+            bloatedCleanupDoneFor = user.id;
+            if (res.data && res.data.user) mergeUserMeta(res.data.user);
+            /* Token novo, já sem as fotos embutidas. */
+            try {
+              var rr = await sb.auth.refreshSession();
+              if (rr && rr.data && rr.data.session) rememberSession(rr.data.session);
+            } catch (eRef) { /* próximo login já nasce pequeno */ }
+            return true;
+          } catch (e) {
+            /* Token gigante demais até para limpar daqui: quem resolve
+               é o SQL de migração no banco (assets/foto-perfil-
+               supabase.sql). Não tenta em loop nesta visita. */
+            bloatedCleanupDoneFor = user.id;
+            return false;
+          } finally {
+            bloatedCleanupPromise = null;
+          }
+        })();
+        return bloatedCleanupPromise;
+      }
+      function tokenGiganteError(tokenLen) {
+        var kb = Math.round(tokenLen / 1024);
+        var e = new Error("token de sessão gigante (" + kb + " KB): a foto/capa " +
+          "antigas guardadas nos metadados da conta incham o token e o servidor " +
+          "recusa o pedido (401 no_authorization). Sair e entrar de novo não " +
+          "resolve, porque todo token novo nasce gigante. A limpeza automática " +
+          "não passou daqui; rode uma vez o SQL em data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIEhpIE51a2l0byDigJQgRGVzdHJhdmFyIGdyYXZhw6fDo286IGZvdG8vY2FwYSBmb3JhIGRvcyBtZXRhZGFkb3MKLS0gUm9kYXIgVU1BIHZleiBubyBTUUwgRWRpdG9yIGRvIFN1cGFiYXNlIChwcm9qZXRvIGhpLW51a2l0bykuCi0tIElkZW1wb3RlbnRlOiBwb2RlIHJvZGFyIGRlIG5vdm8gc2VtIGFwYWdhciBuYWRhLgotLQotLSBEaWFnbsOzc3RpY28gKDE4L2Rlei8yMDI2KTogZm90byBkZSBwZXJmaWwgZSBjYXBhIGVyYW0gZ3JhdmFkYXMKLS0gbm9zIG1ldGFkYWRvcyBkYSBjb250YSAoYXV0aC51c2Vycy5yYXdfdXNlcl9tZXRhX2RhdGEpLCBlIG8KLS0gU3VwYWJhc2UgZW1idXRlIG9zIG1ldGFkYWRvcyBpbnRlaXJvcyBubyB0b2tlbiBkZSBzZXNzw6NvIChKV1QpLgotLSBDb20gZm90bytjYXBhIGzDoSBkZW50cm8sIG8gdG9rZW4gZmljYSBnaWdhbnRlLCBvIHNlcnZpZG9yCi0tIHJlY3VzYSBvIGNhYmXDp2FsaG8gQXV0aG9yaXphdGlvbiBlIFRPREEgZ3JhdmHDp8OjbyB2b2x0YQotLSA0MDEgIm5vX2F1dGhvcml6YXRpb24gwrcgVGhpcyBlbmRwb2ludCByZXF1aXJlcyBhIHZhbGlkIEJlYXJlcgotLSB0b2tlbiIg4oCUIGVkaXRhciBwb3N0LCBjYXJyZWdhciBpbWFnZW0sIGN1cnRpciwgY29tZW50YXIg4oCUIG1lc21vCi0tIGRlcG9pcyBkZSBzYWlyIGUgZW50cmFyIGRlIG5vdm8gKHRvZG8gdG9rZW4gbm92byBuYXNjZSBnaWdhbnRlKS4KLS0KLS0gRXN0ZSBzY3JpcHQsIHNlbSBhcGFnYXIgZm90byBuZW5odW1hOgotLSAgIDEpIGNyaWEgcHJvZmlsZXMuYXZhdGFyX3VybCAvIGNvdmVyX3VybCAoc2UgbsOjbyBleGlzdGlyZW0pOwotLSAgIDIpIGNvcGlhIGEgZm90by9jYXBhIGRvcyBtZXRhZGFkb3MgcGFyYSBvIHBlcmZpbCBkZSBjYWRhIGNvbnRhCi0tICAgICAgKHPDsyBvbmRlIG8gcGVyZmlsIGFpbmRhIG7Do28gdGVtIGZvdG8vY2FwYSk7Ci0tICAgMykgcmVtb3ZlIHByb2ZpbGVfYXZhdGFyL3Byb2ZpbGVfY292ZXIgZG9zIG1ldGFkYWRvcywgcGFyYSBvCi0tICAgICAgcHLDs3hpbW8gbG9naW4gZ2VyYXIgdW0gdG9rZW4gcGVxdWVubyBlIGEgZ3JhdmHDp8OjbyB2b2x0YXI7Ci0tICAgNCkgZ2FyYW50ZSBsZWl0dXJhIHDDumJsaWNhIGRvIHBlcmZpbCBlIGVkacOnw6NvIHPDsyBkbyBwcsOzcHJpby4KLS0KLS0gRGVwb2lzIGRlIHJvZGFyOiBzYWlyIGRhIGNvbnRhIGUgZW50cmFyIGRlIG5vdm8gbm8gYXBwL3NpdGUgZQotLSBzYWx2YXIgYSBlZGnDp8OjbyBkbyBwb3N0LiBPIGFwcCBhdHVhbGl6YWRvIGrDoSBncmF2YSBmb3RvL2NhcGEKLS0gZGlyZXRvIGVtIHByb2ZpbGVzIGUgbnVuY2EgbWFpcyBub3MgbWV0YWRhZG9zLgotLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCi0tIDEpIENvbHVuYXMgZGEgZm90by9jYXBhIG5vIHBlcmZpbAphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMKICBhZGQgY29sdW1uIGlmIG5vdCBleGlzdHMgYXZhdGFyX3VybCB0ZXh0LAogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBjb3Zlcl91cmwgdGV4dDsKCi0tIDIpIE1pZ3JhIGEgZm90by9jYXBhIGRvcyBtZXRhZGFkb3MgcGFyYSBvIHBlcmZpbCAoc2VtIHNvYnJlc2NyZXZlcgotLSAgICBmb3RvL2NhcGEgcXVlIGrDoSBlc3RlamFtIG5vIHBlcmZpbCkKdXBkYXRlIHB1YmxpYy5wcm9maWxlcyBwCnNldCBhdmF0YXJfdXJsID0gY29hbGVzY2UocC5hdmF0YXJfdXJsLCB1LnJhd191c2VyX21ldGFfZGF0YSAtPj4gJ3Byb2ZpbGVfYXZhdGFyJyksCiAgICBjb3Zlcl91cmwgID0gY29hbGVzY2UocC5jb3Zlcl91cmwsICB1LnJhd191c2VyX21ldGFfZGF0YSAtPj4gJ3Byb2ZpbGVfY292ZXInKQpmcm9tIGF1dGgudXNlcnMgdQp3aGVyZSB1LmlkID0gcC5pZAogIGFuZCAodS5yYXdfdXNlcl9tZXRhX2RhdGEgPyAncHJvZmlsZV9hdmF0YXInCiAgICAgICBvciB1LnJhd191c2VyX21ldGFfZGF0YSA/ICdwcm9maWxlX2NvdmVyJyk7CgotLSAzKSBMaW1wYSBmb3RvL2NhcGEgZG9zIG1ldGFkYWRvcyAow6kgaXNzbyBxdWUgZW5jb2xoZSBvIHRva2VuKQp1cGRhdGUgYXV0aC51c2VycwpzZXQgcmF3X3VzZXJfbWV0YV9kYXRhID0KICAgICAgKHJhd191c2VyX21ldGFfZGF0YSAtICdwcm9maWxlX2F2YXRhcicgLSAncHJvZmlsZV9jb3ZlcicpCndoZXJlIHJhd191c2VyX21ldGFfZGF0YSA/ICdwcm9maWxlX2F2YXRhcicKICAgb3IgcmF3X3VzZXJfbWV0YV9kYXRhID8gJ3Byb2ZpbGVfY292ZXInOwoKLS0gNCkgUGVybWlzc8O1ZXMgZG8gcGVyZmlsOiBsZWl0dXJhIHBhcmEgdG9kb3MsIGVkacOnw6NvIHPDsyBkbyBkb25vCmdyYW50IHNlbGVjdCBvbiBwdWJsaWMucHJvZmlsZXMgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKZ3JhbnQgaW5zZXJ0LCB1cGRhdGUgb24gcHVibGljLnByb2ZpbGVzIHRvIGF1dGhlbnRpY2F0ZWQ7CgphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMgZW5hYmxlIHJvdyBsZXZlbCBzZWN1cml0eTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAicHJvZmlsZXNfc2VsZWN0X3B1YmxpYyIgb24gcHVibGljLnByb2ZpbGVzOwpjcmVhdGUgcG9saWN5ICJwcm9maWxlc19zZWxlY3RfcHVibGljIiBvbiBwdWJsaWMucHJvZmlsZXMKICBmb3Igc2VsZWN0IHRvIGFub24sIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAodHJ1ZSk7Cgpkcm9wIHBvbGljeSBpZiBleGlzdHMgInByb2ZpbGVzX3VwZGF0ZV9vd24iIG9uIHB1YmxpYy5wcm9maWxlczsKY3JlYXRlIHBvbGljeSAicHJvZmlsZXNfdXBkYXRlX293biIgb24gcHVibGljLnByb2ZpbGVzCiAgZm9yIHVwZGF0ZSB0byBhdXRoZW50aWNhdGVkCiAgdXNpbmcgKGF1dGgudWlkKCkgPSBpZCkKICB3aXRoIGNoZWNrIChhdXRoLnVpZCgpID0gaWQpOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9maWxlc19pbnNlcnRfb3duIiBvbiBwdWJsaWMucHJvZmlsZXM7CmNyZWF0ZSBwb2xpY3kgInByb2ZpbGVzX2luc2VydF9vd24iIG9uIHB1YmxpYy5wcm9maWxlcwogIGZvciBpbnNlcnQgdG8gYXV0aGVudGljYXRlZAogIHdpdGggY2hlY2sgKGF1dGgudWlkKCkgPSBpZCk7CgotLSBDb25mZXLDqm5jaWEgKG9wY2lvbmFsKTogbmVuaHVtYSBjb250YSBwb2RlIHJlc3RhciBjb20gZm90byBub3MKLS0gbWV0YWRhZG9zOyBvIHJlc3VsdGFkbyBkZXZlIHNlciAwLgotLSBzZWxlY3QgY291bnQoKikgYXMgY29udGFzX2FpbmRhX2luY2hhZGFzCi0tIGZyb20gYXV0aC51c2VycwotLSB3aGVyZSByYXdfdXNlcl9tZXRhX2RhdGEgPyAncHJvZmlsZV9hdmF0YXInCi0tICAgIG9yIHJhd191c2VyX21ldGFfZGF0YSA/ICdwcm9maWxlX2NvdmVyJzsK " +
+          "no Supabase (migra a foto/capa para o perfil e limpa os metadados, " +
+          "sem apagar nada), depois entre de novo e salve.");
+        e.code = "token_gigante";
+        e.sessionProblem = true;
+        return e;
+      }
       function saveMeta(patch) {
         if (!currentUser || !patch) return;
         Object.keys(patch).forEach(function (k) {
+          /* Foto/capa jamais voltam para os metadados (token gigante
+             = 401 no_authorization em toda gravação). Vão para o
+             cache local + tabela profiles. */
+          if (PHOTO_META_KEYS.indexOf(k) >= 0) {
+            var kind = k === "profile_avatar" ? "avatar" : "cover";
+            cachePhotoLocal(kind, patch[k] || null);
+            savePhotoToProfile(kind, patch[k] || null);
+            return;
+          }
           metaCache[k] = patch[k];
           metaDirty[k] = Date.now();
           metaPending[k] = patch[k];
@@ -6403,23 +6570,26 @@
         metaSaving = true;
         var patch = metaPending;
         metaPending = {};
-        persistMetaCache();
-        /* Foto/capa vão em pedido próprio: se a imagem falhar, ela não
-           envenena a fila e as outras escolhas continuam salvando
-           (era o que fazia seguir comunidade etc. se perder junto). */
-        var groups = [{}, {}];
-        Object.keys(patch).forEach(function (k) {
-          groups[PHOTO_META_KEYS.indexOf(k) >= 0 ? 1 : 0][k] = patch[k];
+        /* Fila antiga (de antes da correção) pode ter foto/capa
+           pendentes: migra para profiles/cache e NUNCA envia para
+           os metadados — era isso que inchava o token da sessão. */
+        PHOTO_META_KEYS.forEach(function (k) {
+          if (k in patch) {
+            var kind = k === "profile_avatar" ? "avatar" : "cover";
+            cachePhotoLocal(kind, patch[k] || null);
+            savePhotoToProfile(kind, patch[k] || null);
+            delete patch[k];
+          }
         });
+        persistMetaCache();
         var failed = {};
-        for (var g = 0; g < groups.length; g++) {
-          if (!Object.keys(groups[g]).length) continue;
+        if (Object.keys(patch).length) {
           try {
-            var res = await sb.auth.updateUser({ data: groups[g] });
+            var res = await sb.auth.updateUser({ data: patch });
             if (res.error) throw res.error;
             if (res.data && res.data.user) mergeUserMeta(res.data.user);
           } catch (e) {
-            Object.keys(groups[g]).forEach(function (k) { failed[k] = groups[g][k]; });
+            Object.keys(patch).forEach(function (k) { failed[k] = patch[k]; });
           }
         }
         metaSaving = false;
@@ -6778,26 +6948,36 @@
         if (savedCover) profile.coverImg = savedCover;
         else if (savedMeta.profile_cover_removed || savedMeta.profile_cover_key) profile.coverImg = null;
         if (!profile.coverImg && savedMeta.profile_cover_key) profile.coverKey = savedMeta.profile_cover_key;
-        if (currentUser && savedAvatar && meta.profile_avatar !== savedAvatar &&
-            !savedMeta.profile_avatar_removed) {
+        /* Autocura SEM metadados: foto recuperada vai para a tabela
+           profiles + cache do aparelho. Regravar nos metadados era
+           o que inchava o token e derrubava toda gravação com 401
+           no_authorization (editar post incluído). */
+        if (currentUser && savedAvatar && !savedMeta.profile_avatar_removed &&
+            (!row.avatar_url || row.avatar_url !== savedAvatar)) {
           shrinkDataURL(savedAvatar, 384, AVATAR_BUDGET, function (small) {
             if (small && profile.avatarImg === savedAvatar) {
               profile.avatarImg = small;
-              saveMeta({ profile_avatar: small });
+              migratePhotoToProfile("avatar", small);
               if (typeof syncAvatars === "function") syncAvatars();
             }
           });
         }
-        if (currentUser && savedCover && meta.profile_cover !== savedCover &&
-            !savedMeta.profile_cover_removed) {
+        if (currentUser && savedCover && !savedMeta.profile_cover_removed &&
+            (!row.cover_url || row.cover_url !== savedCover)) {
           shrinkDataURL(savedCover, 1024, COVER_BUDGET, function (small) {
             if (small && profile.coverImg === savedCover) {
               profile.coverImg = small;
-              saveMeta({ profile_cover: small, profile_cover_key: null });
+              migratePhotoToProfile("cover", small);
               var ce = $("#profileCover");
               if (ce) { ce.src = small; ce.alt = "Sua foto de capa do perfil"; }
             }
           });
+        }
+        /* Conta antiga inchada: migra e limpa os metadados já na
+           abertura, para a sessão voltar a gravar. */
+        if (currentUser && (isDataPhoto(meta.profile_avatar) ||
+            isDataPhoto(meta.profile_cover))) {
+          cleanupBloatedMeta(currentUser);
         }
         if (savedMeta.profile_accent) profile.accent = savedMeta.profile_accent;
         if (savedMeta.profile_frame) profile.frame = savedMeta.profile_frame;
@@ -8103,10 +8283,12 @@
         var reauth = $("#editPostReauth");
         if (reauth) reauth.hidden = !showReauth;
         if (isError && msg) {
-          /* Erro visivel dentro do modal, sem cobrir o campo de texto
-             com um aviso gigante por cima da tela. */
+          /* Erro e botão de ação visíveis dentro do modal: antes o
+             botão "entrar de novo" ficava abaixo da dobra e a pessoa
+             só via o erro, sem o caminho para resolver. */
           setTimeout(function () {
-            el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            var target = (reauth && !reauth.hidden) ? reauth : el;
+            target.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }, 60);
         }
       }
@@ -8163,6 +8345,11 @@
           }
         }).catch(function (err) {
           if (editPostTarget !== openedFor) return;
+          if (err && err.code === "token_gigante") {
+            setEditPostStatus("Sua conta está travada para gravar — não é senha nem login.\nErro exato: " +
+              exactError(err) + "\nSeu texto e sua foto ficam guardados aqui.", true, false);
+            return;
+          }
           setEditPostStatus("Sua sessão não está válida agora.\nErro exato: " +
             exactError(err) + "\nEntre de novo pelo botão abaixo — seu texto e foto ficam guardados aqui.", true, true);
         });
@@ -8275,7 +8462,11 @@
             sessionInfo = await ensureFreshSession(false);
           } catch (sessErr) {
             attempts.push("sessão: " + exactError(sessErr));
-            failStatus("Sua sessão expirou ou não foi reconhecida pelo servidor. Entre de novo para salvar.", true);
+            if (sessErr && sessErr.code === "token_gigante") {
+              failStatus("Sua conta está travada para gravar — não é senha nem login. Depois da limpeza no banco, entre de novo e salve.", false);
+            } else {
+              failStatus("Sua sessão expirou ou não foi reconhecida pelo servidor. Entre de novo para salvar.", true);
+            }
             return;
           }
           if (post.userId && sessionInfo.user.id !== post.userId) {
@@ -14654,47 +14845,40 @@
           });
         });
       }
-      /* Foto/capa/estilo salvos NA CONTA (metadados, com a mesma fila
-         de retry das outras preferências) e, se as colunas existirem,
-         também em profiles — para aparecerem para os outros viajantes.
-         Antes a foto era só um blob em memória e sumia ao reabrir. */
+      /* Foto/capa salvas na tabela profiles (avatar_url/cover_url) e
+         no cache do aparelho — NUNCA nos metadados da conta: o
+         Supabase embute user_metadata no token de sessão e foto lá
+         dentro inchava o token até o servidor recusar toda gravação
+         com 401 no_authorization (editar post incluído). Só os
+         marcadores pequenos (remoção, capa escolhida) vão aos
+         metadados, pela fila normal. */
       function persistAvatar() {
         if (!currentUser) return;
-        saveMeta({
-          profile_avatar: profile.avatarImg || null,
-          profile_avatar_removed: profile.avatarImg ? null : Date.now()
-        });
-        if (sb) sb.from("profiles").update({ avatar_url: profile.avatarImg || null })
-          .eq("id", currentUser.id).then(function () {}, function () {});
+        cachePhotoLocal("avatar", profile.avatarImg || null);
+        saveMeta({ profile_avatar_removed: profile.avatarImg ? null : Date.now() });
+        savePhotoToProfile("avatar", profile.avatarImg || null);
       }
       function persistCover() {
         if (!currentUser) return;
+        cachePhotoLocal("cover", profile.coverImg || null);
         saveMeta({
-          profile_cover: profile.coverImg || null,
           profile_cover_key: profile.coverKey || null,
           profile_cover_removed: profile.coverImg ? null : Date.now()
         });
-        if (sb) sb.from("profiles").update({ cover_url: profile.coverImg || null })
-          .eq("id", currentUser.id).then(function () {}, function () {});
+        savePhotoToProfile("cover", profile.coverImg || null);
       }
-      /* Confirma no servidor antes de dizer que salvou: relê a conta
-         e confere se a foto está lá. Se não estiver, a foto fica no
-         aparelho e a fila continua tentando — sem fingir sucesso. */
+      /* Confirma no servidor antes de dizer que salvou: grava em
+         profiles e relê a linha. Sem a coluna (SQL ainda não
+         rodado), avisa que a foto ficou neste aparelho — sem fingir
+         que salvou na conta. */
       async function confirmPhotoSaved(kind, okMsg) {
-        var saved = await waitMetaSaved();
-        if (saved && sb && currentUser) {
-          try {
-            var fresh = await sb.auth.getUser(lastKnownSession && lastKnownSession.access_token
-              ? lastKnownSession.access_token : undefined);
-            var m = (fresh && fresh.data && fresh.data.user && fresh.data.user.user_metadata) || {};
-            var want = kind === "avatar" ? profile.avatarImg : profile.coverImg;
-            saved = want ? m["profile_" + kind] === want : !m["profile_" + kind];
-            if (fresh && fresh.data && fresh.data.user) mergeUserMeta(fresh.data.user);
-          } catch (e) { /* mantém o resultado da gravação */ }
-        }
-        toast(saved ? okMsg
-          : "Foto guardada neste aparelho — tentando salvar na sua conta. Não feche ainda.");
-        return saved;
+        var want = kind === "avatar" ? profile.avatarImg : profile.coverImg;
+        var state = await savePhotoToProfile(kind, want || null);
+        if (state === "ok") { toast(okMsg); return true; }
+        toast(state === "sem-coluna"
+          ? "Foto guardada neste aparelho. Para ela ficar na conta e aparecer para todos, falta rodar uma vez o SQL em data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIEhpIE51a2l0byDigJQgRGVzdHJhdmFyIGdyYXZhw6fDo286IGZvdG8vY2FwYSBmb3JhIGRvcyBtZXRhZGFkb3MKLS0gUm9kYXIgVU1BIHZleiBubyBTUUwgRWRpdG9yIGRvIFN1cGFiYXNlIChwcm9qZXRvIGhpLW51a2l0bykuCi0tIElkZW1wb3RlbnRlOiBwb2RlIHJvZGFyIGRlIG5vdm8gc2VtIGFwYWdhciBuYWRhLgotLQotLSBEaWFnbsOzc3RpY28gKDE4L2Rlei8yMDI2KTogZm90byBkZSBwZXJmaWwgZSBjYXBhIGVyYW0gZ3JhdmFkYXMKLS0gbm9zIG1ldGFkYWRvcyBkYSBjb250YSAoYXV0aC51c2Vycy5yYXdfdXNlcl9tZXRhX2RhdGEpLCBlIG8KLS0gU3VwYWJhc2UgZW1idXRlIG9zIG1ldGFkYWRvcyBpbnRlaXJvcyBubyB0b2tlbiBkZSBzZXNzw6NvIChKV1QpLgotLSBDb20gZm90bytjYXBhIGzDoSBkZW50cm8sIG8gdG9rZW4gZmljYSBnaWdhbnRlLCBvIHNlcnZpZG9yCi0tIHJlY3VzYSBvIGNhYmXDp2FsaG8gQXV0aG9yaXphdGlvbiBlIFRPREEgZ3JhdmHDp8OjbyB2b2x0YQotLSA0MDEgIm5vX2F1dGhvcml6YXRpb24gwrcgVGhpcyBlbmRwb2ludCByZXF1aXJlcyBhIHZhbGlkIEJlYXJlcgotLSB0b2tlbiIg4oCUIGVkaXRhciBwb3N0LCBjYXJyZWdhciBpbWFnZW0sIGN1cnRpciwgY29tZW50YXIg4oCUIG1lc21vCi0tIGRlcG9pcyBkZSBzYWlyIGUgZW50cmFyIGRlIG5vdm8gKHRvZG8gdG9rZW4gbm92byBuYXNjZSBnaWdhbnRlKS4KLS0KLS0gRXN0ZSBzY3JpcHQsIHNlbSBhcGFnYXIgZm90byBuZW5odW1hOgotLSAgIDEpIGNyaWEgcHJvZmlsZXMuYXZhdGFyX3VybCAvIGNvdmVyX3VybCAoc2UgbsOjbyBleGlzdGlyZW0pOwotLSAgIDIpIGNvcGlhIGEgZm90by9jYXBhIGRvcyBtZXRhZGFkb3MgcGFyYSBvIHBlcmZpbCBkZSBjYWRhIGNvbnRhCi0tICAgICAgKHPDsyBvbmRlIG8gcGVyZmlsIGFpbmRhIG7Do28gdGVtIGZvdG8vY2FwYSk7Ci0tICAgMykgcmVtb3ZlIHByb2ZpbGVfYXZhdGFyL3Byb2ZpbGVfY292ZXIgZG9zIG1ldGFkYWRvcywgcGFyYSBvCi0tICAgICAgcHLDs3hpbW8gbG9naW4gZ2VyYXIgdW0gdG9rZW4gcGVxdWVubyBlIGEgZ3JhdmHDp8OjbyB2b2x0YXI7Ci0tICAgNCkgZ2FyYW50ZSBsZWl0dXJhIHDDumJsaWNhIGRvIHBlcmZpbCBlIGVkacOnw6NvIHPDsyBkbyBwcsOzcHJpby4KLS0KLS0gRGVwb2lzIGRlIHJvZGFyOiBzYWlyIGRhIGNvbnRhIGUgZW50cmFyIGRlIG5vdm8gbm8gYXBwL3NpdGUgZQotLSBzYWx2YXIgYSBlZGnDp8OjbyBkbyBwb3N0LiBPIGFwcCBhdHVhbGl6YWRvIGrDoSBncmF2YSBmb3RvL2NhcGEKLS0gZGlyZXRvIGVtIHByb2ZpbGVzIGUgbnVuY2EgbWFpcyBub3MgbWV0YWRhZG9zLgotLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCi0tIDEpIENvbHVuYXMgZGEgZm90by9jYXBhIG5vIHBlcmZpbAphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMKICBhZGQgY29sdW1uIGlmIG5vdCBleGlzdHMgYXZhdGFyX3VybCB0ZXh0LAogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBjb3Zlcl91cmwgdGV4dDsKCi0tIDIpIE1pZ3JhIGEgZm90by9jYXBhIGRvcyBtZXRhZGFkb3MgcGFyYSBvIHBlcmZpbCAoc2VtIHNvYnJlc2NyZXZlcgotLSAgICBmb3RvL2NhcGEgcXVlIGrDoSBlc3RlamFtIG5vIHBlcmZpbCkKdXBkYXRlIHB1YmxpYy5wcm9maWxlcyBwCnNldCBhdmF0YXJfdXJsID0gY29hbGVzY2UocC5hdmF0YXJfdXJsLCB1LnJhd191c2VyX21ldGFfZGF0YSAtPj4gJ3Byb2ZpbGVfYXZhdGFyJyksCiAgICBjb3Zlcl91cmwgID0gY29hbGVzY2UocC5jb3Zlcl91cmwsICB1LnJhd191c2VyX21ldGFfZGF0YSAtPj4gJ3Byb2ZpbGVfY292ZXInKQpmcm9tIGF1dGgudXNlcnMgdQp3aGVyZSB1LmlkID0gcC5pZAogIGFuZCAodS5yYXdfdXNlcl9tZXRhX2RhdGEgPyAncHJvZmlsZV9hdmF0YXInCiAgICAgICBvciB1LnJhd191c2VyX21ldGFfZGF0YSA/ICdwcm9maWxlX2NvdmVyJyk7CgotLSAzKSBMaW1wYSBmb3RvL2NhcGEgZG9zIG1ldGFkYWRvcyAow6kgaXNzbyBxdWUgZW5jb2xoZSBvIHRva2VuKQp1cGRhdGUgYXV0aC51c2VycwpzZXQgcmF3X3VzZXJfbWV0YV9kYXRhID0KICAgICAgKHJhd191c2VyX21ldGFfZGF0YSAtICdwcm9maWxlX2F2YXRhcicgLSAncHJvZmlsZV9jb3ZlcicpCndoZXJlIHJhd191c2VyX21ldGFfZGF0YSA/ICdwcm9maWxlX2F2YXRhcicKICAgb3IgcmF3X3VzZXJfbWV0YV9kYXRhID8gJ3Byb2ZpbGVfY292ZXInOwoKLS0gNCkgUGVybWlzc8O1ZXMgZG8gcGVyZmlsOiBsZWl0dXJhIHBhcmEgdG9kb3MsIGVkacOnw6NvIHPDsyBkbyBkb25vCmdyYW50IHNlbGVjdCBvbiBwdWJsaWMucHJvZmlsZXMgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKZ3JhbnQgaW5zZXJ0LCB1cGRhdGUgb24gcHVibGljLnByb2ZpbGVzIHRvIGF1dGhlbnRpY2F0ZWQ7CgphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMgZW5hYmxlIHJvdyBsZXZlbCBzZWN1cml0eTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAicHJvZmlsZXNfc2VsZWN0X3B1YmxpYyIgb24gcHVibGljLnByb2ZpbGVzOwpjcmVhdGUgcG9saWN5ICJwcm9maWxlc19zZWxlY3RfcHVibGljIiBvbiBwdWJsaWMucHJvZmlsZXMKICBmb3Igc2VsZWN0IHRvIGFub24sIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAodHJ1ZSk7Cgpkcm9wIHBvbGljeSBpZiBleGlzdHMgInByb2ZpbGVzX3VwZGF0ZV9vd24iIG9uIHB1YmxpYy5wcm9maWxlczsKY3JlYXRlIHBvbGljeSAicHJvZmlsZXNfdXBkYXRlX293biIgb24gcHVibGljLnByb2ZpbGVzCiAgZm9yIHVwZGF0ZSB0byBhdXRoZW50aWNhdGVkCiAgdXNpbmcgKGF1dGgudWlkKCkgPSBpZCkKICB3aXRoIGNoZWNrIChhdXRoLnVpZCgpID0gaWQpOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9maWxlc19pbnNlcnRfb3duIiBvbiBwdWJsaWMucHJvZmlsZXM7CmNyZWF0ZSBwb2xpY3kgInByb2ZpbGVzX2luc2VydF9vd24iIG9uIHB1YmxpYy5wcm9maWxlcwogIGZvciBpbnNlcnQgdG8gYXV0aGVudGljYXRlZAogIHdpdGggY2hlY2sgKGF1dGgudWlkKCkgPSBpZCk7CgotLSBDb25mZXLDqm5jaWEgKG9wY2lvbmFsKTogbmVuaHVtYSBjb250YSBwb2RlIHJlc3RhciBjb20gZm90byBub3MKLS0gbWV0YWRhZG9zOyBvIHJlc3VsdGFkbyBkZXZlIHNlciAwLgotLSBzZWxlY3QgY291bnQoKikgYXMgY29udGFzX2FpbmRhX2luY2hhZGFzCi0tIGZyb20gYXV0aC51c2VycwotLSB3aGVyZSByYXdfdXNlcl9tZXRhX2RhdGEgPyAncHJvZmlsZV9hdmF0YXInCi0tICAgIG9yIHJhd191c2VyX21ldGFfZGF0YSA/ICdwcm9maWxlX2NvdmVyJzsK no Supabase."
+          : "Foto guardada neste aparelho — não consegui confirmar no servidor agora. Tente salvar de novo em instantes.");
+        return false;
       }
       function persistProfileStyle() {
         if (!currentUser) return;
