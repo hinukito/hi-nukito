@@ -1693,9 +1693,10 @@
       .topbar .auth-actions .b-enter { border: 2px solid var(--navy); background: transparent; color: var(--navy); }
       .topbar .auth-actions .b-create { border: 0; background: var(--navy); color: var(--cream); }
       @media (max-width: 480px) { .topbar .auth-actions button { padding: 8px 12px; font-size: 13.5px; } }
-      /* Rodapé compacto: no celular, logo pequeno ao lado do texto curto e
-         cada grupo de links numa linha única deslizante (padrão do app) —
-         nada de coluna gigante ocupando a tela inteira. */
+      /* Rodapé compacto e organizado: no celular, logo pequeno ao lado
+         do texto curto e cada grupo com o título em cima e os links
+         embaixo, em grade de pílulas do mesmo tamanho — nada espremido
+         ao lado do título nem cortado na lateral. */
       .public-footer {
         max-width: 1460px; margin: 6px auto 0; padding: 0 18px 28px;
       }
@@ -1703,7 +1704,7 @@
       .public-footer .box { background: var(--surface); border-radius: 24px; padding: 18px 20px; display: grid; grid-template-columns: minmax(210px, 1.35fr) repeat(3, minmax(135px, 1fr)); gap: 18px; }
       .public-footer img.logo { width: 104px; display: block; }
       .public-footer p.about { margin: 6px 0 0; color: var(--dim); font-weight: 600; font-size: 13px; line-height: 1.45; max-width: 300px; }
-      .public-footer h3 { margin: 0 0 6px; font-size: 14px; }
+      .public-footer h3 { margin: 0 0 6px; font-size: 14px; text-align: center; }
       .public-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
       .public-footer li button, .public-footer li a {
         border: 0; background: none; padding: 3px 0; min-height: 29px; text-align: left;
@@ -1713,23 +1714,25 @@
       .public-footer li button:hover, .public-footer li a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
       .public-footer .legal-line { margin: 0; padding-top: 10px; border-top: 1px solid var(--border); color: var(--dim); font-size: 12px; font-weight: 600; line-height: 1.5; grid-column: 1 / -1; }
       @media (max-width: 760px) {
-        .public-footer .box { grid-template-columns: 1fr; gap: 10px; padding: 14px 16px; border-radius: 22px; }
+        .public-footer .box { grid-template-columns: 1fr; gap: 14px; padding: 16px; border-radius: 22px; }
         .public-footer .foot-brand { display: flex; align-items: center; gap: 12px; }
         .public-footer img.logo { width: 74px; flex: none; }
         .public-footer p.about { margin: 0; font-size: 12.5px; line-height: 1.4; }
-        .public-footer nav { display: flex; align-items: center; gap: 10px; min-width: 0; }
-        .public-footer h3 { flex: 0 0 84px; margin: 0; font-size: 12.5px; line-height: 1.25; }
+        /* Título do grupo em cima, links embaixo em grade limpa:
+           duas colunas de pílulas do mesmo tamanho, alinhadas. */
+        .public-footer nav { min-width: 0; }
+        .public-footer h3 { margin: 0 0 7px; font-size: 13px; line-height: 1.25; text-align: center; }
         .public-footer ul {
-          flex: 1; min-width: 0; flex-direction: row; gap: 6px; padding: 2px;
-          overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+          display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
         }
-        .public-footer ul::-webkit-scrollbar { display: none; }
-        .public-footer li { flex: none; }
+        .public-footer li { min-width: 0; display: flex; }
+        .public-footer li:only-child { grid-column: 1 / -1; }
         .public-footer li button, .public-footer li a {
-          min-height: 34px; padding: 6px 13px; border-radius: 999px;
-          background: var(--bg); color: var(--text); font-size: 13px; white-space: nowrap;
+          flex: 1; min-height: 36px; padding: 7px 10px; border-radius: 999px;
+          background: var(--bg); color: var(--text); font-size: 12.5px;
+          line-height: 1.2; text-align: center; justify-content: center;
         }
-        .public-footer .legal-line { padding-top: 9px; font-size: 11.5px; }
+        .public-footer .legal-line { padding-top: 10px; font-size: 11.5px; }
       }
       .partners-hero { margin-top: 16px; border-radius: 28px; padding: 24px; background: linear-gradient(135deg, #FFE873, var(--yellow)); color: var(--navy); }
       .partners-hero h1 { margin: 0; font-size: 28px; line-height: 1.15; }
@@ -3046,7 +3049,9 @@
 
       /* Faixa rolante tipo canal de notícias: cotações, manchetes de
          viagem e clima de destinos, discreta abaixo da barra superior.
-         Pausa ao tocar/passar o mouse; fechar/minimizar fica guardado. */
+         Gira sozinha em loop (animação CSS contínua, ver .tk-track);
+         pausa só segurando o dedo e retoma ao soltar.
+         Fechar/minimizar fica guardado. */
       .news-ticker {
         grid-column: 1 / -1; display: flex; align-items: center; gap: 8px;
         background: var(--navy); color: var(--cream);
@@ -3060,22 +3065,45 @@
         color: var(--yellow); display: inline-flex; align-items: center; gap: 6px;
       }
       .news-ticker .tk-label .live-dot { width: 8px; height: 8px; box-shadow: none; }
-      .tk-viewport { flex: 1; min-width: 0; overflow: hidden; }
-      /* Loop contínuo dirigido pelo script (velocidade de leitura
-         confortável, pausa ao tocar/segurar e retoma sozinho): a trilha
-         tem a largura real do conteúdo — sem isso ela ficava presa à
-         largura da faixa, pulava no fim do giro e escondia itens. Cada
-         grupo repetido é idêntico, então a emenda do loop não aparece. */
+      .tk-viewport {
+        flex: 1; min-width: 0; overflow: hidden;
+        /* Arrastar na vertical continua rolando a página; na horizontal
+           quem manda é a animação, não o dedo. */
+        touch-action: pan-y;
+        -webkit-user-select: none; user-select: none;
+        -webkit-touch-callout: none;
+      }
+      /* Loop contínuo em animação CSS pura (marquee): roda sozinha,
+         sem depender de JavaScript, hover, foco ou toque — e também
+         com o "Reduzir Movimento" do aparelho ligado, porque o giro
+         automático foi pedido explicitamente. A trilha guarda duas
+         metades idênticas (cotações + clima + manchetes repetidos até
+         cobrir a faixa), então deslizar -50% e recomeçar não mostra
+         emenda nem espaço vazio. A duração vem do script conforme a
+         largura real do conteúdo (ritmo de leitura confortável);
+         sem ela, o padrão abaixo já gira. */
       .tk-track {
         display: flex; align-items: center; width: max-content;
         white-space: nowrap; will-change: transform;
+        animation: tkMarquee var(--tk-duration, 60s) linear infinite;
+      }
+      @keyframes tkMarquee {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(-50%, 0, 0); }
+      }
+      /* Pausa só enquanto o dedo (ou o mouse) está segurando a faixa;
+         soltou, retoma de onde parou. */
+      .news-ticker.tk-held .tk-track,
+      .news-ticker:active .tk-track { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) {
+        /* Mesmo com reduzir movimento: a faixa continua girando. */
+        .tk-track { animation: tkMarquee var(--tk-duration, 60s) linear infinite; }
+        .news-ticker.tk-held .tk-track,
+        .news-ticker:active .tk-track { animation-play-state: paused; }
       }
       .tk-group {
         display: flex; align-items: center; gap: 34px; padding-right: 34px;
         flex: none;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .tk-viewport { overflow-x: auto; scrollbar-width: none; }
       }
       .tk-item {
         display: inline-flex; align-items: center; gap: 7px;
@@ -3103,6 +3131,59 @@
       }
       .ticker-reopen[hidden] { display: none; }
       .ticker-reopen .live-dot { width: 8px; height: 8px; box-shadow: none; }
+
+      /* ===== Correções de alinhamento (perfil, salas, ao vivo) =====
+         Nome do perfil numa linha só: avatar + nome/@ ocupam a linha
+         inteira e o Editar Perfil desce para baixo do @, sem espremer
+         o nome (antes quebrava "Marcelo Bordinhao" em 3 linhas). */
+      .profile-info .top {
+        display: grid; grid-template-columns: 48px minmax(0, 1fr);
+        align-items: center; column-gap: 12px; row-gap: 8px;
+      }
+      .profile-info .avatar-wrap { grid-column: 1; grid-row: 1; }
+      .profile-info .idrow > div:not(.avatar-wrap) {
+        grid-column: 2; grid-row: 1; min-width: 0;
+      }
+      .profile-info h1 {
+        font-size: clamp(18px, 5.4vw, 22px) !important; line-height: 1.15;
+        white-space: nowrap !important; overflow: visible !important;
+        overflow-wrap: normal; word-break: normal; hyphens: none;
+        text-align: left;
+      }
+      .profile-info .handle {
+        white-space: nowrap; overflow: visible; text-overflow: clip;
+        font-size: 13px; text-align: left;
+      }
+      .profile-info .edit-btn {
+        grid-column: 2; grid-row: 2; justify-self: start; margin: 0 !important;
+      }
+      /* Cartões de sala centralizados no padrão (título, tema, meta,
+         selos e botão no centro do cartão, celular e desktop). */
+      .now-room, .room-card { text-align: center; align-items: center; }
+      .now-room h3, .now-room .topic, .now-room .room-meta,
+      .room-card h3, .room-card .topic, .room-card .room-meta {
+        text-align: center; max-width: 100%;
+      }
+      .now-room .now-active-badge { align-self: center; }
+      .room-card .room-badges { justify-content: center; }
+      .now-room .card-actions, .room-card .card-actions {
+        justify-content: center; width: 100%;
+      }
+      /* "Acontecendo agora": ponto ao vivo colado ao título e o
+         conjunto centralizado também no desktop, igual ao celular. */
+      .now-head {
+        display: flex; flex-wrap: wrap; justify-content: center;
+        align-items: center; column-gap: 9px; row-gap: 6px;
+        text-align: center;
+      }
+      .now-head .live-dot { flex: none; }
+      .now-head h2 { flex: none; text-align: center; }
+      .now-head .now-sub {
+        flex: 1 1 100%; text-align: center;
+        max-width: none; margin-inline: auto;
+        padding-inline: max(0px, calc((100% - 560px) / 2));
+      }
+      .now-head .pill-btn { flex: none; margin-inline: auto; }
 
 </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"></head>
@@ -5420,25 +5501,51 @@
         } catch (e) { /* sem contagem confirmada, nenhum selo é exibido */ }
       }
 
-      /* foto enviada -> data URL reduzida (cabe no banco e aparece para a comunidade) */
-      function fileToDataURL(file, maxDim, cb) {
+      /* foto enviada -> data URL reduzida (cabe no banco e aparece para a comunidade).
+         Com orçamento de tamanho (budget, em caracteres do data URL):
+         foto de perfil/capa mora nos metadados da conta, e imagem
+         grande demais fazia a gravação falhar em silêncio — a foto
+         parecia salva, mas sumia na atualização seguinte. Encolhe
+         qualidade e dimensão até caber no orçamento. */
+      function encodeImgBudget(img, maxDim, budget) {
+        var dim = maxDim || 900, quality = 0.8, out = "";
+        for (var i = 0; i < 8; i++) {
+          var scale = Math.min(1, dim / Math.max(img.naturalWidth, img.naturalHeight));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          out = canvas.toDataURL("image/jpeg", quality);
+          if (!budget || out.length <= budget) return out;
+          if (quality > 0.45) quality -= 0.12;
+          else dim = Math.round(dim * 0.75);
+        }
+        return out;
+      }
+      function fileToDataURL(file, maxDim, cb, budget) {
         if (!file) return;
         if (["image/jpeg", "image/png", "image/webp"].indexOf(file.type) < 0) { toast("Escolha uma foto em JPG, PNG ou WebP."); return; }
         if (file.size > 8000000) { toast("A foto é muito grande (máximo de 8 MB)."); return; }
         var url = URL.createObjectURL(file);
         var img = new Image();
         img.onload = function () {
-          try {
-            var scale = Math.min(1, (maxDim || 900) / Math.max(img.naturalWidth, img.naturalHeight));
-            var canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            cb(canvas.toDataURL("image/jpeg", 0.72));
-          } catch (e) { cb(url); }
+          try { cb(encodeImgBudget(img, maxDim, budget)); }
+          catch (e) { cb(url); }
         };
         img.onerror = function () { toast("Não consegui ler essa foto. Tente outra."); };
         img.src = url;
+      }
+      /* Reencolhe um data URL já guardado (recuperação de foto antiga
+         grande demais) para caber no orçamento da conta. */
+      function shrinkDataURL(dataUrl, maxDim, budget, cb) {
+        if (!dataUrl || dataUrl.length <= budget) { cb(dataUrl); return; }
+        var img = new Image();
+        img.onload = function () {
+          try { cb(encodeImgBudget(img, maxDim, budget)); }
+          catch (e) { cb(dataUrl); }
+        };
+        img.onerror = function () { cb(dataUrl); };
+        img.src = dataUrl;
       }
       function linkify(text) {
         return esc(text).replace(/(https?:\/\/[^\s<>"']+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
@@ -5496,7 +5603,10 @@
          - ao abrir/login, os metadados são relidos frescos da conta. */
       var metaCache = {}, metaDirty = {}, metaPending = {};
       var metaSaveTimer = null, metaSaving = false, metaSaveWarned = false;
+      var metaSaveWaiters = []; /* quem espera a confirmação do servidor */
+      var PHOTO_META_KEYS = ["profile_avatar", "profile_cover"];
       function metaStoreKey(userId) { return "hi-nukito-meta-" + userId; }
+      function photoStoreKey(userId) { return "hi-nukito-photo-" + userId; }
       function persistMetaCache() {
         if (!currentUser) return;
         try {
@@ -5504,24 +5614,53 @@
             meta: metaCache, dirty: metaDirty, pending: metaPending
           }));
         } catch (e) { /* cache é apoio; a conta continua sendo a fonte */ }
+        /* Foto/capa também numa chave própria e pequena: se o cache
+           geral estourar a cota do aparelho, a foto não se perde. */
+        try {
+          localStorage.setItem(photoStoreKey(currentUser.id), JSON.stringify({
+            avatar: metaCache.profile_avatar || null,
+            cover: metaCache.profile_cover || null,
+            coverKey: metaCache.profile_cover_key || null,
+            avatarRemoved: metaCache.profile_avatar_removed || null,
+            coverRemoved: metaCache.profile_cover_removed || null
+          }));
+        } catch (e) { /* idem */ }
       }
       function loadMetaCache(userId) {
         metaCache = {}; metaDirty = {}; metaPending = {};
         try {
           var raw = localStorage.getItem(metaStoreKey(userId));
-          if (!raw) return;
-          var saved = JSON.parse(raw);
-          if (saved && typeof saved === "object") {
-            metaCache = saved.meta || {};
-            metaDirty = saved.dirty || {};
-            metaPending = saved.pending || {};
+          if (raw) {
+            var saved = JSON.parse(raw);
+            if (saved && typeof saved === "object") {
+              metaCache = saved.meta || {};
+              metaDirty = saved.dirty || {};
+              metaPending = saved.pending || {};
+            }
           }
         } catch (e) { /* sem cache: vale o que vier da conta */ }
+        try {
+          var praw = localStorage.getItem(photoStoreKey(userId));
+          if (praw) {
+            var ph = JSON.parse(praw);
+            if (ph && typeof ph === "object") {
+              if (!metaCache.profile_avatar && ph.avatar) metaCache.profile_avatar = ph.avatar;
+              if (!metaCache.profile_cover && ph.cover) metaCache.profile_cover = ph.cover;
+              if (!metaCache.profile_cover_key && ph.coverKey) metaCache.profile_cover_key = ph.coverKey;
+              if (!metaCache.profile_avatar_removed && ph.avatarRemoved) metaCache.profile_avatar_removed = ph.avatarRemoved;
+              if (!metaCache.profile_cover_removed && ph.coverRemoved) metaCache.profile_cover_removed = ph.coverRemoved;
+            }
+          }
+        } catch (e) { /* idem */ }
       }
       function mergeUserMeta(user) {
         var incoming = (user && user.user_metadata) || {};
         Object.keys(incoming).forEach(function (k) {
           if (!metaDirty[k]) metaCache[k] = incoming[k];
+          /* Servidor já ecoa o mesmo valor: a proteção "dirty" cumpriu
+             o papel. Sem limpar, um cache velho (ex.: foto nula)
+             sobrescrevia a conta para sempre. */
+          else if (incoming[k] === metaCache[k]) delete metaDirty[k];
         });
         Object.keys(metaDirty).forEach(function (k) {
           if (k in metaCache) incoming[k] = metaCache[k];
@@ -5538,6 +5677,23 @@
           if (!metaDirty[k]) metaCache[k] = meta[k];
         });
         return Object.assign({}, metaCache);
+      }
+      /* Orçamentos (caracteres do data URL) para a foto caber nos
+         metadados da conta sem quebrar a gravação nem o login. */
+      var AVATAR_BUDGET = 60000, COVER_BUDGET = 200000;
+      /* Foto guardada em qualquer lugar vence vazio em outro; só a
+         remoção explícita do dono apaga. Capa: destino escolhido
+         (profile_cover_key) também é escolha explícita. */
+      function pickSavedPhoto(meta, row, kind) {
+        meta = meta || {}; row = row || {};
+        if (kind === "avatar") {
+          if (meta.profile_avatar_removed && !meta.profile_avatar) return null;
+          return meta.profile_avatar || row.avatar_url || row.avatar ||
+            meta.avatar_url || meta.avatar || meta.picture || meta.photo_url || null;
+        }
+        if ((meta.profile_cover_removed || meta.profile_cover_key) && !meta.profile_cover) return null;
+        return meta.profile_cover || row.cover_url || row.cover ||
+          meta.cover_url || meta.cover || null;
       }
       function saveMeta(patch) {
         if (!currentUser || !patch) return;
@@ -5556,30 +5712,61 @@
         clearTimeout(metaSaveTimer);
         metaSaveTimer = setTimeout(flushMetaSave, 250);
       }
+      /* Espera a fila de gravação esvaziar (true) ou falhar (false) —
+         para só dizer "salvo na conta" depois da confirmação real. */
+      function waitMetaSaved() {
+        return new Promise(function (resolve) {
+          if (!Object.keys(metaPending).length && !metaSaving) { resolve(true); return; }
+          metaSaveWaiters.push(resolve);
+          scheduleMetaSave();
+        });
+      }
+      function settleMetaWaiters(ok) {
+        var waiters = metaSaveWaiters; metaSaveWaiters = [];
+        waiters.forEach(function (r) { r(ok); });
+      }
       async function flushMetaSave() {
         if (metaSaving || !sb || !currentUser) return;
-        if (!Object.keys(metaPending).length) return;
+        if (!Object.keys(metaPending).length) { settleMetaWaiters(true); return; }
         metaSaving = true;
         var patch = metaPending;
         metaPending = {};
         persistMetaCache();
-        try {
-          var res = await sb.auth.updateUser({ data: patch });
-          if (res.error) throw res.error;
-          if (res.data && res.data.user) mergeUserMeta(res.data.user);
-          metaSaving = false;
-          persistMetaCache();
-          scheduleMetaSave();
-        } catch (e) {
-          Object.keys(patch).forEach(function (k) {
-            if (!(k in metaPending)) metaPending[k] = patch[k];
+        /* Foto/capa vão em pedido próprio: se a imagem falhar, ela não
+           envenena a fila e as outras escolhas continuam salvando
+           (era o que fazia seguir comunidade etc. se perder junto). */
+        var groups = [{}, {}];
+        Object.keys(patch).forEach(function (k) {
+          groups[PHOTO_META_KEYS.indexOf(k) >= 0 ? 1 : 0][k] = patch[k];
+        });
+        var failed = {};
+        for (var g = 0; g < groups.length; g++) {
+          if (!Object.keys(groups[g]).length) continue;
+          try {
+            var res = await sb.auth.updateUser({ data: groups[g] });
+            if (res.error) throw res.error;
+            if (res.data && res.data.user) mergeUserMeta(res.data.user);
+          } catch (e) {
+            Object.keys(groups[g]).forEach(function (k) { failed[k] = groups[g][k]; });
+          }
+        }
+        metaSaving = false;
+        if (Object.keys(failed).length) {
+          Object.keys(failed).forEach(function (k) {
+            if (!(k in metaPending)) metaPending[k] = failed[k];
           });
           persistMetaCache();
+          settleMetaWaiters(false);
           if (!metaSaveWarned) {
             metaSaveWarned = true;
             toast("Não consegui salvar agora. Vou tentar de novo — suas escolhas não se perdem.");
           }
-          setTimeout(function () { metaSaving = false; scheduleMetaSave(); }, 4000);
+          setTimeout(scheduleMetaSave, 4000);
+        } else {
+          metaSaveWarned = false;
+          persistMetaCache();
+          settleMetaWaiters(true);
+          scheduleMetaSave();
         }
       }
       window.addEventListener("online", scheduleMetaSave);
@@ -5903,18 +6090,43 @@
         var pfBio = $("#pfBio"); if (pfBio) pfBio.value = profile.bio;
         var pfEmail = $("#pfAccountEmail"); if (pfEmail) pfEmail.value = profile.email || "";
         /* Foto de perfil, capa e estilo moram na conta (metadados) e
-           são relidos aqui. Recupera também de onde versões anteriores
-           possam ter gravado (profiles.avatar_url/cover_url ou chaves
-           antigas dos metadados). Vazio nunca apaga foto existente:
-           só a remoção explícita do dono grava null. */
+           são relidos aqui em toda abertura/login. Recupera de onde
+           qualquer versão possa ter gravado (metadados, cache do
+           aparelho, profiles.avatar_url/cover_url ou chaves antigas):
+           foto existente em qualquer lugar vence vazio em outro —
+           nunca volta para iniciais/padrão se já houve foto. Só a
+           remoção explícita do dono (profile_*_removed) apaga. E se a
+           foto recuperada ainda não está nos metadados da conta, ela
+           é regravada na hora (autocura), já encolhida para caber. */
         var savedMeta = effectiveMeta(meta);
-        var savedAvatar = ("profile_avatar" in savedMeta) ? savedMeta.profile_avatar
-          : (row.avatar_url || row.avatar || meta.avatar_url || meta.avatar || meta.picture || meta.photo_url || null);
+        var savedAvatar = pickSavedPhoto(savedMeta, row, "avatar");
         if (savedAvatar) profile.avatarImg = savedAvatar;
-        var savedCover = ("profile_cover" in savedMeta) ? savedMeta.profile_cover
-          : (row.cover_url || row.cover || meta.cover_url || meta.cover || null);
+        else if (savedMeta.profile_avatar_removed) profile.avatarImg = null;
+        var savedCover = pickSavedPhoto(savedMeta, row, "cover");
         if (savedCover) profile.coverImg = savedCover;
+        else if (savedMeta.profile_cover_removed || savedMeta.profile_cover_key) profile.coverImg = null;
         if (!profile.coverImg && savedMeta.profile_cover_key) profile.coverKey = savedMeta.profile_cover_key;
+        if (currentUser && savedAvatar && meta.profile_avatar !== savedAvatar &&
+            !savedMeta.profile_avatar_removed) {
+          shrinkDataURL(savedAvatar, 384, AVATAR_BUDGET, function (small) {
+            if (small && profile.avatarImg === savedAvatar) {
+              profile.avatarImg = small;
+              saveMeta({ profile_avatar: small });
+              if (typeof syncAvatars === "function") syncAvatars();
+            }
+          });
+        }
+        if (currentUser && savedCover && meta.profile_cover !== savedCover &&
+            !savedMeta.profile_cover_removed) {
+          shrinkDataURL(savedCover, 1024, COVER_BUDGET, function (small) {
+            if (small && profile.coverImg === savedCover) {
+              profile.coverImg = small;
+              saveMeta({ profile_cover: small, profile_cover_key: null });
+              var ce = $("#profileCover");
+              if (ce) { ce.src = small; ce.alt = "Sua foto de capa do perfil"; }
+            }
+          });
+        }
         if (savedMeta.profile_accent) profile.accent = savedMeta.profile_accent;
         if (savedMeta.profile_frame) profile.frame = savedMeta.profile_frame;
         if (savedMeta.profile_initial_color) profile.initialColor = savedMeta.profile_initial_color;
@@ -5966,6 +6178,7 @@
         if (currentUser && currentUser.id === user.id && currentProfile) {
           mergeUserMeta(user);
           scheduleMetaSave();
+          applyProfileToUI(); /* foto/capa relidas também aqui */
           closeAuth(); syncAuthUI();
           if (welcomeMsg) toast(fillWelcome(welcomeMsg));
           return;
@@ -6073,6 +6286,19 @@
               currentUser && currentUser.id === session.user.id) {
             mergeUserMeta(session.user);
             scheduleMetaSave();
+            /* Foto/capa acompanham a conta sem recarregar (sem mexer
+               no resto da tela nem no editor aberto). */
+            if (currentProfile && typeof profile !== "undefined" && profile) {
+              var mNow = effectiveMeta(session.user.user_metadata || {});
+              var avNow = pickSavedPhoto(mNow, currentProfile, "avatar");
+              if (avNow && avNow !== profile.avatarImg) { profile.avatarImg = avNow; syncAvatars(); }
+              var cvNow = pickSavedPhoto(mNow, currentProfile, "cover");
+              if (cvNow && cvNow !== profile.coverImg) {
+                profile.coverImg = cvNow;
+                var ceNow = $("#profileCover");
+                if (ceNow) { ceNow.src = cvNow; ceNow.alt = "Sua foto de capa do perfil"; }
+              }
+            }
           } else if (session && session.user) {
             applySession(session.user, event === "INITIAL_SESSION" ? "Bem-vindo(a) de volta, {name}!" : null);
           } else if (event === "SIGNED_OUT") {
@@ -12186,15 +12412,40 @@
          Antes a foto era só um blob em memória e sumia ao reabrir. */
       function persistAvatar() {
         if (!currentUser) return;
-        saveMeta({ profile_avatar: profile.avatarImg || null });
+        saveMeta({
+          profile_avatar: profile.avatarImg || null,
+          profile_avatar_removed: profile.avatarImg ? null : Date.now()
+        });
         if (sb) sb.from("profiles").update({ avatar_url: profile.avatarImg || null })
           .eq("id", currentUser.id).then(function () {}, function () {});
       }
       function persistCover() {
         if (!currentUser) return;
-        saveMeta({ profile_cover: profile.coverImg || null, profile_cover_key: profile.coverKey || null });
+        saveMeta({
+          profile_cover: profile.coverImg || null,
+          profile_cover_key: profile.coverKey || null,
+          profile_cover_removed: profile.coverImg ? null : Date.now()
+        });
         if (sb) sb.from("profiles").update({ cover_url: profile.coverImg || null })
           .eq("id", currentUser.id).then(function () {}, function () {});
+      }
+      /* Confirma no servidor antes de dizer que salvou: relê a conta
+         e confere se a foto está lá. Se não estiver, a foto fica no
+         aparelho e a fila continua tentando — sem fingir sucesso. */
+      async function confirmPhotoSaved(kind, okMsg) {
+        var saved = await waitMetaSaved();
+        if (saved && sb && currentUser) {
+          try {
+            var fresh = await sb.auth.getUser();
+            var m = (fresh && fresh.data && fresh.data.user && fresh.data.user.user_metadata) || {};
+            var want = kind === "avatar" ? profile.avatarImg : profile.coverImg;
+            saved = want ? m["profile_" + kind] === want : !m["profile_" + kind];
+            if (fresh && fresh.data && fresh.data.user) mergeUserMeta(fresh.data.user);
+          } catch (e) { /* mantém o resultado da gravação */ }
+        }
+        toast(saved ? okMsg
+          : "Foto guardada neste aparelho — tentando salvar na sua conta. Não feche ainda.");
+        return saved;
       }
       function persistProfileStyle() {
         if (!currentUser) return;
@@ -12204,13 +12455,14 @@
       function handleAvatarFile(file) {
         if (!file) return;
         if (!requireLogin("salvar sua foto de perfil")) return;
-        fileToDataURL(file, 512, function (dataUrl) {
+        fileToDataURL(file, 384, function (dataUrl) {
           if (!/^data:image\//.test(dataUrl)) { toast("Não consegui ler essa foto. Tente outra."); return; }
           profile.avatarImg = dataUrl;
           syncAvatars(); applyAccent();
           persistAvatar();
-          toast("Foto de perfil salva na sua conta!");
-        });
+          toast("Salvando sua foto de perfil na conta…");
+          confirmPhotoSaved("avatar", "Foto de perfil salva na sua conta!");
+        }, AVATAR_BUDGET);
       }
       $("#btnAvatarCam").addEventListener("click", function () { $("#avatarFile").click(); });
       $("#btnEditorAvatar").addEventListener("click", function () { $("#avatarFile").click(); });
@@ -12224,14 +12476,15 @@
         var f = this.files && this.files[0]; this.value = "";
         if (!f) return;
         if (!requireLogin("salvar sua foto de capa")) return;
-        fileToDataURL(f, 1200, function (dataUrl) {
+        fileToDataURL(f, 1024, function (dataUrl) {
           if (!/^data:image\//.test(dataUrl)) { toast("Não consegui ler essa foto. Tente outra."); return; }
           profile.coverImg = dataUrl;
           var cover = $("#profileCover"); cover.src = profile.coverImg; cover.alt = "Sua foto de capa do perfil";
           applyAccent();
           persistCover();
-          toast("Foto de capa salva na sua conta!");
-        });
+          toast("Salvando sua foto de capa na conta…");
+          confirmPhotoSaved("cover", "Foto de capa salva na sua conta!");
+        }, COVER_BUDGET);
       });
       $$("#frameOpts button").forEach(function (b) {
         b.addEventListener("click", function () { profile.frame = b.getAttribute("data-frame"); applyAccent(); syncAvatars(); persistProfileStyle(); });
@@ -14548,13 +14801,15 @@
       var tickerState = "open"; /* open | min | closed */
       var tickerQuotes = null, tickerQuotesAt = "", tickerQuotesStale = false;
       var tickerNews = [], tickerWeather = [], tickerLangLoaded = "";
-      /* Loop da faixa: passa sozinho, devagar o bastante para ler sem
-         rolar com o dedo; tocar/segurar (ou passar o mouse) pausa e
-         soltar retoma de onde parou. */
-      var TICKER_SPEED = 38; /* px por segundo — ritmo de leitura */
-      var tickerOffset = 0, tickerGroupW = 0, tickerLastHtml = "";
-      var tickerHold = false, tickerHover = false, tickerFocus = false;
-      var tickerResumeAt = 0, tickerLastTs = 0;
+      /* O giro é animação CSS contínua (tkMarquee): passa sozinho, em
+         loop sem emenda, independente de script/hover/foco/toque e do
+         "reduzir movimento" do aparelho. O script só monta o conteúdo
+         (duas metades idênticas) e acerta a duração pela largura real,
+         num ritmo de leitura confortável. Segurar o dedo pausa;
+         soltar retoma. */
+      var TICKER_SPEED = 40; /* px por segundo — ritmo de leitura */
+      var tickerGroupW = 0, tickerLastHtml = "";
+      var tickerHoldTimer = null;
       function tickerTexts() {
         var lang = window.HN_LANG || "pt";
         if (lang === "en") return { live: "Live", reopen: "Quotes & news", quoteAt: "quote at",
@@ -14616,55 +14871,51 @@
         reopen.hidden = true;
         bar.hidden = false;
         var html = items.join("");
-        /* Só reconstrói quando o conteúdo muda: cotações/clima/manchetes
-           chegam em tempos diferentes e reconstruir a cada chegada
-           reiniciava o giro do começo. A posição atual é preservada. */
-        if (html !== tickerLastHtml) {
+        /* Só reconstrói quando o conteúdo muda (cotações/clima/manchetes
+           chegam em tempos diferentes); reconstruir reinicia o giro do
+           começo, então nada de remontar à toa. */
+        var track = $("#tkTrack");
+        if (html !== tickerLastHtml || !track || !track.firstElementChild) {
           tickerLastHtml = html;
           buildTickerTrack(html);
-        } else {
-          measureTicker();
         }
       }
       function buildTickerTrack(html) {
         var track = $("#tkTrack"), viewport = $("#tkViewport");
         if (!track || !viewport) return;
-        track.innerHTML = '<div class="tk-group">' + html + "</div>";
+        var group = '<div class="tk-group">' + html + "</div>";
+        track.innerHTML = group;
         measureTicker();
-        if (!tickerGroupW) return;
-        /* Repete o grupo até cobrir a faixa inteira + um grupo de folga,
-           para a emenda do loop nunca mostrar espaço vazio. */
-        var repeats = Math.max(2, Math.ceil(viewport.clientWidth / tickerGroupW) + 1);
-        var out = '<div class="tk-group">' + html + "</div>";
-        for (var i = 1; i < repeats; i++) {
-          out += '<div class="tk-group" aria-hidden="true">' + html + "</div>";
+        /* Uma metade repete o grupo até cobrir a faixa inteira; a
+           trilha é essa metade duas vezes. Assim o deslize de -50% da
+           animação cai exatamente no começo da cópia: loop sem emenda
+           e sem espaço vazio, em qualquer largura de tela. */
+        var repeats = tickerGroupW
+          ? Math.max(1, Math.ceil(viewport.clientWidth / tickerGroupW)) : 1;
+        var half = "", halfHidden = "";
+        for (var i = 0; i < repeats; i++) {
+          half += group;
+          halfHidden += '<div class="tk-group" aria-hidden="true">' + html + "</div>";
         }
-        track.innerHTML = out;
+        track.innerHTML = half + halfHidden;
         /* Cópias fora da navegação por teclado/leitor de tela. */
         track.querySelectorAll('[aria-hidden="true"] a').forEach(function (a) {
           a.setAttribute("tabindex", "-1");
         });
         measureTicker();
-        tickerOffset = tickerGroupW ? tickerOffset % tickerGroupW : 0;
-        track.style.transform = "translateX(" + (-tickerOffset) + "px)";
+        var halfW = tickerGroupW * repeats;
+        var seconds = halfW ? Math.max(12, halfW / TICKER_SPEED) : 60;
+        track.style.setProperty("--tk-duration", seconds.toFixed(1) + "s");
+        /* Reinicia a animação do começo com a duração nova (trocar a
+           duração no meio do giro faria a faixa pular de posição). */
+        track.style.animation = "none";
+        void track.offsetWidth;
+        track.style.animation = "";
       }
       function measureTicker() {
         var track = $("#tkTrack");
         var group = track && track.firstElementChild;
         tickerGroupW = group ? group.offsetWidth : 0;
-      }
-      function tickerLoop(ts) {
-        requestAnimationFrame(tickerLoop);
-        var bar = $("#newsTicker"), track = $("#tkTrack");
-        var dt = tickerLastTs ? Math.min(ts - tickerLastTs, 100) : 0;
-        tickerLastTs = ts;
-        if (!bar || !track || bar.hidden || !dt) return;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (tickerHold || tickerHover || tickerFocus || Date.now() < tickerResumeAt) return;
-        if (!tickerGroupW) measureTicker();
-        if (!tickerGroupW) return;
-        tickerOffset = (tickerOffset + TICKER_SPEED * dt / 1000) % tickerGroupW;
-        track.style.transform = "translateX(" + (-tickerOffset) + "px)";
       }
       function setTickerState(state, save) {
         tickerState = state;
@@ -14703,45 +14954,141 @@
         } catch (e) { tickerWeather = []; }
         renderTicker();
       }
+      /* Manchetes reais de viagem, em cascata com timeout por fonte
+         (testado ao vivo em 18/dez/2026: GDELT respondeu vazio e o
+         rss2json em 429 — por isso só cotações/clima apareciam; o
+         RSS do Google Notícias via allorigins respondeu com CORS).
+         Ordem: site de viagem com API pública e CORS (Passageiro de
+         Primeira/One Mile at a Time, testados) -> Google Notícias
+         via allorigins -> GDELT -> rss2json -> allorigins/raw.
+         Manchete com fonte e
+         clicável; se tudo falhar, mantém as últimas boas e tenta de
+         novo em 1 minuto. */
+      var tickerNewsRetry = null;
+      function fetchWithTimeout(url, ms) {
+        return new Promise(function (resolve, reject) {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = setTimeout(function () {
+            if (ctrl) ctrl.abort();
+            reject(new Error("timeout"));
+          }, ms || 9000);
+          fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (res) {
+            clearTimeout(timer);
+            if (!res.ok) throw new Error("http " + res.status);
+            resolve(res);
+          }).catch(function (e) { clearTimeout(timer); reject(e); });
+        });
+      }
+      function parseNewsRss(xml) {
+        var items = [];
+        try {
+          var doc = new DOMParser().parseFromString(xml, "text/xml");
+          var nodes = doc.querySelectorAll("item");
+          for (var i = 0; i < nodes.length && items.length < 8; i++) {
+            var title = (nodes[i].querySelector("title") || {}).textContent || "";
+            var link = (nodes[i].querySelector("link") || {}).textContent || "";
+            var srcEl = nodes[i].querySelector("source");
+            var source = srcEl ? (srcEl.textContent || "") : "";
+            title = title.trim(); link = link.trim();
+            if (source && title.slice(-(source.length + 3)) === " - " + source) {
+              title = title.slice(0, -(source.length + 3)).trim();
+            }
+            if (title && /^https?:\/\//.test(link)) {
+              items.push({ title: title, url: link, source: source.trim() });
+            }
+          }
+        } catch (e) { /* XML inválido: próxima fonte */ }
+        return items;
+      }
       async function loadTickerNews() {
         var lang = window.HN_LANG || "pt";
         tickerLangLoaded = lang;
-        var queries = {
-          pt: "(viagem OR turismo) sourcelang:portuguese",
-          en: "(travel OR tourism) sourcelang:english",
-          es: "(viaje OR turismo) sourcelang:spanish"
-        };
-        var items = [];
-        try {
-          var url = "https://api.gdeltproject.org/api/v2/doc/doc?query=" +
-            encodeURIComponent(queries[lang] || queries.pt) +
-            "&mode=ArtList&format=json&maxrecords=8&sort=DateDesc&timespan=3d";
-          var res = await fetch(url);
-          var data = await res.json();
-          (data.articles || []).forEach(function (a) {
-            if (a.title && a.url) items.push({ title: a.title, url: a.url, source: a.domain || "" });
-          });
-        } catch (e) { items = []; }
-        if (!items.length) {
-          try {
-            var rss = {
-              pt: "https://news.google.com/rss/search?q=viagem+turismo&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-              en: "https://news.google.com/rss/search?q=travel+tourism&hl=en-US&gl=US&ceid=US:en",
-              es: "https://news.google.com/rss/search?q=viaje+turismo&hl=es-419&gl=MX&ceid=MX:es-419"
-            };
-            var r2 = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" +
-              encodeURIComponent(rss[lang] || rss.pt));
-            var d2 = await r2.json();
-            ((d2 && d2.items) || []).slice(0, 8).forEach(function (it) {
+        var rss = {
+          pt: "https://news.google.com/rss/search?q=viagem+turismo&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+          en: "https://news.google.com/rss/search?q=travel+tourism&hl=en-US&gl=US&ceid=US:en",
+          es: "https://news.google.com/rss/search?q=viaje+turismo&hl=es-419&gl=MX&ceid=MX:es-419"
+        }[lang] || "https://news.google.com/rss/search?q=viagem+turismo&hl=pt-BR&gl=BR&ceid=BR:pt-419";
+        var gdeltQ = { pt: "viagem turismo", en: "travel tourism", es: "viaje turismo" }[lang] || "viagem turismo";
+        /* Sites de viagem com API pública e CORS (testados ao vivo):
+           a fonte mais firme entra primeiro. */
+        var wpSites = {
+          pt: [
+            { url: "https://passageirodeprimeira.com/wp-json/wp/v2/posts?per_page=8&_fields=title,link,date", source: "Passageiro de Primeira" },
+            { url: "https://www.viajenaviagem.com/wp-json/wp/v2/posts?per_page=8&_fields=title,link,date", source: "Viaje na Viagem" }
+          ],
+          en: [
+            { url: "https://onemileatatime.com/wp-json/wp/v2/posts?per_page=8&_fields=title,link,date", source: "One Mile at a Time" }
+          ],
+          es: []
+        }[lang] || [];
+        function wpSource(site) {
+          return async function () {
+            var res = await fetchWithTimeout(site.url, 9000);
+            var data = await res.json();
+            var out = [], ta = document.createElement("textarea");
+            (Array.isArray(data) ? data : []).forEach(function (p) {
+              var t = p && p.title && p.title.rendered;
+              if (!t || !p.link) return;
+              ta.innerHTML = t;
+              out.push({ title: ta.value.trim(), url: p.link, source: site.source });
+            });
+            return out;
+          };
+        }
+        var sources = wpSites.map(wpSource).concat([
+          async function () {
+            var res = await fetchWithTimeout(
+              "https://api.allorigins.win/get?url=" + encodeURIComponent(rss), 12000);
+            var data = await res.json();
+            return parseNewsRss((data && data.contents) || "");
+          },
+          async function () {
+            var res = await fetchWithTimeout(
+              "https://api.gdeltproject.org/api/v2/doc/doc?query=" +
+              encodeURIComponent(gdeltQ) +
+              "&mode=ArtList&format=json&maxrecords=8&sort=DateDesc&timespan=3d", 9000);
+            var data = await res.json();
+            var out = [];
+            ((data && data.articles) || []).forEach(function (a) {
+              if (a.title && a.url) out.push({ title: a.title, url: a.url, source: a.domain || "" });
+            });
+            return out;
+          },
+          async function () {
+            var res = await fetchWithTimeout(
+              "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss), 9000);
+            var data = await res.json();
+            var out = [];
+            ((data && data.items) || []).forEach(function (it) {
               if (it.title && it.link) {
                 var src = "";
-                try { src = new URL(it.link).hostname.replace(/^www\./, ""); } catch (e2) { /* sem fonte */ }
-                items.push({ title: it.title, url: it.link, source: src });
+                try { src = new URL(it.link).hostname.replace(/^www\./, ""); } catch (e) { /* sem fonte */ }
+                out.push({ title: it.title, url: it.link, source: src });
               }
             });
-          } catch (e) { items = []; }
+            return out;
+          },
+          async function () {
+            var res = await fetchWithTimeout(
+              "https://api.allorigins.win/raw?url=" + encodeURIComponent(rss), 12000);
+            return parseNewsRss(await res.text());
+          }
+        ]);
+        var items = [];
+        for (var s = 0; s < sources.length && !items.length; s++) {
+          try { items = await sources[s](); } catch (e) { items = []; }
         }
-        tickerNews = items.slice(0, 8);
+        if (items.length) {
+          var seen = {};
+          tickerNews = items.filter(function (n) {
+            if (seen[n.title]) return false;
+            seen[n.title] = true; return true;
+          }).slice(0, 8);
+        } else if (!tickerNews.length && !tickerNewsRetry) {
+          tickerNewsRetry = setTimeout(function () {
+            tickerNewsRetry = null; loadTickerNews();
+          }, 60000);
+        }
         renderTicker();
       }
       function initTicker() {
@@ -14750,45 +15097,39 @@
         $("#tkMin").addEventListener("click", function () { setTickerState("min", true); });
         $("#tkClose").addEventListener("click", function () { setTickerState("closed", true); });
         $("#tickerReopen").addEventListener("click", function () { setTickerState("open", true); });
-        /* Pausa ao tocar/segurar e retoma ao soltar (com uma respirada
-           curta para terminar de ler); os itens continuam clicáveis —
-           como a faixa para sob o dedo, o toque acerta o item. */
-        bar.addEventListener("pointerdown", function () { tickerHold = true; });
+        /* Pausa só segurando o dedo (ou o mouse) na faixa; soltou,
+           retoma de onde parou. Hover e foco NÃO pausam — no iPhone o
+           hover grudava e a faixa nunca mais andava. A pausa também
+           expira sozinha e é limpa ao voltar para a aba/app, para
+           nenhum toque preso congelar o giro. */
+        function tickerHoldEnd() {
+          bar.classList.remove("tk-held");
+          if (tickerHoldTimer) { clearTimeout(tickerHoldTimer); tickerHoldTimer = null; }
+        }
+        bar.addEventListener("pointerdown", function () {
+          bar.classList.add("tk-held");
+          if (tickerHoldTimer) clearTimeout(tickerHoldTimer);
+          tickerHoldTimer = setTimeout(tickerHoldEnd, 8000);
+        });
         ["pointerup", "pointercancel"].forEach(function (ev) {
-          window.addEventListener(ev, function () {
-            if (!tickerHold) return;
-            tickerHold = false;
-            tickerResumeAt = Date.now() + 900;
-          }, { passive: true });
+          window.addEventListener(ev, tickerHoldEnd, { passive: true });
         });
-        /* Mouse por cima também pausa (só onde há mouse de verdade —
-           no toque o "hover" grudava e a faixa nunca retomava). */
-        bar.addEventListener("mouseenter", function () {
-          if (window.matchMedia("(hover: hover)").matches) tickerHover = true;
+        ["blur", "pageshow"].forEach(function (ev) {
+          window.addEventListener(ev, tickerHoldEnd);
         });
-        bar.addEventListener("mouseleave", function () { tickerHover = false; });
-        /* Teclado: pausa enquanto o foco está na faixa. Ao clicar num
-           item, tira o foco para o giro retomar quando voltar à aba. */
-        bar.addEventListener("focusin", function () { tickerFocus = true; });
-        bar.addEventListener("focusout", function (e) {
-          if (!bar.contains(e.relatedTarget)) tickerFocus = false;
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") tickerHoldEnd();
         });
-        bar.addEventListener("click", function (e) {
-          var link = e.target.closest ? e.target.closest("a.tk-item") : null;
-          if (link) setTimeout(function () { link.blur(); }, 0);
-        });
-        /* Tela girada/redimensionada: remede o grupo e completa as
-           cópias se a faixa ficou mais larga que a trilha. */
+        /* Tela girada/redimensionada: se a faixa ficou mais larga que
+           uma metade da trilha, remonta com repetições a mais para a
+           emenda continuar invisível. */
         window.addEventListener("resize", function () {
           if (bar.hidden || !tickerLastHtml) return;
           var viewport = $("#tkViewport"), track = $("#tkTrack");
-          measureTicker();
-          if (viewport && track && tickerGroupW &&
-              track.scrollWidth < viewport.clientWidth + tickerGroupW) {
+          if (viewport && track && track.scrollWidth / 2 < viewport.clientWidth) {
             buildTickerTrack(tickerLastHtml);
           }
         });
-        requestAnimationFrame(tickerLoop);
         loadTickerQuotes();
         loadTickerWeather();
         loadTickerNews();
