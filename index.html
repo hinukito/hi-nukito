@@ -5806,9 +5806,62 @@
       /* ---------------- Supabase: contas e dados reais ---------------- */
       var SUPABASE_URL = "https://ostrtxoeztvljggfvkjh.supabase.co";
       var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zdHJ0eG9lenR2bGpnZ2Z2a2poIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMzQ0NTUsImV4cCI6MjExMjkxMDQ1NX0.4t0E4HrXyHUldQFqGj0hsKigUfVQgTdYqR07d9rj1mA";
+      /* Sessão resiliente na prévia/webview (18/dez/2026): dentro do
+         iframe da prévia o localStorage pode estar bloqueado, cheio
+         (fotos em cache) ou descartado — o login entrava na tela
+         (currentUser em memória), mas o token não ficava gravado e
+         toda gravação saía sem Bearer válido: HTTP 401
+         "no_authorization · This endpoint requires a valid Bearer
+         token", mesmo depois de logout e login de novo. Este
+         armazenamento guarda a sessão em memória primeiro e espelha
+         no localStorage quando ele aceita (conferindo a leitura de
+         volta); se o espelho falhar, a memória desta visita manda e
+         o token novo do login é sempre o que getSession devolve. */
+      var hnAuthMemory = {};
+      var hnAuthPersistOk = {};
+      var hnAuthStorage = {
+        getItem: function (key) {
+          if (hnAuthPersistOk[key] === false && hnAuthMemory[key] != null) {
+            return hnAuthMemory[key];
+          }
+          try {
+            var v = window.localStorage.getItem(key);
+            if (v != null) { hnAuthMemory[key] = v; return v; }
+          } catch (e) { /* localStorage bloqueado: vale a memória */ }
+          return hnAuthMemory[key] != null ? hnAuthMemory[key] : null;
+        },
+        setItem: function (key, value) {
+          hnAuthMemory[key] = value;
+          try {
+            window.localStorage.setItem(key, value);
+            hnAuthPersistOk[key] = window.localStorage.getItem(key) === value;
+          } catch (e) { hnAuthPersistOk[key] = false; }
+        },
+        removeItem: function (key) {
+          delete hnAuthMemory[key];
+          delete hnAuthPersistOk[key];
+          try { window.localStorage.removeItem(key); } catch (e) { /* já saiu da memória */ }
+        }
+      };
+      var HN_AUTH_STORAGE_KEY = "sb-ostrtxoeztvljggfvkjh-auth-token";
+      /* Última sessão conhecida nesta visita (login/renovação), para
+         reaplicar os tokens se o armazenamento não devolver a sessão. */
+      var lastKnownSession = null;
+      function rememberSession(session) {
+        if (session && session.access_token) {
+          lastKnownSession = {
+            access_token: session.access_token,
+            refresh_token: session.refresh_token || null,
+            expires_at: session.expires_at || 0,
+            user: session.user || null
+          };
+        }
+      }
+      function forgetSession() { lastKnownSession = null; }
       var sb = (window.supabase && window.supabase.createClient)
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true,
+              storage: hnAuthStorage, storageKey: HN_AUTH_STORAGE_KEY }
           })
         : null;
       var currentUser = null;      /* usuário do Supabase Auth */
@@ -5855,8 +5908,9 @@
       function isPermissionError(err) {
         var m = String((err && err.message) || err || "");
         return (err && (err.code === "42501" || err.code === "0_LINHAS" ||
+          err.code === "no_authorization" ||
           err.status === 401 || err.status === 403)) ||
-          /row-level security|permission denied|jwt|token.*expir|auth session missing/i.test(m);
+          /row-level security|permission denied|jwt|token.*expir|auth session missing|no_authorization|valid Bearer/i.test(m);
       }
       var sessionCheckPromise = null;
       async function ensureFreshSession(forceRefresh) {
@@ -5864,30 +5918,68 @@
           var e0 = new Error("conexão de contas não carregou neste aparelho");
           e0.sessionProblem = true; throw e0;
         }
-        if (sessionCheckPromise && !forceRefresh) return sessionCheckPromise;
+        /* Uma conferência por vez: duas renovações simultâneas com o
+           mesmo refresh token podem revogar a sessão no servidor. */
+        if (sessionCheckPromise) return sessionCheckPromise;
         sessionCheckPromise = (async function () {
-          var sres = await sb.auth.getSession();
-          var session = sres && sres.data && sres.data.session;
+          var session = null;
+          try {
+            var sres = await sb.auth.getSession();
+            session = sres && sres.data && sres.data.session;
+          } catch (eGet) { session = null; }
+          /* Registro sem token de acesso (corrompido/antigo) era o
+             que gerava o 401 no_authorization: descarta e recupera. */
+          if (session && !session.access_token) session = null;
+          if (!session && lastKnownSession && lastKnownSession.access_token) {
+            /* Login feito nesta visita, mas o armazenamento não
+               devolveu a sessão: reaplica os tokens em memória. */
+            try {
+              var setRes = await sb.auth.setSession({
+                access_token: lastKnownSession.access_token,
+                refresh_token: lastKnownSession.refresh_token
+              });
+              session = (setRes && setRes.data && setRes.data.session) ||
+                lastKnownSession;
+            } catch (eSet) { session = lastKnownSession; }
+          }
           var now = Math.floor(Date.now() / 1000);
           var exp = (session && session.expires_at) || 0;
-          if (forceRefresh || !session || !exp || exp - now < 180) {
-            var rres = await sb.auth.refreshSession();
+          /* Renova com o refresh token explícito, sem depender de o
+             armazenamento devolver a sessão certa. Devolve o erro
+             ou null (sucesso / sem token para renovar). */
+          async function tryRefresh() {
+            var rt = (session && session.refresh_token) ||
+              (lastKnownSession && lastKnownSession.refresh_token);
+            if (!rt) return null;
+            var rres = await sb.auth.refreshSession({ refresh_token: rt });
             if (rres.error || !rres.data || !rres.data.session) {
-              /* Token de acesso ainda valido e renovacao falhou por
-                 rede: segue com a sessao atual em vez de bloquear. */
-              if (!session || !exp || exp <= now) {
-                var e1 = (rres && rres.error) ||
-                  new Error("sessão não encontrada neste aparelho");
-                e1.sessionProblem = true; throw e1;
-              }
-            } else session = rres.data.session;
+              return rres.error || new Error("renovação sem sessão");
+            }
+            session = rres.data.session;
+            exp = session.expires_at || 0;
+            rememberSession(session);
+            return null;
           }
-          var ures = await sb.auth.getUser();
-          if ((ures.error || !ures.data || !ures.data.user) && session) {
-            var r2 = await sb.auth.refreshSession();
-            if (!r2.error && r2.data && r2.data.session) {
-              session = r2.data.session;
-              ures = await sb.auth.getUser();
+          if (forceRefresh || !session || !exp || exp - now < 180) {
+            var refreshErr = await tryRefresh();
+            /* Token de acesso ainda válido e renovação falhou por
+               rede: segue com a sessão atual em vez de bloquear. */
+            if (refreshErr && (!session || !exp || exp <= now)) {
+              refreshErr.sessionProblem = true; throw refreshErr;
+            }
+            if (!session) {
+              var e1 = new Error("sessão não encontrada neste aparelho");
+              e1.sessionProblem = true; throw e1;
+            }
+          }
+          /* Valida com o token explícito: o pedido sai com Bearer
+             garantido, sem reler o armazenamento (era aí que o
+             no_authorization nascia na prévia). */
+          var ures = await sb.auth.getUser(session.access_token);
+          if (ures.error || !ures.data || !ures.data.user) {
+            var refreshErr2 = await tryRefresh();
+            if (!refreshErr2 && session && session.access_token) {
+              ures = await sb.auth.getUser(session.access_token);
             }
           }
           if (ures.error || !ures.data || !ures.data.user) {
@@ -5895,6 +5987,7 @@
               new Error("o servidor não reconheceu sua sessão");
             e2.sessionProblem = true; throw e2;
           }
+          rememberSession(session);
           currentUser = ures.data.user;
           if (typeof mergeUserMeta === "function") mergeUserMeta(currentUser);
           if (typeof syncAuthUI === "function") syncAuthUI();
@@ -6784,7 +6877,8 @@
              velho); o cache reconcilia e pendências são reenviadas */
           try {
             var fresh = await Promise.race([
-              sb.auth.getUser(),
+              sb.auth.getUser(lastKnownSession && lastKnownSession.access_token
+                ? lastKnownSession.access_token : undefined),
               new Promise(function (r) { setTimeout(function () { r(null); }, 4000); })
             ]);
             if (fresh && fresh.data && fresh.data.user && fresh.data.user.id === user.id) {
@@ -6856,6 +6950,8 @@
           return;
         }
         sb.auth.onAuthStateChange(function (event, session) {
+          if (session) rememberSession(session);
+          if (event === "SIGNED_OUT") forgetSession();
           if (event === "PASSWORD_RECOVERY" && session && session.user) {
             currentUser = session.user;
             syncAuthUI();
@@ -6888,6 +6984,7 @@
         });
         sb.auth.getSession().then(function (res) {
           var session = res && res.data && res.data.session;
+          if (session) rememberSession(session);
           if (session && session.user) applySession(session.user, "Bem-vindo(a) de volta, {name}!");
         });
       }
@@ -6895,15 +6992,16 @@
         b.addEventListener("click", async function () {
           if (!sb) { handleSignedOut(null); return; }
           setSubmitBusy(b, true, "Saindo…");
-          try {
-            var res = await sb.auth.signOut();
-            if (res.error) throw res.error;
-            handleSignedOut("Você saiu da conta. Até a próxima jornada!");
-          } catch (err) {
-            toast("Não consegui sair agora: " + friendlyError(err));
-          } finally {
-            setSubmitBusy(b, false);
-          }
+          /* Sair sempre funciona neste aparelho: se o servidor
+             recusar (sessão já morta era o caso do 401 repetido),
+             limpa a sessão local do mesmo jeito, para o próximo
+             login começar do zero em vez de herdar o token morto. */
+          try { await sb.auth.signOut(); } catch (eOut) { /* segue para a limpeza local */ }
+          try { await sb.auth.signOut({ scope: "local" }); } catch (eLocal) { /* idem */ }
+          forgetSession();
+          hnAuthStorage.removeItem(HN_AUTH_STORAGE_KEY);
+          handleSignedOut("Você saiu da conta. Até a próxima jornada!");
+          setSubmitBusy(b, false);
         });
       });
       /* ---------------- Excluir minha conta ---------------- */
@@ -7046,6 +7144,7 @@
             return;
           }
           if (res.data && res.data.session && user) {
+            rememberSession(res.data.session);
             await applySession(user, "Conta criada! Bem-vindo(a) ao Hi Nukito, {name}!");
           } else {
             $("#liEmail").value = emailVal;
@@ -7072,6 +7171,23 @@
         try {
           var res = await sb.auth.signInWithPassword({ email: email.value.trim(), password: pw.value });
           if (res.error) throw res.error;
+          if (res.data && res.data.session) {
+            rememberSession(res.data.session);
+            /* Confere se a sessão nova ficou legível neste aparelho;
+               se o armazenamento não gravou (prévia/webview),
+               reaplica os tokens na hora — era o login que "entrava"
+               mas continuava dando 401 ao salvar. */
+            try {
+              var chk = await sb.auth.getSession();
+              var chkSession = chk && chk.data && chk.data.session;
+              if (!chkSession || chkSession.access_token !== res.data.session.access_token) {
+                await sb.auth.setSession({
+                  access_token: res.data.session.access_token,
+                  refresh_token: res.data.session.refresh_token
+                });
+              }
+            } catch (eChk) { /* ensureFreshSession recupera pelos tokens em memória */ }
+          }
           await applySession(res.data.user, "Bem-vindo(a) de volta, {name}!");
         } catch (err) {
           showAuthMsg("authLoginMsg", friendlyError(err));
@@ -8307,7 +8423,7 @@
             failStatus("O texto foi salvo e confirmado, mas a foto não.", false);
           } else {
             failStatus("Não consegui salvar a edição agora. Nada foi alterado no servidor.",
-              attempts.some(function (a) { return /42501|0_LINHAS|row-level|jwt|auth session/i.test(a); }));
+              attempts.some(function (a) { return /42501|0_LINHAS|row-level|jwt|auth session|no_authorization|valid Bearer|sessão/i.test(a); }));
           }
         } finally {
           setSubmitBusy(btn, false);
@@ -14568,7 +14684,8 @@
         var saved = await waitMetaSaved();
         if (saved && sb && currentUser) {
           try {
-            var fresh = await sb.auth.getUser();
+            var fresh = await sb.auth.getUser(lastKnownSession && lastKnownSession.access_token
+              ? lastKnownSession.access_token : undefined);
             var m = (fresh && fresh.data && fresh.data.user && fresh.data.user.user_metadata) || {};
             var want = kind === "avatar" ? profile.avatarImg : profile.coverImg;
             saved = want ? m["profile_" + kind] === want : !m["profile_" + kind];
