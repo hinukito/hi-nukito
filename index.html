@@ -836,17 +836,21 @@
       .now-challenge .nc-title { margin: 0; font-family: "Sora", sans-serif; font-weight: 800; font-size: 16.5px; line-height: 1.3; }
       .now-challenge .nc-meta { margin: 3px 0 0; font-weight: 700; font-size: 13.5px; color: var(--dim); line-height: 1.45; }
       /* Carimbos de reconhecimento nas jornadas e no perfil */
-      .stamp-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-      .stamp-row .stamp-lbl { font-weight: 800; font-size: 13px; color: var(--dim); }
+      .stamp-row { display: flex; align-items: stretch; gap: 6px; flex-wrap: nowrap; margin-top: 8px; }
       .stamp-row button.act-stamp {
-        border: 0; border-radius: 999px; padding: 8px 14px; min-height: 38px;
-        font-weight: 800; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px;
-        background: var(--surface-2); color: var(--text);
+        flex: 1 1 0; min-width: 0; border: 1px solid var(--border); border-radius: 999px;
+        padding: 5px 6px; min-height: 32px; background: transparent; color: var(--dim);
+        font-weight: 700; font-size: 12px; display: inline-flex; align-items: center;
+        justify-content: center; gap: 5px; white-space: nowrap;
       }
-      .stamp-row button.act-stamp svg { width: 16px; height: 16px; }
-      .stamp-row button.act-stamp.on-ajudou { background: var(--coral); color: #fff; }
-      .stamp-row button.act-stamp.on-foto { background: var(--turq); color: #fff; }
-      .stamp-row button.act-stamp.on-roteiro { background: var(--yellow); color: var(--navy); }
+      .stamp-row button.act-stamp .stamp-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .stamp-row button.act-stamp .stamp-n { flex: none; font-weight: 800; }
+      .stamp-row button.act-stamp svg { width: 14px; height: 14px; flex: none; }
+      @media (hover: hover) { .stamp-row button.act-stamp:hover:not(:disabled) { background: var(--surface-2); color: var(--text); } }
+      .stamp-row button.act-stamp.on-ajudou { background: var(--coral-soft); border-color: var(--coral); color: var(--danger); }
+      .stamp-row button.act-stamp.on-foto { background: var(--turq-soft); border-color: var(--turq); color: var(--turq-deep); }
+      .stamp-row button.act-stamp.on-roteiro { background: var(--yellow-pale); border-color: var(--yellow); color: var(--gold-deep); }
+      @media (prefers-color-scheme: dark) { .stamp-row button.act-stamp.on-foto { color: var(--turq); } }
       .stamp-row button.act-stamp:disabled { opacity: .65; cursor: default; }
       .profile-stamps { margin-top: 14px; }
       .profile-stamps h3 { margin: 0 0 8px; font-size: 16px; }
@@ -907,6 +911,29 @@
 
       /* ---------- Posts ---------- */
       .post { background: var(--surface); border-radius: 28px; padding: 18px 20px; margin-top: 20px; }
+      .post-head-side { display: flex; align-items: center; gap: 2px; flex: none; }
+      .post-menu-wrap { position: relative; flex: none; }
+      .post-menu-wrap .act-menu {
+        width: 36px; height: 36px; min-height: 36px; border: 0; border-radius: 999px;
+        background: transparent; color: var(--dim); display: inline-flex;
+        align-items: center; justify-content: center; padding: 0;
+      }
+      .post-menu-wrap .act-menu svg { width: 20px; height: 20px; }
+      @media (hover: hover) { .post-menu-wrap .act-menu:hover { background: var(--surface-2); color: var(--text); } }
+      .post-menu {
+        position: absolute; right: 0; top: calc(100% + 4px); z-index: 35; min-width: 200px;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+        padding: 6px; box-shadow: 0 16px 34px rgba(23,36,58,.22);
+      }
+      .post-menu[hidden] { display: none; }
+      .post-menu button {
+        width: 100%; border: 0; background: transparent; border-radius: 11px;
+        padding: 10px 12px; min-height: 42px; display: flex; align-items: center; gap: 9px;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 14px; text-align: left;
+      }
+      .post-menu button svg { width: 17px; height: 17px; flex: none; }
+      .post-menu button.act-delete { color: var(--danger); }
+      @media (hover: hover) { .post-menu button.act-delete:hover { background: var(--coral-soft); } }
       .post-head { display: flex; gap: 12px; align-items: flex-start; }
       .post-head .who { min-width: 0; flex: 1; }
       .post-head .name { font-family: "Sora", sans-serif; font-weight: 700; font-size: 16.5px; line-height: 1.2; }
@@ -915,15 +942,23 @@
       .post .body { margin: 12px 0 0; font-size: 15.5px; line-height: 1.5; }
       .post .photo { margin-top: 12px; border-radius: 22px; overflow: hidden; }
       .post .photo img { width: 100%; max-height: 430px; object-fit: cover; display: block; }
-      .post-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-      .post-actions button {
-        border: 0; background: var(--surface-2); color: var(--text);
-        border-radius: 999px; padding: 8px 16px; min-height: 38px;
-        font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 7px;
+      .post-actions {
+        display: flex; align-items: center; gap: 2px; flex-wrap: nowrap;
+        margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--border);
       }
-      .post-actions button svg { width: 16px; height: 16px; }
-      .post-actions button.liked { background: var(--coral); color: #fff; }
-      .post-actions button.reposted { background: var(--turq); color: #fff; }
+      .post-actions button {
+        flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--dim);
+        border-radius: 999px; padding: 7px 4px; min-height: 40px;
+        font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center;
+        justify-content: center; gap: 6px;
+      }
+      .post-actions button svg { width: 20px; height: 20px; flex: none; }
+      .post-actions button .act-n { font-variant-numeric: tabular-nums; }
+      @media (hover: hover) { .post-actions button:hover { background: var(--surface-2); color: var(--text); } }
+      .post-actions button.liked { color: var(--danger); }
+      .post-actions button.liked svg { fill: currentColor; }
+      .post-actions button.reposted { color: var(--turq-deep); }
+      @media (prefers-color-scheme: dark) { .post-actions button.reposted { color: var(--turq); } }
       .comment-form { display: flex; gap: 8px; margin-top: 10px; }
       .comment-form input { flex: 1; min-width: 0; border: 0; border-radius: 999px; padding: 10px 16px; font-size: 14.5px; background: var(--surface-2); color: var(--text); outline: none; }
       .inline-form { display: none; margin-top: 20px; }
@@ -1008,14 +1043,8 @@
       .comm-card p { margin: 4px 0 10px; font-size: 14px; color: var(--dim); font-weight: 600; }
       .comm-card .members { font-size: 13px; font-weight: 800; color: var(--turq-deep); }
       @media (prefers-color-scheme: dark) { .comm-card .members { color: var(--turq); } }
-      .interest-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-      .interest-row button {
-        border: 0; border-radius: 18px; padding: 10px 16px; min-height: 44px;
-        font-family: "Sora", sans-serif; font-weight: 700; font-size: 14px; color: var(--navy);
-        display: inline-flex; align-items: center; gap: 7px;
-      }
+      .interest-row { margin-top: 12px; }
       @media (prefers-color-scheme: dark) { .interest-row button { color: var(--text); } }
-      .interest-row button svg { width: 17px; height: 17px; }
       .diary-card { background: var(--surface); border-radius: 28px; overflow: hidden; margin-top: 20px; }
       .diary-card > img { width: 100%; height: 190px; object-fit: cover; display: block; }
       .diary-card .inner { padding: 16px 20px 20px; }
@@ -1103,12 +1132,34 @@
       .map-info p { margin: 3px 0 0; font-size: 14px; color: var(--dim); font-weight: 600; }
 
       /* ---------- Inbox ---------- */
-      .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-      .chips button {
-        border: 0; border-radius: 999px; padding: 9px 16px; min-height: 40px;
-        background: var(--surface-2); color: var(--text);
-        font-family: "Sora", sans-serif; font-weight: 700; font-size: 14.5px;
+      /* Filtros do app: sempre UMA linha rolável, pílulas do mesmo tamanho */
+      .chips, .interest-row {
+        display: flex; gap: 7px; flex-wrap: nowrap; margin-top: 12px;
+        overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+        mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
       }
+      .chips::-webkit-scrollbar, .interest-row::-webkit-scrollbar { display: none; }
+      .chips button, .interest-row button {
+        flex: none; white-space: nowrap; border: 0; border-radius: 999px;
+        padding: 8px 15px; min-height: 38px; height: 38px;
+        background: var(--surface-2); color: var(--text);
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 13.5px;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .interest-row button svg { width: 15px; height: 15px; }
+      .inbox-head { display: flex; align-items: center; gap: 12px; }
+      .inbox-head h2.title { font-size: 20px; flex: 1; min-width: 0; }
+      .inbox-read-all {
+        flex: none; border: 0; background: transparent; padding: 6px 2px; min-height: 36px;
+        color: var(--turq-deep); font-family: "Sora", sans-serif; font-weight: 700; font-size: 13.5px;
+      }
+      @media (prefers-color-scheme: dark) { .inbox-read-all { color: var(--turq); } }
+      .exchange-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+      .exchange-filters::-webkit-scrollbar { display: none; }
+      .exchange-filters .search-bar { flex: 1 0 190px; }
+      .exchange-filters select.field { flex: none; min-height: 44px; }
       .chips button.active { background: var(--navy); color: var(--cream); }
       .inbox-item { display: flex; gap: 12px; padding: 14px 4px; border-top: 1px solid var(--border); align-items: flex-start; }
       .inbox-item:first-of-type { border-top: 0; }
@@ -1534,7 +1585,6 @@
       .attach-preview img { width:100%; max-height:260px; object-fit:cover; display:block; }
       .post .body a { color:var(--turq-deep); font-weight:700; overflow-wrap:anywhere; }
       @media (prefers-color-scheme: dark) { .post .body a { color:var(--turq); } }
-      .post-actions button.act-delete { background:var(--coral-soft); color:var(--danger); }
       .inbox-item { cursor:pointer; width:100%; border:0; background:transparent; color:var(--text); text-align:left; font:inherit; border-radius:18px; }
       .inbox-item.unread { background: var(--yellow-pale); }
       .inbox-item .t { overflow-wrap:anywhere; }
@@ -1878,6 +1928,341 @@
       .music-now .src { color: var(--dim); font-size: 13px; font-weight: 700; }
       .music-box audio { width: 100%; margin-top: 12px; }
       .player-frame { width: 100%; border: 0; border-radius: 18px; margin-top: 12px; display: block; background: var(--navy); }
+      /* Miniplayer fixo: a música da sala toca dentro do app (embed oficial
+         do YouTube/Spotify ou áudio da rádio/upload), continua ao navegar
+         e nunca abre o app externo — o escudo sobre o embed intercepta o
+         toque e vira play/pause aqui dentro. */
+      .miniplayer {
+        position: fixed; z-index: 60; left: 10px; right: 10px;
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 82px);
+        max-width: 560px; margin-inline: auto;
+        background: var(--navy); color: var(--cream); border-radius: 22px;
+        box-shadow: 0 18px 38px rgba(23,36,58,.38), inset 0 1px 0 rgba(251,246,238,.14);
+        padding: 8px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .miniplayer[hidden] { display: none; }
+      .miniplayer .mp-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .miniplayer .mp-media { position: relative; flex: none; width: 96px; height: 54px; border-radius: 14px; overflow: hidden; background: #000; }
+      .miniplayer .mp-media[hidden] { display: none; }
+      .miniplayer.src-spotify .mp-media { width: 132px; height: 64px; }
+      .miniplayer.expanded .mp-media { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 320px; }
+      .miniplayer.expanded.src-spotify .mp-media { aspect-ratio: auto; height: 152px; }
+      .miniplayer.expanded.src-audio .mp-media { aspect-ratio: auto; height: auto; background: transparent; overflow: visible; }
+      .miniplayer .mp-frame-wrap, .miniplayer .mp-frame-wrap iframe { width: 100%; height: 100%; display: block; border: 0; }
+      .miniplayer .mp-frame-wrap audio { width: 100%; display: block; }
+      .miniplayer .mp-shield {
+        position: absolute; inset: 0; border: 0; background: transparent;
+        padding: 0; min-height: 0; cursor: pointer;
+      }
+      .miniplayer .mp-shield[hidden] { display: none; }
+      .miniplayer .mp-shield.partial { bottom: 45%; }
+      .miniplayer .mp-cover {
+        flex: none; width: 54px; height: 54px; min-height: 54px; border: 0; padding: 0;
+        border-radius: 14px; overflow: hidden; background: var(--yellow); color: var(--navy);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .miniplayer .mp-cover[hidden] { display: none; }
+      .miniplayer .mp-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .miniplayer .mp-cover svg { width: 24px; height: 24px; }
+      .miniplayer .mp-meta { flex: 1; min-width: 0; }
+      .miniplayer .mp-meta b {
+        display: block; font-family: "Sora", sans-serif; font-weight: 700; font-size: 14.5px;
+        line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .miniplayer .mp-meta span {
+        display: block; font-size: 12.5px; font-weight: 600; color: rgba(251,246,238,.72);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+      }
+      .miniplayer .mp-btn {
+        flex: none; width: 42px; height: 42px; min-height: 42px; border: 0; padding: 0;
+        border-radius: 999px; background: transparent; color: var(--cream);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .miniplayer .mp-btn svg { width: 21px; height: 21px; }
+      .miniplayer .mp-play { background: var(--yellow); color: var(--navy); width: 46px; height: 46px; min-height: 46px; }
+      .miniplayer .mp-play svg { width: 22px; height: 22px; }
+      @media (hover: hover) { .miniplayer .mp-btn:hover { background: rgba(251,246,238,.14); } .miniplayer .mp-play:hover { background: var(--yellow); } }
+      .miniplayer .mp-extra { border-top: 1px solid rgba(251,246,238,.16); padding: 10px 6px 4px; }
+      .miniplayer .mp-extra[hidden] { display: none; }
+      .miniplayer .mp-extra .volume-row { margin-top: 0; }
+      .miniplayer .mp-extra .volume-row label { color: var(--cream); }
+      .miniplayer .mp-extra .mini-btn { background: rgba(251,246,238,.14); color: var(--cream); }
+      .miniplayer .mp-hint { margin: 8px 2px 0; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: rgba(251,246,238,.72); }
+      .miniplayer .mp-go-room {
+        margin-top: 10px; border: 0; border-radius: 999px; padding: 8px 16px; min-height: 38px;
+        background: rgba(251,246,238,.14); color: var(--cream);
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 13.5px;
+      }
+      @media (min-width: 1025px) {
+        .miniplayer { left: auto; right: 18px; bottom: 18px; width: 400px; max-width: calc(100vw - 36px); margin: 0; }
+        .miniplayer.expanded { width: 520px; }
+      }
+      body.has-miniplayer .toast { bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 168px); }
+      @media (min-width: 1025px) { body.has-miniplayer .toast { bottom: 104px; } }
+      @media (prefers-reduced-motion: reduce) { .miniplayer { transition: none; } }
+      .miniplayer.expanded .mp-row { flex-wrap: wrap; }
+      .miniplayer.expanded .mp-media { flex: 1 1 100%; }
+      .miniplayer.expanded .mp-cover { display: none; }
+      body.room-open .miniplayer { bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px); }
+      @media (min-width: 1025px) { body.room-open .miniplayer { bottom: 18px; } }
+      body.room-open.has-miniplayer .toast { bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 96px); }
+
+      /* Sala aberta em tela cheia: cabeçalho compacto, conversa ocupando
+         todo o espaço e caixa de escrever fixa embaixo. A barra inferior
+         some dentro da sala; o voltar fica claro no cabeçalho. */
+      body.room-open { overflow: hidden; }
+      body.room-open .bottomnav { display: none !important; }
+      body.room-open #roomDetail {
+        position: fixed; inset: 0; z-index: 55; margin: 0; background: var(--bg);
+        display: flex; flex-direction: column; height: 100dvh;
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      body.room-open #roomDetail[hidden] { display: none; }
+      .room-topbar {
+        flex: none; display: flex; align-items: flex-start; gap: 10px;
+        width: 100%; max-width: 1180px; margin-inline: auto; padding: 10px 12px 0;
+      }
+      .room-back {
+        flex: none; border: 0; border-radius: 999px; min-height: 44px; padding: 9px 16px 9px 12px;
+        background: var(--surface); color: var(--text); font-family: "Sora", sans-serif;
+        font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 4px;
+        box-shadow: 0 8px 18px rgba(23,36,58,.14);
+      }
+      .room-back svg { width: 18px; height: 18px; }
+      .room-topbar #roomHead { flex: 1; min-width: 0; }
+      body.room-open .room-head { border-radius: 22px; padding: 12px 16px; }
+      body.room-open .room-head h2 {
+        margin: 4px 0 0; font-size: 19px; line-height: 1.2;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      body.room-open .room-head .topic {
+        margin: 2px 0 0; font-size: 13px; line-height: 1.4;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      body.room-open .room-head .pinned-notice { margin-top: 8px; padding: 8px 12px; font-size: 13px; border-radius: 14px; }
+      body.room-open .room-head .code-chip { margin-top: 8px; padding: 4px 6px 4px 12px; font-size: 13px; }
+      body.room-open .room-head .voice-soon-btn { min-height: 36px; padding: 6px 14px; font-size: 13px; }
+      .room-panel-tabs {
+        flex: none; display: none; gap: 6px; width: 100%; max-width: 1180px;
+        margin-inline: auto; padding: 10px 12px 0;
+      }
+      .room-panel-tabs button {
+        flex: 1; min-width: 0; border: 0; border-radius: 999px; min-height: 40px; padding: 8px 6px;
+        background: var(--surface); color: var(--dim); font-family: "Sora", sans-serif;
+        font-weight: 800; font-size: 13px; display: inline-flex; align-items: center;
+        justify-content: center; gap: 6px; white-space: nowrap;
+      }
+      .room-panel-tabs button svg { width: 16px; height: 16px; flex: none; }
+      .room-panel-tabs button.on { background: var(--yellow); color: var(--navy); }
+      body.room-open .room-layout {
+        flex: 1; min-height: 0; width: 100%; max-width: 1180px; margin: 10px auto 0;
+        padding: 0 12px; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: stretch;
+      }
+      body.room-open .room-layout { grid-template-rows: minmax(0, 1fr); }
+      body.room-open .room-layout > * { min-height: 0; }
+      .room-chat-panel { display: flex; flex-direction: column; min-height: 0; padding: 12px; }
+      body.room-open .msg-list {
+        flex: 1; min-height: 0; max-height: none; margin-top: 0; padding: 14px 12px; gap: 10px;
+      }
+      .room-composer-wrap {
+        flex: none; padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px);
+      }
+      body.room-open.has-miniplayer .room-composer-wrap {
+        padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 92px);
+      }
+      body.room-open .room-composer { margin-top: 10px; }
+      .room-composer-hint { font-size: 12px; color: var(--dim); font-weight: 600; margin: 6px 2px 0; line-height: 1.45; }
+      @media (max-height: 560px) { .room-composer-hint { display: none; } }
+      .room-side { min-height: 0; overflow-y: auto; padding-bottom: 12px; }
+      .room-side .room-panel + .room-panel { margin-top: 14px; }
+      @media (max-width: 900px) {
+        .room-panel-tabs { display: flex; }
+        body.room-open .room-layout { grid-template-columns: minmax(0, 1fr); }
+        .room-side {
+          position: fixed; left: 10px; right: 10px; z-index: 58;
+          bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px);
+          max-height: min(68dvh, 560px); overflow-y: auto; display: none;
+          background: var(--surface); border-radius: 26px; padding: 6px;
+          box-shadow: 0 22px 44px rgba(23,36,58,.32);
+        }
+        body.room-open.has-miniplayer .room-side {
+          bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 92px);
+        }
+        .room-side.open { display: block; }
+        .room-side .room-panel { box-shadow: none; }
+        .room-side .room-panel + .room-panel { margin-top: 0; }
+        .room-side[data-active="music"] #roomMembersPanel,
+        .room-side[data-active="music"] #roomOwnerPanel,
+        .room-side[data-active="members"] #roomMusicPanel,
+        .room-side[data-active="members"] #roomOwnerPanel,
+        .room-side[data-active="owner"] #roomMusicPanel,
+        .room-side[data-active="owner"] #roomMembersPanel { display: none; }
+      }
+      /* Mensagens compactas: nome e selos em linha menor, ações no ⋯ */
+      body.room-open .msg-row { gap: 8px; }
+      body.room-open .msg-bubble { padding: 8px 12px; border-radius: 18px; max-width: min(560px, 88%); }
+      .msg-who-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .msg-who-line .who-name { font-family: "Sora", sans-serif; font-weight: 700; font-size: 13px; }
+      .msg-who-line .team-mini, .msg-who-line .founder-mini { font-size: 10.5px; padding: 2px 8px; }
+      .msg-who-line .room-badge { font-size: 10.5px; padding: 2px 8px; }
+      .msg-who-line .when { font-size: 11.5px; font-weight: 600; opacity: .6; margin-left: auto; }
+      .msg-menu-wrap { position: relative; flex: none; margin-left: 2px; }
+      .msg-who-line .when + .msg-menu-wrap { margin-left: 0; }
+      .msg-menu-wrap .act-msg-menu {
+        width: 30px; height: 30px; min-height: 30px; border: 0; border-radius: 999px; padding: 0;
+        background: transparent; color: inherit; opacity: .65;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .msg-menu-wrap .act-msg-menu svg { width: 17px; height: 17px; }
+      @media (hover: hover) { .msg-menu-wrap .act-msg-menu:hover { opacity: 1; background: rgba(23,36,58,.10); } }
+      .msg-menu {
+        position: absolute; right: 0; top: calc(100% + 2px); z-index: 36; min-width: 190px;
+        background: var(--surface); color: var(--text); border: 1px solid var(--border);
+        border-radius: 16px; padding: 6px; box-shadow: 0 16px 34px rgba(23,36,58,.24);
+      }
+      .msg-row.mine .msg-menu { right: auto; left: 0; }
+      .msg-menu[hidden] { display: none; }
+      .msg-menu button {
+        width: 100%; border: 0; background: transparent; border-radius: 11px; padding: 10px 12px;
+        min-height: 42px; display: flex; align-items: center; gap: 9px; text-align: left;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 14px; color: var(--text);
+      }
+      .msg-menu button svg { width: 16px; height: 16px; flex: none; }
+      .msg-menu button.danger { color: var(--danger); }
+      @media (hover: hover) { .msg-menu button:hover { background: var(--surface-2); } .msg-menu button.danger:hover { background: var(--coral-soft); } }
+      /* Avisos de sistema e boas-vindas na conversa */
+      .msg-system {
+        align-self: center; text-align: center; font-size: 12.5px; font-weight: 700;
+        color: var(--dim); background: var(--card-inner); border-radius: 999px; padding: 5px 14px;
+      }
+      .msg-welcome {
+        align-self: stretch; display: flex; gap: 12px; align-items: center;
+        background: var(--yellow-pale); border: 1px solid var(--yellow);
+        border-radius: 20px; padding: 12px 16px;
+      }
+      .msg-welcome img { width: 46px; height: auto; flex: none; }
+      .msg-welcome b { font-family: "Sora", sans-serif; font-size: 14.5px; display: block; }
+      .msg-welcome p { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--text); }
+      /* A sala É a tela: sem página + card + aba empilhados. No celular o
+         cabeçalho da sala vai de ponta a ponta, a conversa ocupa tudo e a
+         caixa de escrever é a barra de baixo; voltar sai da sala. */
+      @media (max-width: 900px) {
+        body.room-open #roomDetail { background: var(--surface-2); }
+        .room-topbar {
+          max-width: none; margin: 0; padding: 10px 12px 8px;
+          background: var(--navy); align-items: center;
+        }
+        .room-back { background: rgba(251,246,238,.14); color: var(--cream); box-shadow: none; }
+        body.room-open .room-head { background: transparent; border-radius: 0; padding: 0; }
+        .room-panel-tabs {
+          max-width: none; margin: 0; padding: 2px 12px 12px; background: var(--navy);
+        }
+        .room-panel-tabs button { background: rgba(251,246,238,.14); color: var(--cream); }
+        .room-panel-tabs button.on { background: var(--yellow); color: var(--navy); }
+        body.room-open .room-layout { max-width: none; margin: 0; padding: 0; }
+        .room-chat-panel { border-radius: 0; padding: 0; background: transparent; box-shadow: none; }
+        body.room-open .msg-list { border-radius: 0; background: transparent; padding: 14px 12px; box-shadow: none; }
+        #roomReportPanel { padding: 0 12px; }
+        .room-composer-wrap {
+          background: var(--surface); padding: 8px 12px calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px);
+          box-shadow: 0 -8px 22px rgba(23,36,58,.10);
+        }
+        body.room-open.has-miniplayer .room-composer-wrap {
+          padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 92px);
+        }
+        body.room-open .room-composer { margin-top: 0; }
+      }
+      @media (min-width: 901px) {
+        body.room-open #roomDetail { background: var(--surface-2); }
+        .room-chat-panel { box-shadow: none; }
+      }
+
+      /* Sala compacta (padrão do app): topo em uma linha com ícones,
+         conversa é o espaço principal, compositor e miniplayer finos.
+         --kb = altura do teclado (visualViewport): a sala encolhe e o
+         compositor cola acima do teclado, sem nada sobreposto. */
+      :root { --kb: 0px; }
+      body.room-open #roomDetail { height: calc(100dvh - var(--kb, 0px)); }
+      .room-topbar { align-items: center; padding: 8px 12px; gap: 8px; }
+      .room-back { width: 40px; height: 40px; min-height: 40px; padding: 0; justify-content: center; }
+      body.room-open .room-head { padding: 8px 14px; border-radius: 18px; }
+      .room-title-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      body.room-open .room-head h2 { margin: 0; font-size: 17px; flex: 0 1 auto; min-width: 0; }
+      .room-title-line .room-badges { display: flex; gap: 5px; flex: none; flex-wrap: nowrap; }
+      .room-title-line .room-badge { font-size: 10.5px; padding: 2px 8px; white-space: nowrap; }
+      .room-title-line .room-badge svg { width: 12px; height: 12px; }
+      body.room-open .room-head .topic { font-size: 12px; margin-top: 1px; color: rgba(251,246,238,.78); }
+      body.room-open .room-head .pinned-notice {
+        margin-top: 6px; padding: 6px 10px; font-size: 12.5px; border-radius: 12px;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      body.room-open .room-head .code-chip { margin-top: 6px; padding: 3px 4px 3px 10px; font-size: 12px; }
+      .room-panel-tabs { flex: none; width: auto; margin: 0; padding: 0; gap: 6px; }
+      .room-panel-tabs button {
+        flex: none; width: 40px; height: 40px; min-height: 40px; padding: 0;
+        border-radius: 999px; position: relative;
+      }
+      .room-panel-tabs button svg { width: 19px; height: 19px; }
+      .room-tab-count {
+        position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px;
+        padding: 0 4px; border-radius: 999px; background: var(--yellow); color: var(--navy);
+        font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+      }
+      .room-panel-tabs button.on .room-tab-count { background: var(--navy); color: var(--yellow); }
+      @media (min-width: 901px) { .room-panel-tabs { display: none; } }
+      @media (max-width: 900px) {
+        .room-panel-tabs { display: flex; background: transparent; padding: 0; }
+        .room-topbar { padding: 8px 10px; }
+        body.room-open .room-head { padding: 0; }
+        body.room-open .room-layout { flex: 1; min-height: 0; }
+      }
+      @media (max-width: 640px) { .room-title-line .room-badge.music { display: none; } }
+      .msg-welcome { padding: 7px 12px; gap: 9px; border-radius: 16px; align-items: flex-start; }
+      .msg-welcome img { width: 28px; margin-top: 1px; }
+      .msg-welcome > div { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .msg-welcome b { display: inline; font-size: 13px; }
+      .msg-welcome p { display: inline; margin: 0; font-size: 13px; line-height: 1.45; }
+      body.room-open .room-composer { flex-wrap: nowrap; align-items: center; gap: 7px; margin-top: 0; }
+      body.room-open .room-composer textarea {
+        flex: 1 1 auto; min-width: 0; min-height: 42px; max-height: 96px;
+        padding: 10px 14px; border-radius: 999px; font-size: 16px; line-height: 1.35;
+      }
+      .room-send { flex: none; min-height: 42px; padding: 9px 18px; }
+      .room-rules-btn {
+        flex: none; width: 34px; height: 34px; min-height: 34px; border: 0; padding: 0;
+        border-radius: 999px; background: transparent; color: var(--dim);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .room-rules-btn svg { width: 19px; height: 19px; }
+      .room-composer-wrap { padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 8px); }
+      body.room-open.has-miniplayer .room-composer-wrap {
+        padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 8px);
+      }
+      body.room-open.has-miniplayer .msg-list { padding-bottom: 72px; }
+      .miniplayer { padding: 6px; border-radius: 18px; bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 82px + var(--kb, 0px)); }
+      .miniplayer .mp-row { gap: 8px; }
+      .miniplayer .mp-media { width: 72px; height: 40px; border-radius: 11px; }
+      .miniplayer.src-spotify .mp-media { width: 100%; height: 152px; }
+      .miniplayer .mp-cover { width: 40px; height: 40px; min-height: 40px; border-radius: 11px; }
+      .miniplayer .mp-meta b { font-size: 13.5px; }
+      .miniplayer .mp-meta span { font-size: 11.5px; }
+      .miniplayer .mp-btn { width: 36px; height: 36px; min-height: 36px; }
+      .miniplayer .mp-btn svg { width: 19px; height: 19px; }
+      .miniplayer .mp-play { width: 42px; height: 42px; min-height: 42px; }
+      .miniplayer .mp-shield.top { bottom: auto; height: 42px; }
+      body.room-open .miniplayer {
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 62px + var(--kb, 0px));
+      }
+      @media (min-width: 1025px) {
+        .miniplayer { width: 380px; }
+        body.room-open .miniplayer {
+          left: auto; right: max(18px, calc(50vw - 578px)); bottom: 76px; width: 400px;
+        }
+      }
+      body.has-miniplayer .toast { bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 150px + var(--kb, 0px)); }
+      body.room-open.has-miniplayer .toast { bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 128px + var(--kb, 0px)); }
+      .voice-row { margin-top: 14px; }
+      .voice-row .voice-soon-btn { min-height: 38px; padding: 7px 14px; font-size: 13px; }
       .volume-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
       .volume-row label { font-family: "Sora", sans-serif; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; }
       .volume-row label svg { width: 17px; height: 17px; }
@@ -3193,8 +3578,10 @@
         <!-- ============ INBOX ============ -->
         <section class="view" id="view-inbox">
           <div class="panel clay-2" style="margin-top:16px">
-            <h2 class="title">Notificações</h2>
-            <p class="muted" style="margin:4px 0 0;font-weight:600;font-size:14px;line-height:1.55">Seguidores, comentários, curtidas, salas ao vivo, destinos que você segue, mensagens e cadastros pelo seu convite — toque em uma notificação para abrir o conteúdo.</p>
+            <div class="inbox-head">
+              <h2 class="title">Notificações</h2>
+              <button type="button" class="inbox-read-all" id="btnInboxReadAll">Marcar tudo como lido</button>
+            </div>
             <div class="chips" id="inboxChips">
               <button class="active" data-filter="all">Tudo</button>
               <button data-filter="destinations">Destinos</button>
@@ -3207,7 +3594,6 @@
               <button data-filter="badges">Insígnias</button>
               <button data-filter="system">Sistema</button>
             </div>
-            <div style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" class="pill-btn btn-light clay-1 clay-press" id="btnInboxReadAll" style="padding:8px 16px;min-height:38px;font-size:14px">Marcar tudo como lido</button></div>
             <div id="inboxList" style="margin-top:8px"></div>
           </div>
         </section>
@@ -3936,6 +4322,27 @@
       </div>
     </footer>
 
+    <!-- Miniplayer de música da sala: fixo, toca dentro do app -->
+    <div class="miniplayer" id="miniPlayer" hidden role="region" aria-label="Miniplayer de música">
+      <div class="mp-row">
+        <div class="mp-media" id="mpMedia" hidden>
+          <div class="mp-frame-wrap" id="mpFrameWrap"></div>
+          <button type="button" class="mp-shield" id="mpShield" aria-label="Tocar ou pausar a música"></button>
+        </div>
+        <button type="button" class="mp-cover" id="mpCover" aria-label="Expandir player"></button>
+        <div class="mp-meta"><b id="mpTitle"></b><span id="mpSub"></span></div>
+        <button type="button" class="mp-btn mp-play" id="mpPlay" aria-label="Tocar"></button>
+        <button type="button" class="mp-btn" id="mpExpand" aria-label="Expandir player" aria-expanded="false"></button>
+        <button type="button" class="mp-btn" id="mpClose" aria-label="Fechar player"></button>
+      </div>
+      <div class="mp-extra" id="mpExtra" hidden>
+        <div id="mpVolumeWrap"></div>
+        <p class="mp-hint" id="mpHint"></p>
+        <button type="button" class="mp-go-room" id="mpRadioAlt" hidden>Ouvir uma rádio</button>
+        <button type="button" class="mp-go-room" id="mpGoRoom">Ir para a sala</button>
+      </div>
+    </div>
+
     <!-- Mobile bottom nav -->
     <nav class="bottomnav" aria-label="Navegação principal">
       <button class="active" data-go="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span class="lbl">Início</span></button>
@@ -4437,17 +4844,110 @@
         openAuth("login", "Entre na sua conta para " + (action || "continuar") + ". Ainda não tem conta? Toque em Criar conta aqui embaixo — é grátis.");
         return false;
       }
-      /* preferências e listas do usuário salvas na conta (metadados do login) */
-      function saveMeta(patch) {
-        if (!sb || !currentUser) return;
+      /* Preferências e listas do usuário salvas NA CONTA (metadados do
+         login): seguir comunidade/destino, avisos, preferências, selos,
+         roteiros, bloqueios. Regra permanente: atualização nunca perde
+         informação anterior — o estado local é só cache reconciliado:
+         - saveMeta atualiza o cache na hora e enfileira (serializado,
+           com retry); pendência sobrevive a fechar o app e é reenviada
+           ao abrir, na mesma conta;
+         - retrato velho do servidor nunca sobrescreve escolha feita
+           nesta sessão (chaves "dirty" vencem na reconciliação);
+         - ao abrir/login, os metadados são relidos frescos da conta. */
+      var metaCache = {}, metaDirty = {}, metaPending = {};
+      var metaSaveTimer = null, metaSaving = false, metaSaveWarned = false;
+      function metaStoreKey(userId) { return "hi-nukito-meta-" + userId; }
+      function persistMetaCache() {
+        if (!currentUser) return;
         try {
-          var data = {};
-          Object.keys(patch).forEach(function (k) { data[k] = patch[k]; });
-          sb.auth.updateUser({ data: data }).then(function () {}, function () {});
-        } catch (e) { /* fica valendo nesta visita */ }
+          localStorage.setItem(metaStoreKey(currentUser.id), JSON.stringify({
+            meta: metaCache, dirty: metaDirty, pending: metaPending
+          }));
+        } catch (e) { /* cache é apoio; a conta continua sendo a fonte */ }
       }
-      function applyMetaState(meta) {
+      function loadMetaCache(userId) {
+        metaCache = {}; metaDirty = {}; metaPending = {};
+        try {
+          var raw = localStorage.getItem(metaStoreKey(userId));
+          if (!raw) return;
+          var saved = JSON.parse(raw);
+          if (saved && typeof saved === "object") {
+            metaCache = saved.meta || {};
+            metaDirty = saved.dirty || {};
+            metaPending = saved.pending || {};
+          }
+        } catch (e) { /* sem cache: vale o que vier da conta */ }
+      }
+      function mergeUserMeta(user) {
+        var incoming = (user && user.user_metadata) || {};
+        Object.keys(incoming).forEach(function (k) {
+          if (!metaDirty[k]) metaCache[k] = incoming[k];
+        });
+        Object.keys(metaDirty).forEach(function (k) {
+          if (k in metaCache) incoming[k] = metaCache[k];
+        });
+        if (currentUser && user && currentUser.id === user.id) {
+          currentUser.user_metadata = incoming;
+        }
+        persistMetaCache();
+        return incoming;
+      }
+      function effectiveMeta(meta) {
         meta = meta || {};
+        Object.keys(meta).forEach(function (k) {
+          if (!metaDirty[k]) metaCache[k] = meta[k];
+        });
+        return Object.assign({}, metaCache);
+      }
+      function saveMeta(patch) {
+        if (!currentUser || !patch) return;
+        Object.keys(patch).forEach(function (k) {
+          metaCache[k] = patch[k];
+          metaDirty[k] = Date.now();
+          metaPending[k] = patch[k];
+          if (currentUser.user_metadata) currentUser.user_metadata[k] = patch[k];
+        });
+        persistMetaCache();
+        scheduleMetaSave();
+      }
+      function scheduleMetaSave() {
+        if (metaSaving || !sb || !currentUser) return;
+        if (!Object.keys(metaPending).length) return;
+        clearTimeout(metaSaveTimer);
+        metaSaveTimer = setTimeout(flushMetaSave, 250);
+      }
+      async function flushMetaSave() {
+        if (metaSaving || !sb || !currentUser) return;
+        if (!Object.keys(metaPending).length) return;
+        metaSaving = true;
+        var patch = metaPending;
+        metaPending = {};
+        persistMetaCache();
+        try {
+          var res = await sb.auth.updateUser({ data: patch });
+          if (res.error) throw res.error;
+          if (res.data && res.data.user) mergeUserMeta(res.data.user);
+          metaSaving = false;
+          persistMetaCache();
+          scheduleMetaSave();
+        } catch (e) {
+          Object.keys(patch).forEach(function (k) {
+            if (!(k in metaPending)) metaPending[k] = patch[k];
+          });
+          persistMetaCache();
+          if (!metaSaveWarned) {
+            metaSaveWarned = true;
+            toast("Não consegui salvar agora. Vou tentar de novo — suas escolhas não se perdem.");
+          }
+          setTimeout(function () { metaSaving = false; scheduleMetaSave(); }, 4000);
+        }
+      }
+      window.addEventListener("online", scheduleMetaSave);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") flushMetaSave();
+      });
+      function applyMetaState(meta) {
+        meta = effectiveMeta(meta);
         if (typeof COMMS !== "undefined") {
           var joined = meta.joined_communities || [];
           (meta.my_communities || []).forEach(function (mc) {
@@ -4685,6 +5185,7 @@
       }
       /* Volta tudo ao estado de conta nova (pontos, perfil, jornadas próprias) */
       function resetAccountState() {
+        metaCache = {}; metaDirty = {}; metaPending = {}; metaSaveWarned = false;
         currentProfile = null;
         supportedIdeas = {};
         setPoints(0);
@@ -4797,6 +5298,8 @@
       async function applySession(user, welcomeMsg) {
         if (!user) return;
         if (currentUser && currentUser.id === user.id && currentProfile) {
+          mergeUserMeta(user);
+          scheduleMetaSave();
           closeAuth(); syncAuthUI();
           if (welcomeMsg) toast(fillWelcome(welcomeMsg));
           return;
@@ -4812,8 +5315,25 @@
         }
         applyingSessionFor = user.id;
         applySessionPromise = (async function () {
-          if (!currentUser || currentUser.id !== user.id) resetAccountState();
+          if (!currentUser || currentUser.id !== user.id) {
+            resetAccountState();
+            loadMetaCache(user.id);
+          }
           currentUser = user;
+          mergeUserMeta(user);
+          /* metadados frescos da conta (a sessão pode trazer retrato
+             velho); o cache reconcilia e pendências são reenviadas */
+          try {
+            var fresh = await Promise.race([
+              sb.auth.getUser(),
+              new Promise(function (r) { setTimeout(function () { r(null); }, 4000); })
+            ]);
+            if (fresh && fresh.data && fresh.data.user && fresh.data.user.id === user.id) {
+              currentUser = fresh.data.user;
+              mergeUserMeta(currentUser);
+            }
+          } catch (e) { /* segue com sessão + cache reconciliado */ }
+          scheduleMetaSave();
           try { currentProfile = await fetchProfile(user); }
           catch (e) { currentProfile = fallbackProfile(user); }
           applyProfileToUI();
@@ -4882,7 +5402,12 @@
             openAuth("newpass");
             return;
           }
-          if (session && session.user) {
+          if (session && session.user &&
+              (event === "USER_UPDATED" || event === "TOKEN_REFRESHED") &&
+              currentUser && currentUser.id === session.user.id) {
+            mergeUserMeta(session.user);
+            scheduleMetaSave();
+          } else if (session && session.user) {
             applySession(session.user, event === "INITIAL_SESSION" ? "Bem-vindo(a) de volta, {name}!" : null);
           } else if (event === "SIGNED_OUT") {
             handleSignedOut(null);
@@ -5149,7 +5674,13 @@
           if (typeof loadRooms === "function") loadRooms();
           if (typeof renderWorldDestinationStates === "function") renderWorldDestinationStates();
         }
-        if (view === "rooms" && typeof loadRooms === "function") loadRooms();
+        if (view === "rooms" && typeof loadRooms === "function") {
+          loadRooms();
+          if (typeof activeRoom !== "undefined" && activeRoom) {
+            document.body.classList.add("room-open");
+            if (typeof startRoomPolling === "function") startRoomPolling();
+          }
+        }
         if (view === "admin" && typeof loadAdmin === "function") loadAdmin();
         if (view === "partners" && typeof loadExchange === "function") loadExchange();
         if (view === "profile" && typeof renderProfilePosts === "function") renderProfilePosts();
@@ -5337,6 +5868,10 @@
             np.reposts = Math.max(np.reposts || 0, old.reposts || 0);
           }
           if (old.likeFallbackId && !np.likeFallbackId) np.likeFallbackId = old.likeFallbackId;
+          if (np._interUnknown) {
+            np.liked = old.liked; np.likes = old.likes;
+            np.myStamps = old.myStamps; np.stamps = old.stamps;
+          }
           if (old.stamps && typeof stampTotal === "function" && stampTotal(old) > stampTotal(np)) np.stamps = old.stamps;
           if (old.myStamps) {
             np.myStamps = np.myStamps || {};
@@ -5359,6 +5894,9 @@
       var ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
       var ICON_COMMENT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
       var ICON_REPOST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
+      var ICON_DOTS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+      var ICON_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+      var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>';
       var ICON_PIN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 
       function avatarHTML(p, size) {
@@ -5376,19 +5914,25 @@
             : '<div class="comment-login-cta"><button type="button" class="pill-btn btn-yellow clay-1 clay-press" data-open-auth="login" style="padding:8px 18px;min-height:40px;font-size:14px">Entrar para comentar</button></div>');
         var titleHTML = (p.title && p.title !== p.body && String(p.body || "").indexOf(p.title) !== 0)
           ? '<p class="body" style="font-weight:800;margin-bottom:2px">' + esc(p.title) + "</p>" : "";
+        /* Ações organizadas: uma linha compacta de ícones com contagem;
+           remover/excluir (dono ou admin) mora no menu ⋯ do cabeçalho. */
+        var canDelete = !!((p.mine || (typeof isAdmin === "function" && isAdmin())) && (p.remote || p.communityPostId));
+        var menuHTML = canDelete
+          ? '<span class="post-menu-wrap"><button type="button" class="act-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Opções da publicação">' + ICON_DOTS + "</button>" +
+            '<span class="post-menu" role="menu" hidden><button type="button" class="act-delete" role="menuitem">' + ICON_TRASH +
+            (!p.mine ? "Remover (admin)" : "Excluir") + "</button></span></span>"
+          : "";
         return '<article class="post clay-2" data-post="' + p.id + '">' +
           '<div class="post-head">' + avatarHTML(p, 46) +
           '<div class="who"><div class="name">' + esc(p.name) + teamSealMini(p.authorRole) + founderSealMini(p.userId) + '</div><div class="meta">' + meta + '</div></div>' +
-          '<div class="when">' + esc(p.when) + "</div></div>" +
+          '<div class="post-head-side"><div class="when">' + esc(p.when) + "</div>" + menuHTML + "</div></div>" +
           titleHTML + '<p class="body">' + linkify(p.body) + "</p>" + img +
           '<div class="post-actions">' +
-          '<button type="button" class="act-like clay-1 clay-press' + (p.liked ? " liked" : "") + '">' + ICON_HEART + "Curtir · " + fmt(p.likes) + "</button>" +
-          '<button type="button" class="act-comment clay-1 clay-press">' + ICON_COMMENT + "Comentar · " + p.comments.length + "</button>" +
-          '<button type="button" class="act-repost clay-1 clay-press' + (p.reposted ? " reposted" : "") + '">' + ICON_REPOST + (p.reposted ? "Repostado · " : "Repostar · ") + fmt(p.reposts) + "</button>" +
+          '<button type="button" class="act-like' + (p.liked ? " liked" : "") + '" aria-label="Curtir" aria-pressed="' + (p.liked ? "true" : "false") + '">' + ICON_HEART + '<span class="act-n">' + fmt(p.likes) + "</span></button>" +
+          '<button type="button" class="act-comment" aria-label="Comentar">' + ICON_COMMENT + '<span class="act-n">' + p.comments.length + "</span></button>" +
+          '<button type="button" class="act-repost' + (p.reposted ? " reposted" : "") + '" aria-label="' + (p.reposted ? "Repostado" : "Repostar") + '" aria-pressed="' + (p.reposted ? "true" : "false") + '">' + ICON_REPOST + '<span class="act-n">' + fmt(p.reposts) + "</span></button>" +
           ((p.remoteId || p.communityPostId)
-            ? '<button type="button" class="act-share clay-1 clay-press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>Compartilhar</button>' : "") +
-          (((p.mine || (typeof isAdmin === "function" && isAdmin())) && (p.remote || p.communityPostId))
-            ? '<button type="button" class="act-delete clay-1 clay-press">' + (!p.mine ? "Remover (admin)" : "Excluir") + "</button>" : "") +
+            ? '<button type="button" class="act-share" aria-label="Compartilhar">' + ICON_SHARE + "</button>" : "") +
           "</div>" +
           (typeof stampsHTML === "function" ? stampsHTML(p) : "") +
           '<div class="comments">' + comments + "</div></article>";
@@ -5455,6 +5999,31 @@
           $$('[data-post="' + openCommentsFor + '"] .comments').forEach(function (box) { box.classList.add("open"); });
         }
       }
+      function closePostMenus(except) {
+        $$(".post-menu").forEach(function (m) {
+          if (m !== except) {
+            m.hidden = true;
+            var wrap = m.closest(".post-menu-wrap");
+            var btn = wrap && wrap.querySelector(".act-menu");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+      document.addEventListener("click", function (e) {
+        var menuBtn = e.target.closest && e.target.closest(".act-menu");
+        if (menuBtn) {
+          var menu = menuBtn.closest(".post-menu-wrap").querySelector(".post-menu");
+          var willOpen = menu.hidden;
+          closePostMenus(willOpen ? menu : null);
+          menu.hidden = !willOpen;
+          menuBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          return;
+        }
+        if (!(e.target.closest && e.target.closest(".post-menu-wrap"))) closePostMenus(null);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closePostMenus(null);
+      });
       document.addEventListener("click", async function (e) {
         var like = e.target.closest(".act-like");
         if (like) {
@@ -5506,6 +6075,7 @@
         if (del) {
           var pd = findPostFromEl(del);
           if (!pd || !requireLogin("excluir")) return;
+          closePostMenus(null);
           del.disabled = true;
           try {
             var table = pd.communityPostId ? "community_posts" : "posts";
@@ -5662,10 +6232,11 @@
       }
       /* curtidas e comentários reais de um conjunto de publicações */
       async function fetchInteractions(ids) {
-        var out = { likes: {}, likedByMe: {}, comments: {}, likeRows: [], commentRows: [], likeFallback: {}, stamps: {}, myStamps: {} };
+        var out = { likes: {}, likedByMe: {}, comments: {}, likeRows: [], commentRows: [], likeFallback: {}, stamps: {}, myStamps: {}, ok: true };
         if (!sb || !ids.length) return out;
         try {
           var lr = await sb.from("likes").select("post_id,user_id").in("post_id", ids).limit(1000);
+          if (lr.error) out.ok = false;
           if (!lr.error) {
             out.likeRows = lr.data || [];
             out.likeRows.forEach(function (r) {
@@ -5673,7 +6244,7 @@
               if (currentUser && r.user_id === currentUser.id) out.likedByMe[r.post_id] = true;
             });
           }
-        } catch (e) { /* sem curtidas carregadas nesta visita */ }
+        } catch (e) { out.ok = false; /* mantém curtidas já carregadas */ }
         try {
           var cr = await sb.from("comments").select("*").in("post_id", ids)
             .order("created_at", { ascending: true }).limit(1000);
@@ -5749,6 +6320,7 @@
         return out;
       }
       function applyInteractions(post, inter, targetId) {
+        if (inter.ok === false) { post._interUnknown = true; return post; }
         post.likes = inter.likes[targetId] || 0;
         post.liked = !!inter.likedByMe[targetId];
         post.comments = inter.comments[targetId] || [];
@@ -6689,6 +7261,8 @@
       var ICON_MUSIC_SM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
       var ICON_USERS_SM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
       var ICON_VOLUME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+      var ICON_FLAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>';
+      var ICON_BAN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>';
       var ICON_PIN_SM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3z"/></svg>';
 
       /* Rádios online com transmissão pública aberta (stream direto). */
@@ -6728,6 +7302,19 @@
       var signedTrackUrls = {}; /* path -> url assinada */
       var musicRenderSignature = "";
       var reportTarget = null;
+      /* Miniplayer: a música mora fora do painel da sala, fixa na tela,
+         e continua ao navegar. musicEnabled = ouvindo a sala aberta. */
+      var mpState = { room: null, source: null, signature: "", playing: false,
+        expanded: false, title: "", thumb: "", wantPlay: false,
+        spotifyController: null, spotifyReady: false, spotifyFallback: false,
+        ytReady: false, ytStarted: false, ytError: false, spotifyStarted: false,
+        fallbackRadio: false, promptExpanded: false };
+      var mpMetaCache = {};
+      /* Boas-vindas: uma vez por sala nesta sessão, sem spam ao reentrar. */
+      var welcomedRoomIds = {};
+      var roomSystemNotes = [];
+      var seenJoinKeys = {};
+      var joinSessionNonce = Math.random().toString(36).slice(2, 10);
 
       function roomById(id) {
         return allRooms.filter(function (r) { return String(r.id) === String(id); })[0] || null;
@@ -6824,6 +7411,14 @@
         else if (isRoomMember(room)) html += '<span class="room-badge">Você participa</span>';
         return html;
       }
+      function roomBadgesSlimHTML(room) {
+        var html = room.is_private
+          ? '<span class="room-badge private">' + ICON_LOCK + "Privada</span>"
+          : '<span class="room-badge collective">' + ICON_GLOBE + "Coletiva</span>";
+        if (room.music_source) html += '<span class="room-badge music">' + ICON_MUSIC_SM + esc(roomMusicSourceLabel(room)) + "</span>";
+        if (room.is_open === false) html += '<span class="room-badge closed">Fechada</span>';
+        return html;
+      }
       function roomCardHTML(room) {
         var count = roomMemberCount(room);
         var member = isRoomMember(room);
@@ -6916,23 +7511,50 @@
           '<button type="button" class="btn-light clay-1 clay-press" data-room-action="all-rooms">Ver todas as salas</button>' +
           "</div>" + body;
       }
+      /* Colunas da sala sem o código de convite: ele só é buscado para
+         salas do próprio dono, nunca na lista geral. */
+      var ROOM_COLS = "id,name,topic,community,is_private,is_open,owner_id,created_at,music_source,music_url,music_label,pinned_notice,welcome_message";
       async function loadRooms() {
         if (!sb) { roomsState = "error"; renderRoomsList(); return; }
         if (roomsLoadingPromise) { roomsReloadQueued = true; return roomsLoadingPromise; }
         if (roomsState !== "ready") { roomsState = "loading"; renderRoomsList(); }
         roomsLoadingPromise = (async function () {
           try {
-            var res = await sb.from("chat_rooms").select("*").order("created_at", { ascending: false }).limit(100);
+            var res = await sb.from("chat_rooms").select(ROOM_COLS).order("created_at", { ascending: false }).limit(100);
             if (res.error) throw res.error;
             allRooms = res.data || [];
+            if (currentUser) {
+              var ownRes = await sb.from("chat_rooms").select("id,invite_code")
+                .eq("owner_id", currentUser.id).limit(100);
+              if (!ownRes.error) {
+                var ownCodes = {};
+                (ownRes.data || []).forEach(function (r) { ownCodes[r.id] = r.invite_code; });
+                allRooms.forEach(function (r) {
+                  if (ownCodes[r.id]) r.invite_code = ownCodes[r.id];
+                });
+                if (activeRoom && ownCodes[activeRoom.id]) activeRoom.invite_code = ownCodes[activeRoom.id];
+              }
+            }
             var mres = await sb.from("room_members").select("room_id,user_id,role").limit(2000);
-            roomMemberCounts = {};
-            myRoomRoles = {};
             if (!mres.error) {
+              roomMemberCounts = {};
+              myRoomRoles = {};
               (mres.data || []).forEach(function (m) {
                 roomMemberCounts[m.room_id] = (roomMemberCounts[m.room_id] || 0) + 1;
                 if (currentUser && m.user_id === currentUser.id) myRoomRoles[m.room_id] = m.role || "member";
               });
+            }
+            /* minha participação: consulta exata da minha conta, sem
+               depender do limite da lista geral; erro mantém o estado */
+            if (currentUser) {
+              var mineRes = await sb.from("room_members").select("room_id,role")
+                .eq("user_id", currentUser.id).limit(500);
+              if (!mineRes.error) {
+                myRoomRoles = {};
+                (mineRes.data || []).forEach(function (m) {
+                  myRoomRoles[m.room_id] = m.role || "member";
+                });
+              }
             }
             var authors = await fetchAuthors(allRooms.map(function (r) { return { user_id: r.owner_id }; }));
             Object.keys(authors).forEach(function (id) { roomProfiles[id] = authors[id]; });
@@ -7106,7 +7728,7 @@
               music_label: music.upload ? null : music.label,
               pinned_notice: $("#crPinned").value.trim() || null,
               is_open: true
-            }).select().single();
+            }).select(ROOM_COLS + ",invite_code").single();
             if (!res.error) room = res.data;
             else {
               lastError = res.error;
@@ -7125,8 +7747,8 @@
                 : trackNameFromPath(paths[0]);
               var upd = await sb.from("chat_rooms").update({
                 music_url: JSON.stringify(paths), music_label: label
-              }).eq("id", room.id).select().single();
-              if (!upd.error && upd.data) room = upd.data;
+              }).eq("id", room.id).select(ROOM_COLS).single();
+              if (!upd.error && upd.data) { var keepCode = room.invite_code; room = upd.data; room.invite_code = keepCode; }
               else { room.music_url = JSON.stringify(paths); room.music_label = label; }
             } catch (upErr) {
               toast("Sala criada, mas o envio das músicas falhou: " + friendlyError(upErr) + " Você pode enviar de novo em “Música da sala”, dentro da sala.");
@@ -7179,7 +7801,7 @@
         var btn = ev.target.querySelector('button[type="submit"]');
         setSubmitBusy(btn, true, "Procurando a sala…");
         try {
-          var res = await sb.from("chat_rooms").select("*").eq("invite_code", code).maybeSingle();
+          var res = await sb.from("chat_rooms").select(ROOM_COLS).eq("invite_code", code).maybeSingle();
           var room = (!res.error && res.data) ? res.data : null;
           if (room) {
             if (room.is_open === false && !isRoomMember(room)) {
@@ -7254,37 +7876,42 @@
         activeMessages = [];
         activeMessagesLoaded = false;
         reportTarget = null;
-        musicEnabled = false;
-        currentTrackIndex = 0;
+        if (!mpState.room || String(mpState.room.id) !== String(room.id)) currentTrackIndex = 0;
         musicRenderSignature = "";
+        syncMusicEnabled();
         renderRoomDetail();
         renderRoomsList();
-        var detail = $("#roomDetail");
-        if (detail) detail.scrollIntoView({ behavior: "smooth", block: "start" });
         await Promise.all([loadActiveRoomMembers(), loadActiveRoomMessages(true)]);
         startRoomPolling();
-        subscribeRoomChannel(room);
+        subscribeRoomChannel(room, function () { announceRoomEntry(room); });
+        announceRoomEntry(room);
         if (opts.listen && room.music_source) enableListening(true);
       }
       function closeRoomDetail() {
         stopRoomPolling();
         stopRoomChannel();
-        pauseLocalMusic();
         activeRoom = null;
         activeMembers = [];
         activeMessages = [];
         activeMessagesLoaded = false;
-        musicEnabled = false;
         musicRenderSignature = "";
+        syncMusicEnabled();
+        document.body.classList.remove("room-open");
         var detail = $("#roomDetail");
         if (detail) { detail.hidden = true; detail.innerHTML = ""; }
         renderRoomsList();
       }
       function leaveRoomsView() {
+        /* Navegar para outra aba não para a música nem fecha a sala:
+           o miniplayer continua e a conversa segue sincronizada. */
         stopRoomPolling();
-        pauseLocalMusic();
+        if (activeRoom) document.body.classList.remove("room-open");
       }
       function resetRoomsState() {
+        closeMiniPlayer(true);
+        welcomedRoomIds = {};
+        roomSystemNotes = [];
+        seenJoinKeys = {};
         closeRoomDetail();
         blockedUsers = {};
         reportedMessages = {};
@@ -7301,21 +7928,33 @@
         var detail = $("#roomDetail");
         if (!room || !detail) return;
         detail.hidden = false;
+        document.body.classList.add("room-open");
         detail.innerHTML =
-          '<div class="back-row" style="margin-top:0"><button type="button" class="pill-btn btn-light clay-1 clay-press" data-room-action="back">← Todas as salas</button></div>' +
-          '<div id="roomHead" style="margin-top:14px"></div>' +
+          '<div class="room-topbar">' +
+            '<button type="button" class="room-back" data-room-action="back" aria-label="Todas as salas">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>' +
+            '<div id="roomHead"></div>' +
+            '<div class="room-panel-tabs" role="group" aria-label="Painéis da sala">' +
+              '<button type="button" data-room-panel="music" aria-label="Música" title="Música">' + ICON_MUSIC_SM + "</button>" +
+              '<button type="button" data-room-panel="members" aria-label="Quem está" title="Quem está">' + ICON_USERS_SM + '<span class="room-tab-count" id="roomMembersTab">1</span></button>' +
+              '<button type="button" data-room-panel="owner" aria-label="Gerenciar" title="Gerenciar">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg></button>' +
+            "</div>" +
+          "</div>" +
           '<div class="room-layout">' +
-            '<div class="room-panel clay-2">' +
-              '<h3>' + ICON_CHAT_SM + "Conversa</h3>" +
+            '<div class="room-panel room-chat-panel clay-2">' +
               '<div class="msg-list clay-inset" id="msgList" aria-live="polite"></div>' +
               '<div id="roomReportPanel"></div>' +
-              '<form class="room-composer" id="roomComposerForm">' +
-                '<textarea id="roomComposerInput" maxlength="1000" rows="1" placeholder="Escreva para a sala…" aria-label="Escreva uma mensagem para a sala"></textarea>' +
-                '<button class="pill-btn btn-yellow clay-1 clay-press" type="submit" style="padding:12px 24px">Enviar</button>' +
-              "</form>" +
-              '<p class="hint" id="roomComposerHint" style="font-size:13px;color:var(--dim);font-weight:600;margin:8px 2px 0">Seja respeitoso: nada de spam nem dados pessoais de terceiros. Você pode denunciar e bloquear quem passar do limite.</p>' +
+              '<div class="room-composer-wrap">' +
+                '<form class="room-composer" id="roomComposerForm">' +
+                  '<button type="button" class="room-rules-btn" id="roomRulesBtn" aria-label="Regras da sala" title="Regras da sala">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>' +
+                  '<textarea id="roomComposerInput" maxlength="1000" rows="1" placeholder="Escreva para a sala…" aria-label="Escreva uma mensagem para a sala"></textarea>' +
+                  '<button class="pill-btn btn-yellow clay-1 clay-press room-send" type="submit">Enviar</button>' +
+                "</form>" +
+              "</div>" +
             "</div>" +
-            "<div>" +
+            '<div class="room-side" id="roomSide" data-active="music">' +
               '<div class="room-panel clay-2" id="roomMusicPanel"></div>' +
               '<div class="room-panel clay-2" id="roomMembersPanel"></div>' +
               '<div class="room-panel clay-2" id="roomOwnerPanel"></div>' +
@@ -7332,6 +7971,10 @@
             e.preventDefault();
             $("#roomComposerForm").requestSubmit();
           }
+        });
+        var rulesBtn = $("#roomRulesBtn");
+        if (rulesBtn) rulesBtn.addEventListener("click", function () {
+          toast("Seja respeitoso: nada de spam nem dados pessoais de terceiros. Você pode denunciar e bloquear quem passar do limite.");
         });
         syncComposerState();
       }
@@ -7352,15 +7995,17 @@
           codeHTML = '<div><span class="code-chip">Código de convite <code>' + esc(room.invite_code) + "</code>" +
             '<button type="button" data-room-action="copy-code">Copiar código</button></span></div>';
         }
+        var subParts = [];
+        if (room.topic) subParts.push(esc(room.topic));
+        if (room.community) subParts.push(esc(room.community));
+        subParts.push("Aberta por " + esc(roomOwnerName(room)) + " · " + esc(relativeWhen(room.created_at)));
         head.innerHTML =
           '<div class="room-head clay-2">' +
-          '<div class="room-badges">' + roomBadgesHTML(room) + "</div>" +
-          "<h2>" + esc(room.name) + "</h2>" +
-          (room.topic ? '<p class="topic">' + esc(room.topic) + "</p>" : "") +
-          '<p class="topic" style="font-size:13.5px">Aberta por ' + esc(roomOwnerName(room)) + " · " + esc(relativeWhen(room.created_at)) + "</p>" +
+          '<div class="room-title-line"><h2>' + esc(room.name) + "</h2>" +
+          '<div class="room-badges">' + roomBadgesSlimHTML(room) + "</div></div>" +
+          '<p class="topic">' + subParts.join(" · ") + "</p>" +
           (room.pinned_notice ? '<div class="pinned-notice"><b>' + ICON_PIN_SM + " Aviso do dono:</b> " + esc(room.pinned_notice) + "</div>" : "") +
           codeHTML +
-          '<div class="card-actions" style="margin-top:12px"><button type="button" class="voice-soon-btn clay-1 clay-press" data-voice-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voz na sala<span class="soon-tag">em breve</span></button></div>' +
           "</div>";
         syncComposerState();
       }
@@ -7373,6 +8018,24 @@
         if (d.toDateString() === today.toDateString()) return time;
         return d.toLocaleDateString((window.HN_LANG === "en" ? "en-US" : window.HN_LANG === "es" ? "es-ES" : "pt-BR"), { day: "2-digit", month: "2-digit" }) + " " + time;
       }
+      function roomNotesHTML() {
+        if (!activeRoom) return [];
+        return roomSystemNotes.filter(function (n) {
+          return String(n.roomId) === String(activeRoom.id);
+        });
+      }
+      function noteHTML(n) {
+        if (n.kind === "welcome") {
+          var custom = activeRoom && activeRoom.welcome_message
+            ? String(activeRoom.welcome_message).trim() : "";
+          var text = custom
+            ? '<p data-i18n-skip>' + esc(custom) + "</p>"
+            : "<p>Que bom te ver por aqui! Boa conversa \u2014 respeito sempre, sem spam nem dados pessoais.</p>";
+          return '<div class="msg-welcome"><img src="data:image/webp;base64,UklGRnIjAABXRUJQVlA4WAoAAAAQAAAA1QEAwQEAQUxQSKsDAAABDzD/ERFCbm09mSSJg4FJCIRCaLCZEQqbASZ7DouMrkIgATP7Y0T0fwJgcsVHDxL7E0pI+GoElDcroL15ATjIL40odnlEs6sjll0fcexw1HOLQ4FbHkLFrIxpZm3MMOtjlhmOO16R4HllQuBVCMirUhSrRtGsOsWwQqrlFEmOUyJ5TpkUOBUScqo0zajRDKNOc4yQHiShYhNnGDZphmeTZ6DnUqYgeknoWNRZqDi0aZZDnxYkoWKA8826uMCuSwu8pLAuL0C1rKzQksyyusIuayucJL+srwiScBkKimuUJL0obcssytuyi8q23KIqqa3x++prwpXg4jXxUGmVupC8Mb2kHKpuzCxph+r3hWeK95XuKx+q3Fe9r3ZffWf6PvC64tbUntJ95a3BY0Elp6MRExH9hMIkIwYxBREFhIeGiEpKR0RNqzwiIqIRkj6skPzhhJQPT2s8qqT2EYR0Sfi4lc4iSkpPSkSWVGYhi/qkT+IBoEkJANAl4aS4u/hiJCQxHiDPSusCQJFUJTVJXRLOyhyipPSmBeQ3ww6hvGkBVVKbVjigoB+Sfg4ofr8kjZLqBcGZwiW0Q/hDuUvonOyhzKH0oRQJDwGCwqH8oRwp3o85lJakSOl6ApzJ0zIjt5UiqTIytCapM9I0ZKxIkROQE6NAy4w8rTBytHoGS2uMDK1LQsaKFCUlRgEEeVpm5GiFkaVVSY2RkaRpnZGiId8A5MjIS3K0JCkzMrTCSNMqIyUoAL3x8RM6HyfJTkC+hhYZKUEB6ImPn5D5OElmQjmCmlAltUN1PnoveKbIyNDSofIZLK0cqp7B0dqh+hn8VvBM8RCBlA6VD4E7KadQG6n31VjpO+gXZDaCX6nIy36pnCRLSLzcN5j/YxW+3eIx8Argwvp9NV6KUA9VJOVDJUlREojqkqqkLCki/hYD1VY5AP91gq9A+ZYIX718Of4e0uW4e4hfKmBjD2V20++rcdGHUlPq3cDUsr+wnXyoxMRLcnPi/uwc2J+Z1A/VeGhJalKleUgTgIsBYFNoCqCSwqxMA4AixQFAIvlZaUokuVmRZAAAOsXOApL6aELgs1LMtD6lcGkE/5ApaloluIfIpRDsA1CAiXnqY2FeJuinNubnJYJ6qmNuXiTAcxmz82AsvOQxs6AP+Zc0phfUIfcSx9SCMmReYAwW5jl9JKxIQ+qtjrgVMATvZcQu6QN+II/oJW3ADcQRtaQMmAEYCLA0DaiR9ubWxLcAo+XN0gAAVlA4IKAfAACwrQCdASrWAcIBPqFQokymP6MiJFV5Y/AUCWVu/ELYhT9P48Ah/TR/2H+A12zvH9l/bD8zOlv34+afpHlR618/jxL9k/6XSN8wL9Vf16/wHx69B3mD81L/Z/sf75v6/6gH8+/6PWkeg9+1vpzey/+6n7fZh34x/u/9l/ZXwA/yP9+9J/L56U9h/x46Hjzv4E/j+ur+o7yeAF+Qf1fdJ7W+gF3+76nUm7+ewB+tfp9/x/CE+/+oD/Nf8H+vHsAfWfnr/QP9R7B37E+kv///bP+3v//9y79jP/+OIuhh29EqfxwN0H7yqCjv+3+NJmzLyl7YDlHYn+PQsW4p2qTSqomXNRdEOqJvouiHVDuiE0bek7E9OIdi98Ng+oG44NG9G33+tT/vFr4e2R030XRDqib6Ln0dyDlaqHQzHZa+GjsAQJsf33aqH/YLiuf59T8hq/FOaucxSC+VmQNN9F0Q6om71cWYT7BwkjAfxYS+5YMoQ+VpKEiclWXQgYmy6el91fxw6IdUTfMK9UbZigp5qqxkRN9F0Q0U4pV9UGiq+/AEH8As/ph3KoVcFvlxIi47u6OHRDqiZ0HRxXIBvi9bjoYdy5jeClYj19zAjo2IE/ni59JT8/KROptOK/4nKLHg9uXMb5hXxARBDswoMxusB2FrEyW6C0Q79IL6F6+rYmyr9FN8zi310fIfYBttXG0kiHPh7ZmYYch02hIm7/HJLg/kwIHyeSBT9WzWG0Ny0WRVIrwF7/ZH17L+Ser9bgZgDflzPYq5ijYGhatx9A6pJ8xDtcO5cQbnXZ830yvHLIIUe2Xs7+mk5VGhRbAv/Vd5Vbq8MfX0OVXHW/oOIVJspo+dqa/QZYCi46+QaLgY8Bufa0YIjohm9bEMgRmUSFm6kErzAdIuEy61MWmLYxPxSO/7ThFe5Y0dmK1Z+rUZL+cUtofu4dlu5jeLe6/QzF1umoXQq1mj3FtSgWPQoWAFsIDRmfa8Lh7AKvKLa9ZJEsOZX7KsbdKQzai16IeiXWyHUzkeLRUD3qa8JDqbQtanob1iEaTmihJZ/TDoJhXuRM92yabN9cSNKIWPGX0QOGsmG6dpZXjbYxvouiHVE3iJhO+yyvyDj7/gms8j30SVbuKp87/nEhiwVW9MsCz+mHcuYzqPrccFjxVfYsUKl94H9SeOBH7uPc5xWwqxVSYnTfRdEOlLTCZQxUK/8rTu7c1Dohoi0MPYSv1EgB7IeIDLz3NwZzHcuY30XRDo9xzpuPolFRrbOHQ80oHBZlnZjJjgAnOwJBnemJjfRdEOqH6D1bMJcgckV91BdCrSvYD5HG6mJAi7hdS1FGSDxMb6Loh1RN43THoK/Axrj3twCquXoJ8VjSFGwWGdVAw7lzG+i6HnVf9Ig7SGJjKEWSu5auW4/t3u6zVlI3Z52pQU30XRDqib6Le00troO+h6mpBY1E3f14WrQV4zVrlLbHOmvkTG+i6IdUTfM4wUSMkIh1RMwpoHjmxGHpAcHopL+X1NoCWwLORDqh4DHf5JIEu0l+WtEcb1XKdPZ3cNYhpBucdDDnPU3VjaHOSJw3R53kPz1SYig35RprK6xHsfRc/p4Yg1slz/+JKDDuVdZUmZLraFED5gv+SpKjzq+7AVierkvwmHcuXx+2HfaOybUK7rezQ54gVomhHALeICsGKt4jfenrs2mGVyyplL6SlZmuKNy41kCZ2l6NS7aSMn9MO5XPsY3PDe/qTghowq8cXYnXGCV0Qxn4iz7Q4FzazyB71wrEoTe6Yg3dF/UW3gHPWGfP1AinLYCbg4/4B6om/AzqFY8FkmEJE30W/7gBwoDwPwaEqk95VuCZi7yDTRpvaNNPF6H5Xi38O5UAAA/vw8e/9iu1PMMcU33kzAtmKNnT34ZXTEq5yp2a/+sB3/HGdX7N4GlmCx6BJ8LXo0EG4w34I+kyWNLCZ/ucLgt8nBCHAmdFXFKL8b930qy/z9N1gH0nHTUhshlw8hrxCHQZqIX1WPpetn1WO0ZTx2DaNZQ5pSDUeqbXwHFUru5ss3sEmqK+ilMpXF05tJwrGS77tmocYLmeww+seWlS1RNHEB8tmUhOXUDWUAysCR1sCGCGLZb5KmZEpnJtZ0SzQSCSbccgji/VWfFztiEE7DCTPdGGNO4Fny6dUcsnV02UnJm4UpnGz7rL1OPBp20jAJhnk0SBc4vylWxrb/Dgqd5Lax/4aycwsIIdEKujZilEJK0Tnat7lVEa/SvfaszoAttyRuhocAHLv9fSQRz26nfi9jnzlapayU8ufs1PfI6pWgBzu6yeiKgLQZ/Ol/D5sKhGlsHnLGpWFAixN3AniR3fpuhQ2E7wC88cPBmRZkOMTMf6VVgTHD/FT9NUQmDpoUXLvi1Ir8fQt6dRhdcqqikO5B+VRk9UMH6NMLxPbKZG7CNvm41tyJOtvShASXn3L+SB+TOVV2gZ5ks8hJ2Pxkf5SD+qtKOHeRTXTqVCBVcFACQVnGFStrEDa1R+tUhytcBK9xPa3dnXBmBmxJO2QRdkGnLAKz6iAB7y45v3K71SirrsCGxI8Raxl/43jWUsnWOWHDxbS0PvhTeNfG5YxSMdkKlOgJ0DWTjn8Gc85pd51r5JgzRfsygtvAEto/wCczG2kkw2QiDqEX9Ois7iL5Zq3Dp3h/OkjAQ/3Q+nmApfFktpuoBWxNfYFgIxg19afnyOLiE6HJWd8Swt3MnHW8WcLj7pelTrkAW/TxaRILDclFJsoMausiyFvrpv3/cCtTdX72XkQi86pkiSW/0ya7yvXVgJggXP5A9tFjf3HteBLeWZKkCZsSsW+QbkhN9DM0ZBKEMa+FRBbHWqImnvrf8T9879T/DLHGJ2uAi79Ty9GyvplJDxF7U3R7P1LJ+0aDuRvOPeP9DI2xpQ/MqC/56yUWmCqK2Ylln0bAEvqpff5bYtauINV/2hrY5Uepg7YVbqs7b2WOx5ubQcIV42rkD6K1108/COEWHqPI9ixyajLvPlgXGHBWiD0B7+uhy+qfrbKdh912QNN/eHAA2NuRRO6Iekx/L0//dCI7l53QHD9fOkxiZq26kemEcJc8FEeWbaEwSYqRHeIJG0zfmUI/6VbldGvuAcMAV8jbVVJ8HBuVdzAXVVYTOUz/PyWveT4Y1tE5x9krX1tNglNOT8pVxGhzEcKDt8oBxi80FB0QRPrgY6P+T7ma16cUHmybKE7GKgcxC4rJ7LyCMv0PsJRvmqvVLi6QnORFDBVCOvGsU8xUE+eEglO6kxxtXPUgsuvXCxj1N2f++ERDLJLNN9flEQE4+bMQPPnV5VVrvLv21MCcC908yt3boxb6skjj4HshHHu4rv7JEJzfl7V+JT6YOiouqOTrFgOYYwLIhsgFB8ATMY2DUhAgQxZgjFSgm7m+cnG5iE/lGL4n22HoNe0OvIaI0sp6GUxg7ONr2zEG3IECjw6dxt9j9M0WsoqfovBygkbHxRxpPv236tQEtbsCqpKlI3UqdTL9mIfUIkjzGUwdc7eFY15x14srCOdUH41Onua2p3zph/9cENIKsg+9spZfqIIqCnqRh3fh3O03BAhXvAAS27IiANSDSNMgu6xsILwiZ1zcJh3StdZep5WDGkpJ9NK8ML7hPGRdxCPbUW54jeyk8GaFSAunWeuoGfMoY4+tTRyfkm1d82A6jZiDxdSpC82IKS5aHpTBrSZGVrHO8534DhcG4ukHegn66faaEwdKYJ3EfYCwwAyPkY2r0xjkx2WsTBjeL8KZ13WiiQABYplCJkNkX088wX/27gpF8jHHzBnLRSAEe0/eO+scC72+tMXKjeEGJ2Kt9c3P6ZB/IRNm1hj/W/Ah7+QhO0BTO/cE9czV0IFsBJ65c0+srn+iSFaatJxTUSSVccYQ/vhxZIIjdqLgxzyeo4xsHAJwR4vuTrc8h7pLgQ60G13CqNROr4ldMBGbIWwBb6WkOnto6igpwNNPIWa50ps0uf9bDn6z+f5eNytndEOUKNHkfEvs893C7rV3+qRvvjNWhy2G6ClwuPgr4vBMVqOsb/u7XfD1Z35RoqjrLYqAIqn8M7dTeodTwRY2unYa16tuivZooyCLRhou10EkQNwbuP3B3XNLVdK6CpzD8Lvz0YMdoB9Yp5Nu2s/SEoBTD+YhTZrpXWMOU36VD+g3v33lH25+Zn3T5X9//G6Hf0TQfKHY+Y7a8HVk7BqKpChQWtq5aswfDoBgV8B2iBnMhx542PvlSEATF0sko9a2J4t3h/aT0dfAvjnR70RpcgLZPUYHynTYGrW77PqYYZhbUgLcxvSoyNO381Kz4W7FMvo5M+bfQ5039/PdFDhBE5G/iJIEPZkeeSG9J6FZlp/UNk+AL7ht0CPuEALagp+YX3ZXlI/ndN5f9/D30Mw7v/jSnBdiL+zUSVh4hcM1SUyujIoMeoSMAHMxEJQiWvFkNhBcwBOaHaScklr1rdXHA6Ed6LgQGnEzVLbXGs8Qq2xANTKoPBtJfzGV8vbaQW9xXZirZdCtNYcKeHY8yMWYFksHpZlKFtGJ3P4tDNp/vquKp42+HzqiiNr6A/Cozl8uayPGmNly7KrrNFkfTDHbnskKqP+L/bShXGylKPmWCukXon4BTBSSC2lhJyYrt3+xCx3b17FDN1mqCTKP/d92Z9WfclK7YkI5EoBkuHyDgaxqQFjeHbRpfUL74EkWadAZxiEzxyTnXcNFhENTKLaJkwddZ9Ep6kNs8m+Lb2SMNqhuDCMDqBrxa3r3SdZw+sdCvfPYEJT7Y/DH2Sxy2w6OtlnrBQpVyWCZZao3FRvXAW4FN0rH2GiKy1AuppmtwFdCe1wyM2DMQuUYCz0++3HhxUMeY67huPiiT7Riwn7nvyVxIYmQsiasNc/MCuV9ZcnXYpqS9Oq8SKWmOEm5jRC05/Nx318jUUwQSpSVqTShdJTbpbCw7NHyt2qvrRE1Iti/3hi3CS/oeURsEOs6VHQvke47OM63+DkYD4Ik3wWBWL0pMpkNbN8p193gK1mgDBis0qZ0sx/0Ztv5kKsMbj9PT+DY5HM41at/PBfawbNLq1dlls9YHwJeIjHwm3yY8Uw6zaYN5z4C/zuOeTYqY6Xv2EVXEiHTUFmIeMeo3pf8rPnmQPoaXQ7KmsfVxgtngw+V6XRr1VF1yJU2Kf3q6pnldkHwbf0bbMjwsy8d9I7Nub3uuJjRmnKOeggPNPNP2FEFYz016iSG3SWeeNxXOEldYfkU9GCRMn99ClOc6+qCyoy1tPMPqOM/0haAevgaIr8+Te++hblFzey4Yij9CEP/899bsyjGOhq3iVK9d7uxKNjhVeiz+wINK8vuleXnm9qWXdgkGHOwiyUSg/sbvgvCNbbQ3f+ggUEH7m3CqPvNj+bMMNp4U9UovmtNUhqmWZaTEkli5VQTHHsPV3IpQLVdgzW400wyGabNlB/a6J4TzO6+2sOMUbgut8fBFc/WorXd7jK1q++y3W0bNMUsq+j8NugMtuisjsWeE7FUOPal1jbVwlIblgYZ1wFunOJcantCPiNTs+uJI1LVn3A3BWcGZwlsjXhurw6QpIyoqqx7jkc0BezzMh2He+bExmTL1uvATngSgxwsTxrKcfzKMYK/iwr/KWPFUKiRi1EyOsAbC655cR/YURZfDiJFoKok3p9q7nT/BGsWWiZymm7PgxfMhCFoG5KHBmdbC0Ctl0b5o/ifSPZ8eW8V7t2G6auxH7+0EjQYCYRIHcI3y/YpcdbxtI1T/0mxD2E5y0tJ6bqSOH/gCA1ibLcRwRTmfLv/q38U6xYmC2+JvCh9KYWBPhQy0/G16voTyuX2IeSiZjFFjdscpfzrAb7tOq2REhb3TxaEZia1BBqt9N9oIXlPHEOauYyVfTTkbxdC3nB85k5QgMEHdBeWMGwSQOcKeXpPFcgXOYqd5IXweuwNaLNufm37jzwG0FP7F4NQbHhksAGMdGSMoLHzwgESxWY96BSjidRcYEskhAq14sp470qJpgQrWTUQrUr0UCTQVpGk3zCFJtH16f9loXt4TUkqRYdEaR18IDG0gzg7Cg2svucEafNkfDsW2KJTIbp0m4IwqB6G9OQSPixeJX5NoNfHbdDrwBbtkuYYv99osVgNb4hWLKQ2vujtFAx+HKe2bgRolH9ncmzUhGZcmgNOz31m8BwVouVLsA1S8XggJkZmrS9mapQGdEQln5+OL5MyMgzSBborwBjBql6K3U8LTSKSHQBuoyGqk85FruLE7/QpmHUK5kJ+jcB//iPHZ56y9AkbwDxVvmqSa0zta+HmffE5RJcxjzykKyuYhZkH93xoxVXiLH3YxMKkzhUOCyRBg3wFZQ9Hn38MGVciT6jeeVvMSC7X3CKIaf/Zysk09OBJdZw/qYvpPdhItGYvuPkZ8aWx2TlYr+Yi4ooP1KfJJCl4wH9nSkuTl1/zxZ8LIeKncvFX0v7SY0K3N1v6wIPLBJ2yDxfEBAK3msDxDs8w8XfkWTJXAKH0iPSesd9mYl25QLS/gl1qINEA36EncspkDdcDDP/bZkfp8EYePjsN9X0gBqiWmxUPidmNXz0ZqaVrZa3wSZ1zMSTZPLQzqpFVe6uP9erKJMGcQEHlhmLff9Tlo3heK2AL/oEUf5znaPfxrtxddjqtT69W8TSTWByTeYCtckFPvkhHVKms0bn2+OU95wKVgYF7x+TijuVCYkQjhYdiIPqIsw7X4+mouD2rwfmUOQMhebtG1zJma0sgmPweFeNXDhIb8DGM8O0qe9ycltbNNHTFeKbPeMdnxpiS9wzd/m0Hy2GtIP2su8ILsKcH6r2+5pMbj+5PG2C1T3shDE+0q6rCkfPiIwXUZbZmBuTMD1sRltWNQoIMIsuH3qQpsCXbBaAX8kTlyG0cFhtUJ+YkJ4ZsA5PpQCDAeAbFwScaJ6Dz/TTujPybbMIR/2/8WG3GGn+n+bNbKWAQLEmuxjW2GARaPE0jTFHBa+hCFGLKOgNC6Pb7O+dDua4F90mLwGq2TJZk7E8kSPEhyGIRDnvevQZqLuvHxzxzc9qgXJX3NN059GGY5ED2r0tDriX83uwSmAOJLrDuiknlw7sCPv9P7pIgo5Z7bAbFyzhSzi5m0gHCzo7zEdsnUO3c1Z8E66j9CuhkFtxM0HYP0u83Pza+ZU65PF5GqZE/M1JUQJefw1NIxVl+EgA/bjIxMVrbc+TdJ/elJ0l1U2eZC8ACiSXx0X7O036AUXTXmr6+TonL98GV4eUr8hJMdhTxGsgwHdTOgocQ5nMWu04+mVSAelC7zGtirTlAjx19amLUHre3B8/jvuTNEcXexhvlrKJgW1Mmo6pASiBdY268LObXnFZLVHrzQzbPRQOXLL3Z4cnimkKQrNjNVpLzGMXEyElripikcUB1IrWlBrBUehlPupdHNXSQ65/eqdN5oJ1gwQrPnaL5duv2TGj9vq6v9ucYckcSOU6u2goQS4MVdn91bvyfIbptviu8Rm4HS52LQS/GEIbrs0Aru4kA7vSdcuyz28Wp6wvj9RdetHpwUhcZuu+0FQD5ons2GbwumyJzzdhgcjxHhaiavYRKONtpkbjT1HjcHZoFZqdaLAYwgIO45ehHK4VvLrK96MGTXFOqfkXd5QvB2vNDCyYBjpspMZVDPOoU2wdb9KuFuTf2TFCD3eWHth8TOn1VSNxMrYIrmSn3p8Wm0uVmRtQJ4XDFUK7e3D0AStmflU0YTHu205v6sIdRWXj5pG09oFC3legZd3xEAAGUi0hP9bZDh/rmF0sApW6Y86CsD+pgY8t0jSS0MnC/0Ti+BEsWac0A8HYqWhrdn7lzJtJZ+gKM0ojzq2tc8OFhyuSDJO0+P0snBL0qIaDkil4QK+hAFgZxp4yxk2n/ZBfMl/6YA3NJ3sIFyY1XaN2jW0nLWtEvXmLs+WBK1APxawQ6cDrt/EhEQ/PIkA8rmjB/khEYNcb4pmAMaOWFuho+4/N5kDDASx4e7ILVOSdfW2gFSa4WdRquc8j8YRuIVTVoJpDSUT+za4dr1X2z75zuIubUlfCSpargrFC69ayiN2RSgoXUJ5Jx6Npv6MIEV77nSr/unAt8d4Jq+j+cf6Z4DWd/9uGHpgk57q/DWjvSnLM9thMJzEl+zvunbQ5e8JiidP+4poY/Fsf77pqzQinwrtkL0rXwRr82MJOJOoCgALMdvmNgOBney/8T0eaNTCdJDRYJhE4xTmVQ83TuXR3rwEBWH/9PHyjfb30mTXSlVr8Sdy2e35JsZl9vjZICI8RLYGC0QjrX95hOVedff3GEPO002zotMtIMO8sImfRQa0USmH5GSOWSvAkRMsERd+bz/dtuoFR4J+3uBJuLcAx6DzjhVWtrekK3Eey2KF177byRdAPtH6XU2XtTGL3aJEOjNeQNO9p0dX3Z3vTyDMZUgtdpACrcU8M8f9zdCjBzXJT0PKlTIBrUtYNWDebUgfgX/Udg842eTaNuW3bgr2RUfFHBaCgKq8fxDGQh7qJq8Ws5mwEJJEYGnSUZ/7E0PkYU0DGWytdQHnOtwP0ZMhSFyVqKqlzA+HG/bVfYhHMZaemMeA0yxnkXB/RASjxTLAONvaWhSB3WxRbAgAltfnZtxKu9DN+MD/fJP+OAGmSCg7kMby0CSs8lDAMr4K+AKgJgfPqkWxemSZQkQOTusDl7bgAAAGSqj5YmbtwRcBdaSww7KdPdh//9grT/jaur0wRCEn0PQ15y5E3auBKGCjynDk89PVo9/xB9W1ORz8XqVexieY+xeZRLd0F8Z6tRYGTNxQcQv5OFRbZHYBiC5g0DFed+aFd8KzKxGaZ1fr6hbTpoUxSv/cwm7fW2kvZeImx1OrpAuHyPrGQ+Lajqx3f+gfpb9xuGZ0UJCDH7o+kXrYoWPf7qDplsNTxewCbuXb+04lElHLZtIXulkugbL9S4SzBqMXLdizUiRWc4mrcIhC6jaKf25Lv1rHbKXDwAAALpqibkSlUgTYqkpTeAPMEWjcAjm6mwEoJnDwgIdHF3rGiDYCUZU8w+eqxLGP+Zs9N9eeZO/HRvDXx2VfBgVWGWtI0QCL6ajsHmBHcRQwzMf4qjWOujabdPPeVl0XxoZwg2Ot6JTWshrUHJGWwuJT12YSI8bhrsMTsHJTlkOU1P7/yqohbmF9jrh38EZWv9V7EP/ttG21ccgPppFjo0g46USIl7Qg3MIfsGsVBHe/BAcaPe+PFFADS5/gk0NAniAgE4IIbUBuL5/xfIZsfYAE9RrwwkMeeMe+xepBBfF57GvFVv5RQxK5tpxnkiiGC8czrrRjlSlH/F0Pg8pqwApExKnoySBtSkJUFJwPrgCaLTeBae6KAaZREfYDcI8GuwTZU0mD5U6vZ2WRaMUoAdm8Dvimc99MX+XDC7y1iXEacq1W/fpMJOqBKcMmzYWoI0AYKnhCgWCee+Jffk1NxCGWuS/DI/3ku2MeIHE4wG4QT15MuvSuV8VZJ0GhDzABVLqyLVOTnrneRlwMp8ETBpllr2zVZQm6slUALrWn9igXUAwWvN/e5V7sUBSLT6gCo53l5rlFwAMlVMt13OHOQt1AZSHILRsrbubAQoC790Tcw5v6PDxOve+/a6We/Cxl7huvaZBH60fGYL0j/mRSl//0h+QLVlhBs4AcBRBSX2xqcCfhwT6X6iXM/qYbQx/LVnGn7HDlx/O/kEIlolKrpyr9+aiBd2mM2+ITUiSymgkLzgNnUrc3DF0Yf3mEpa9IfJ3qtjJZxnsM2EnCKJrh7mj37ag1B8Tti62f69zTYTp7TYb/7GV0fsFEu5q30p1NDqpGyyfHXRvXaYhDrMIsB48DMk8Oq0QWzrTzVfXDEypLGYvlcpOLLUT0RQ46X12dJqQZZ/t+fEP2ywX3YwJeSLrj5e0d5kBANZNPxcAUS8qpHa6fUDc+aGdRjSiIDXKhTpmMbdx+Rz1Lr3REe12TyqSpiACljwPUeQHQt9xw/asJLzNJDCfqgXcV8qXxlqT7CnMYXA54r6f3t9G15Mb8xChX0H09HUoe1K2H1ZsPXZgKyhd5mUwmBexRb/UbtHZhU3MkQ9FdoeR8TpfOGgkIp8i3IaEzWn851NVLDcLVjTGix6dk5zKPyxnP2+/XqAPAz0C2nkzi3JoUfyfUa1vKSBPny9tq8/qIrXOH1nneHKZUSZlWw0vNczVbsjsZjI/pwBbl7zXKqv54jL7RwTbcdkJcuFSfxKmWu9GpyLexg3n6stWpR360mf+J1F77iMxpXyezrXFAjIsPEjtRImJ8NQAi7t3DMn4j9u4wMx18h2jyqLKQhC/57BqGYTAG+IY01NAUQ7Pd1O16cW0LZwM8HRIIGBobYmp144AyNbDt8aUjG46P6Up71wz4YjDzkSVQGg+oTzJG0CEwKqKBbqytW3cCE9Hbp1eMT2L2TW4heCsP9f12SA+tSubB6sc5Lk+n1IjhUElgNJI5FPahn89lbxFYve6LdsePQfbe2YxH1+6tkXwa3poIozoMJAnEY9BLQg9Hcy/wTpy9hzvyyp/PI9NPxQB0EWvInEKXHwEIN8JhKSvrktnJwWgjPB9pd+Mfi5YeUN8Dnt/x4folRtNxNrcpp4ey3TUxoyEcLGs2x3KDP+JBuVvd3585ZwJnu9ZlVbLw7nMVXR3DoQi/fdOhgtNrK+n11/fajvJXZb+wFVJKUP3/r8//DA+w6/QJ0q6I7VK+qPOagpPeokWqdDNJJ+B0BtcBVhFu/0h/iYfPl4UOk3bpRQAhGaTKJwPbfZkDCqBoAs4LIJkdyrS53Tbp9W8Ase7pNS9jzNuxp4xB45bP9PcAAAAA==" alt="" />' +
+            "<div><b>Boas-vindas do Nukito!</b>" + text + "</div></div>";
+        }
+        return '<div class="msg-system">' + esc(n.name) + " entrou \uD83D\uDC4B</div>";
+      }
       function renderRoomMessages(scrollBottom) {
         var list = $("#msgList");
         if (!list || !activeRoom) return;
@@ -7382,38 +8045,49 @@
         });
         var hiddenCount = activeMessages.length - visible.length;
         if (!activeMessagesLoaded) {
-          list.innerHTML = '<p class="msg-empty">Carregando as mensagens da sala…</p>';
+          list.innerHTML = '<p class="msg-empty">Carregando as mensagens da sala\u2026</p>';
           return;
         }
-        if (!visible.length) {
+        var notes = roomNotesHTML();
+        if (!visible.length && !notes.length) {
           list.innerHTML = '<p class="msg-empty">' +
             (hiddenCount
-              ? "As mensagens daqui estão ocultadas para você (bloqueio ou denúncia). Escreva algo para puxar conversa!"
+              ? "As mensagens daqui est\u00E3o ocultadas para voc\u00EA (bloqueio ou den\u00FAncia). Escreva algo para puxar conversa!"
               : "Nenhuma mensagem ainda. Seja a primeira pessoa a dar oi nesta sala!") + "</p>";
           return;
         }
+        var items = visible.map(function (m) {
+          return { at: new Date(m.created_at).getTime() || 0, msg: m };
+        }).concat(notes.map(function (n) { return { at: n.at, note: n }; }));
+        items.sort(function (a, b) { return a.at - b.at; });
         list.innerHTML =
-          (hiddenCount ? '<p class="msg-empty" style="padding:4px">' + hiddenCount + (hiddenCount === 1 ? " mensagem ocultada" : " mensagens ocultadas") + " para você (bloqueio ou denúncia).</p>" : "") +
-          visible.map(function (m) {
+          (hiddenCount ? '<p class="msg-empty" style="padding:4px">' + hiddenCount + (hiddenCount === 1 ? " mensagem ocultada" : " mensagens ocultadas") + " para voc\u00EA (bloqueio ou den\u00FAncia).</p>" : "") +
+          items.map(function (it) {
+            if (it.note) return noteHTML(it.note);
+            var m = it.msg;
             var mine = currentUser && m.user_id === currentUser.id;
             var pr = roomProfiles[m.user_id] || {};
             var name = mine ? displayName() : (pr.name || "Viajante Hi Nukito");
             var tools = "";
             if (mine || isRoomOwner(activeRoom) || (typeof isAdmin === "function" && isAdmin())) {
-              tools += '<button type="button" data-msg-action="delete" data-msg-id="' + esc(m.id) + '">' +
-                (!mine && typeof isAdmin === "function" && isAdmin() ? "Remover (admin)" : "Excluir") + "</button>";
+              tools += '<button type="button" class="danger" data-msg-action="delete" data-msg-id="' + esc(m.id) + '">' +
+                ICON_TRASH + (!mine && typeof isAdmin === "function" && isAdmin() ? "Remover (admin)" : "Excluir") + "</button>";
             }
             if (!mine) {
-              tools += '<button type="button" data-msg-action="report" data-msg-id="' + esc(m.id) + '">Denunciar</button>' +
-                '<button type="button" data-msg-action="block" data-user-id="' + esc(m.user_id) + '" data-user-name="' + esc(name) + '">Bloquear</button>';
+              tools += '<button type="button" data-msg-action="report" data-msg-id="' + esc(m.id) + '">' + ICON_FLAG + "Denunciar</button>" +
+                '<button type="button" data-msg-action="block" data-user-id="' + esc(m.user_id) + '" data-user-name="' + esc(name) + '">' + ICON_BAN + "Bloquear</button>";
             }
+            var menu = tools
+              ? '<span class="msg-menu-wrap"><button type="button" class="act-msg-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Op\u00E7\u00F5es da mensagem">' + ICON_DOTS + "</button>" +
+                '<span class="msg-menu" role="menu" hidden>' + tools + "</span></span>"
+              : "";
             return '<div class="msg-row' + (mine ? " mine" : "") + '">' +
-              '<span class="avatar clay-1" style="width:38px;height:38px;font-size:13px;background:' + safeColor(mine ? profile.initialColor : colorForId(m.user_id)) + '">' + esc(initialsFromName(name)) + "</span>" +
-              '<div class="msg-bubble"><div class="who">' + esc(name) + teamSealMini(pr.role) + founderSealMini(m.user_id) +
-              (m.user_id === activeRoom.owner_id ? '<span class="room-badge music" style="padding:2px 8px">Dono da sala</span>' : "") +
-              '<span class="when">' + esc(messageTime(m.created_at)) + "</span></div>" +
+              '<span class="avatar clay-1" style="width:32px;height:32px;font-size:11px;background:' + safeColor(mine ? profile.initialColor : colorForId(m.user_id)) + '">' + esc(initialsFromName(name)) + "</span>" +
+              '<div class="msg-bubble"><div class="msg-who-line"><span class="who-name">' + esc(name) + "</span>" +
+              teamSealMini(pr.role) + founderSealMini(m.user_id) +
+              (m.user_id === activeRoom.owner_id ? '<span class="room-badge music">Dono da sala</span>' : "") +
+              '<span class="when">' + esc(messageTime(m.created_at)) + "</span>" + menu + "</div>" +
               '<p class="body">' + linkify(m.body || "") + "</p>" +
-              (tools ? '<div class="msg-tools">' + tools + "</div>" : "") +
               "</div></div>";
           }).join("");
         if (scrollBottom || nearBottom) list.scrollTop = list.scrollHeight;
@@ -7425,6 +8099,8 @@
         if (!members.filter(function (m) { return m.user_id === activeRoom.owner_id; }).length) {
           members.unshift({ room_id: activeRoom.id, user_id: activeRoom.owner_id, role: "owner" });
         }
+        var tab = $("#roomMembersTab");
+        if (tab) tab.textContent = String(members.length);
         panel.innerHTML =
           "<h3>" + ICON_USERS_SM + "Quem está na sala (" + members.length + ")</h3>" +
           '<div style="margin-top:8px">' + members.map(function (m) {
@@ -7490,17 +8166,22 @@
         if (!activeRoom || !sb) return;
         var roomId = activeRoom.id;
         try {
-          var res = await sb.from("chat_rooms").select("*").eq("id", roomId).maybeSingle();
+          var res = await sb.from("chat_rooms").select(ROOM_COLS).eq("id", roomId).maybeSingle();
           if (res.error) return;
           if (!activeRoom || String(activeRoom.id) !== String(roomId)) return;
           if (!res.data) {
             toast("Esta sala não está mais disponível.");
+            if (mpIsRoom({ id: roomId })) closeMiniPlayer(true);
             closeRoomDetail();
             loadRooms();
             return;
           }
+          if (activeRoom.invite_code && !res.data.invite_code) res.data.invite_code = activeRoom.invite_code;
           var wasClosed = activeRoom.is_open === false;
+          var welcomeChanged = (activeRoom.welcome_message || "") !== (res.data.welcome_message || "");
           activeRoom = res.data;
+          if (mpIsRoom(res.data)) mpState.room = res.data;
+          if (welcomeChanged) renderRoomMessages(false);
           var idx = allRooms.findIndex(function (r) { return String(r.id) === String(roomId); });
           if (idx >= 0) allRooms[idx] = res.data; else allRooms.unshift(res.data);
           renderRoomHead();
@@ -7524,7 +8205,9 @@
       function stopRoomPolling() {
         if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
       }
-      function subscribeRoomChannel(room) {
+      var roomChannelReady = false;
+      var pendingJoinBroadcast = null;
+      function subscribeRoomChannel(room, onSubscribed) {
         stopRoomChannel();
         if (!sb || !sb.channel) return;
         try {
@@ -7532,17 +8215,66 @@
           roomChannel.on("broadcast", { event: "music" }, function (msg) {
             applyMusicControl(msg && msg.payload);
           });
+          roomChannel.on("broadcast", { event: "joined" }, function (msg) {
+            receiveRoomEntry(msg && msg.payload);
+          });
           roomChannel.on("postgres_changes",
             { event: "INSERT", schema: "public", table: "room_messages", filter: "room_id=eq." + room.id },
             function () { loadActiveRoomMessages(false); });
-          roomChannel.subscribe();
+          roomChannel.subscribe(function (status) {
+            if (status === "SUBSCRIBED") {
+              roomChannelReady = true;
+              trySendJoinBroadcast();
+              if (onSubscribed) onSubscribed();
+            }
+          });
         } catch (e) { roomChannel = null; /* o polling cobre as mensagens */ }
       }
       function stopRoomChannel() {
+        roomChannelReady = false;
         if (roomChannel && sb) {
           try { sb.removeChannel(roomChannel); } catch (e) { /* canal já fechado */ }
         }
         roomChannel = null;
+      }
+      /* Boas-vindas ao entrar: cartão do Nukito (ou mensagem do dono) para
+         quem entra e aviso de sistema "Fulano entrou" para quem já está.
+         Uma vez por sala nesta sessão — reentrar não gera spam. */
+      function announceRoomEntry(room) {
+        if (!room || !currentUser) return;
+        if (welcomedRoomIds[room.id]) return;
+        welcomedRoomIds[room.id] = true;
+        roomSystemNotes.push({ roomId: room.id, kind: "welcome", at: Date.now() });
+        renderRoomMessages(true);
+        pendingJoinBroadcast = {
+          roomId: room.id,
+          userId: currentUser.id,
+          name: displayName(),
+          key: room.id + "|" + currentUser.id + "|" + joinSessionNonce,
+          at: Date.now()
+        };
+        trySendJoinBroadcast();
+      }
+      function trySendJoinBroadcast() {
+        if (!pendingJoinBroadcast || !roomChannel || !roomChannelReady) return;
+        if (!activeRoom || String(activeRoom.id) !== String(pendingJoinBroadcast.roomId)) return;
+        try {
+          roomChannel.send({ type: "broadcast", event: "joined", payload: pendingJoinBroadcast });
+          pendingJoinBroadcast = null;
+        } catch (e) { /* quem está na sala vê a pessoa na lista */ }
+      }
+      function receiveRoomEntry(payload) {
+        if (!payload || !activeRoom) return;
+        if (String(payload.roomId) !== String(activeRoom.id)) return;
+        if (currentUser && payload.userId === currentUser.id) return;
+        if (!payload.key || seenJoinKeys[payload.key]) return;
+        seenJoinKeys[payload.key] = true;
+        roomSystemNotes.push({
+          roomId: payload.roomId, kind: "joined",
+          name: payload.name || "Viajante Hi Nukito", at: Date.now()
+        });
+        renderRoomMessages(false);
+        loadActiveRoomMembers();
       }
       async function sendRoomMessage(ev) {
         ev.preventDefault();
@@ -7575,17 +8307,34 @@
         }
       }
 
-      /* ----- Música da sala ----- */
+      /* ----- Música da sala no miniplayer -----
+         YouTube/Spotify tocam no embed oficial dentro do miniplayer fixo;
+         um escudo sobre o embed intercepta o toque (play/pause aqui
+         dentro), então tocar nunca abre o YouTube/Spotify externo.
+         Rádio e músicas do dono tocam no <audio> do mesmo miniplayer.
+         A música continua ao navegar e dentro das salas. */
+      var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>';
+      var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+      var ICON_CHEV_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+      var ICON_CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
       function musicSignature(room) {
         return room ? [room.id, room.music_source || "", room.music_url || "", room.music_label || ""].join("|") : "";
+      }
+      function syncMusicEnabled() {
+        musicEnabled = !!(mpState.room && activeRoom &&
+          String(mpState.room.id) === String(activeRoom.id));
+      }
+      function mpIsRoom(room) {
+        return !!(mpState.room && room && String(mpState.room.id) === String(room.id));
       }
       function maybeRenderMusicBox() {
         if (!activeRoom) return;
         if (musicSignature(activeRoom) !== musicRenderSignature) renderMusicBox(false);
       }
-      function volumeRowHTML() {
-        return '<div class="volume-row"><label for="roomVolume">' + ICON_VOLUME + "Seu volume</label>" +
-          '<input type="range" id="roomVolume" min="0" max="100" value="' + Math.round(roomVolume * 100) + '" aria-label="Volume da música para você" />' +
+      function volumeRowHTML(id) {
+        return '<div class="volume-row"><label for="' + id + '">' + ICON_VOLUME + "Seu volume</label>" +
+          '<input type="range" id="' + id + '" min="0" max="100" value="' + Math.round(roomVolume * 100) + '" aria-label="Volume da música para você" />' +
           '<button type="button" class="mini-btn" data-room-action="mute" aria-pressed="' + (musicMuted ? "true" : "false") + '">' +
           (musicMuted ? "Ativar som" : "Silenciar para mim") + "</button></div>";
       }
@@ -7607,19 +8356,30 @@
         if (!force && musicSignature(room) === musicRenderSignature && panel.innerHTML) return;
         musicRenderSignature = musicSignature(room);
         if (!room.music_source) {
+          if (mpIsRoom(room)) closeMiniPlayer(true);
           panel.innerHTML = "<h3>" + ICON_MUSIC_SM + "Música da sala</h3>" +
             '<p class="music-now" style="margin-top:10px">Sem música por enquanto.' +
             (isRoomOwner(room) ? " Escolha uma rádio, um link do YouTube/Spotify ou envie músicas suas em “Gerenciar a sala”, aqui do lado." : " Quem abriu a sala ainda não colocou música.") + "</p>";
           return;
         }
+        /* Se o dono trocou a música enquanto você ouve esta sala, o
+           miniplayer acompanha sem você precisar tocar em nada. */
+        if (mpIsRoom(room) && !mpState.fallbackRadio && mpState.signature !== musicSignature(room)) {
+          openMiniPlayer(room, mpState.playing);
+        } else if (mpIsRoom(room)) {
+          mpState.room = room;
+          renderMiniPlayerMeta();
+        }
+        var listening = mpIsRoom(room);
         var html = "<h3>" + ICON_MUSIC_SM + "Música da sala</h3>" +
           '<div class="music-box"><p class="music-now">' + esc(roomMusicLabel(room)) +
           '<br /><span class="src">' + esc(roomMusicSourceLabel(room)) + " · escolhida pelo dono da sala</span></p>";
-        if (!musicEnabled) {
-          html += '<div class="card-actions"><button type="button" class="btn-yellow clay-1 clay-press" data-room-action="listen-enable" style="padding:11px 22px;font-size:15px">Entrar e ouvir</button></div>' +
-            '<p class="hint" style="font-size:13px;color:var(--dim);font-weight:600;margin:8px 2px 0">A música só toca no seu aparelho quando você toca em ouvir. Dá para silenciar quando quiser.</p>';
-        } else if (room.music_source === "radio" || room.music_source === "upload") {
-          html += '<audio id="roomAudio" controls preload="none" aria-label="Player de música da sala"></audio>' + volumeRowHTML();
+        if (listening) {
+          html += '<p class="hint" style="font-size:13.5px;color:var(--dim);font-weight:700;margin:10px 2px 0">Tocando no miniplayer, dentro do app. Pode navegar e conversar: a música continua.</p>' +
+            '<div class="card-actions">' +
+            '<button type="button" class="btn-yellow clay-1 clay-press" data-room-action="mp-open">Abrir player</button>' +
+            '<button type="button" class="btn-light clay-1 clay-press" data-room-action="mp-stop">Parar de ouvir</button></div>';
+          if (room.music_source !== "spotify") html += volumeRowHTML("roomVolume");
           if (room.music_source === "upload") {
             var paths = parseMusicPaths(room);
             if (paths.length > 1) {
@@ -7629,29 +8389,186 @@
               }).join("") + "</ol>";
             }
           }
-        } else if (room.music_source === "youtube") {
-          var vid = parseYouTubeId(room.music_url);
-          html += vid
-            ? '<iframe class="player-frame" id="roomYouTube" height="220" title="Player do YouTube da sala" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' + esc(vid) + '?enablejsapi=1&autoplay=1&rel=0"></iframe>' + volumeRowHTML()
-            : '<p class="music-now">O link do YouTube desta sala não é válido.</p>';
-        } else if (room.music_source === "spotify") {
-          var sp = parseSpotify(room.music_url);
-          html += sp
-            ? '<iframe class="player-frame" id="roomSpotify" height="152" title="Player do Spotify da sala" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" src="https://open.spotify.com/embed/' + esc(sp.type) + "/" + esc(sp.id) + '?utm_source=generator"></iframe>' +
-              '<p class="hint" style="font-size:13px;color:var(--dim);font-weight:600;margin:8px 2px 0">Toque no play do player oficial do Spotify. O volume é o do seu aparelho; para silenciar só para você, pause o player.</p>'
-            : '<p class="music-now">O link do Spotify desta sala não é válido.</p>';
+        } else {
+          html += '<div class="card-actions"><button type="button" class="btn-yellow clay-1 clay-press" data-room-action="listen-enable" style="padding:11px 22px;font-size:15px">Entrar e ouvir</button></div>' +
+            '<p class="hint" style="font-size:13px;color:var(--dim);font-weight:600;margin:8px 2px 0">A música toca no miniplayer, dentro do Hi Nukito — sem abrir outro app. Dá para silenciar quando quiser.' +
+            (mpState.room ? " Você está ouvindo outra sala agora; tocar aqui troca a música." : "") + "</p>";
         }
         html += ownerMusicControlsHTML(room) + "</div>";
         panel.innerHTML = html;
-        var audio = $("#roomAudio");
-        if (audio) {
+      }
+      function mpDefaultTitle(room) {
+        if (room.music_source === "upload") {
+          var paths = parseMusicPaths(room);
+          if (paths.length) return trackNameFromPath(paths[Math.min(currentTrackIndex, paths.length - 1)]);
+        }
+        return roomMusicLabel(room);
+      }
+      function setMpPlaying(v) {
+        mpState.playing = !!v;
+        var btn = $("#mpPlay");
+        if (btn) {
+          btn.innerHTML = mpState.playing ? ICON_PAUSE : ICON_PLAY;
+          btn.setAttribute("aria-label", mpState.playing ? "Pausar" : "Tocar");
+        }
+      }
+      function isIOSDevice() {
+        return /iP(hone|ad|od)/.test(navigator.userAgent || "") ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      }
+      var mpWatchdog = null;
+      function armMpWatchdog() {
+        clearTimeout(mpWatchdog);
+        mpWatchdog = setTimeout(function () {
+          if (mpState.room && !mpState.playing && !mpState.ytError) promptDirectTap();
+        }, 2600);
+      }
+      function clearMpWatchdog() { clearTimeout(mpWatchdog); mpWatchdog = null; }
+      /* iPhone/iPad: som de embed só nasce de toque direto no player.
+         Em vez de fingir que tocou, abre o player e pede esse toque. */
+      function promptDirectTap() {
+        if (!mpState.expanded) { mpState.promptExpanded = true; setMpExpanded(true); }
+        toast(mpState.source === "youtube"
+          ? "Toque no play do vídeo, aqui no miniplayer, para ouvir com som."
+          : "Toque no play do player, aqui dentro, para ouvir com som.");
+        renderMiniPlayerMeta();
+      }
+      function syncShield() {
+        var shield = $("#mpShield");
+        if (!shield) return;
+        if (mpState.source === "youtube") {
+          if (mpState.playing) { shield.hidden = false; shield.className = "mp-shield"; }
+          else if (mpState.expanded) { shield.hidden = false; shield.className = "mp-shield top"; }
+          else shield.hidden = true; /* toque direto no play do vídeo */
+        } else if (mpState.source === "spotify") {
+          shield.hidden = !mpState.expanded;
+          shield.className = "mp-shield partial";
+        } else shield.hidden = true;
+      }
+      function playFallbackRadio() {
+        var room = mpState.room;
+        if (!room) return;
+        var station = RADIO_STATIONS[0];
+        mpState.fallbackRadio = true;
+        mpState.ytError = false;
+        mpState.room = Object.assign({}, room, {
+          music_source: "radio", music_url: station.url, music_label: station.label
+        });
+        mpState.source = "radio";
+        mpState.title = station.label;
+        buildMpMedia(mpState.room, false);
+        renderMiniPlayerMeta();
+        startAudioPlayback();
+      }
+      function renderMiniPlayerMeta() {
+        var room = mpState.room;
+        var el = $("#miniPlayer");
+        if (!room || !el) return;
+        $("#mpTitle").textContent = mpState.title || mpDefaultTitle(room);
+        $("#mpSub").textContent = mpState.fallbackRadio
+          ? "Rádio online · alternativa para você"
+          : roomMusicSourceLabel(room) + " · " + room.name;
+        var cover = $("#mpCover");
+        var mediaVisible = room.music_source === "youtube" || mpState.expanded;
+        var media = $("#mpMedia");
+        if (media) media.hidden = !mediaVisible;
+        cover.hidden = mediaVisible;
+        if (!mediaVisible) {
+          cover.innerHTML = mpState.thumb
+            ? '<img src="' + esc(mpState.thumb) + '" alt="" />'
+            : ICON_MUSIC_SM;
+        }
+        $("#mpExpand").innerHTML = mpState.expanded ? ICON_CHEV_DOWN : ICON_CHEV_UP;
+        $("#mpExpand").setAttribute("aria-label", mpState.expanded ? "Recolher player" : "Expandir player");
+        $("#mpExpand").setAttribute("aria-expanded", mpState.expanded ? "true" : "false");
+        $("#mpClose").innerHTML = ICON_X;
+        setMpPlaying(mpState.playing);
+        var volWrap = $("#mpVolumeWrap");
+        if (volWrap) {
+          volWrap.innerHTML = room.music_source === "spotify" ? "" : volumeRowHTML("mpVolume");
+        }
+        var hint = $("#mpHint");
+        if (hint) {
+          hint.textContent = mpState.ytError
+            ? "Este vídeo não permite tocar fora do YouTube. Você pode ouvir uma rádio aqui dentro ou pedir ao dono da sala para trocar a música."
+            : room.music_source === "youtube" && !mpState.ytStarted
+              ? "Toque no play do vídeo, aqui no miniplayer, para ouvir com som."
+              : room.music_source === "spotify"
+                ? "Tocando no player oficial do Spotify, dentro do Hi Nukito. O volume é o do seu aparelho."
+                : "Tocando dentro do Hi Nukito: navegue à vontade, a música continua.";
+        }
+        var alt = $("#mpRadioAlt");
+        if (alt) alt.hidden = !mpState.ytError;
+        syncShield();
+      }
+      function fetchMpMeta(room) {
+        var key = room.music_source + "|" + room.music_url;
+        var cached = mpMetaCache[key];
+        if (cached) {
+          if (cached.title) mpState.title = cached.title;
+          if (cached.thumb) mpState.thumb = cached.thumb;
+          renderMiniPlayerMeta();
+          return;
+        }
+        var oembed = null;
+        if (room.music_source === "youtube") {
+          oembed = "https://www.youtube.com/oembed?format=json&url=" +
+            encodeURIComponent("https://www.youtube.com/watch?v=" + parseYouTubeId(room.music_url));
+        } else if (room.music_source === "spotify") {
+          oembed = "https://open.spotify.com/oembed?url=" + encodeURIComponent(room.music_url);
+        }
+        if (!oembed || !window.fetch) return;
+        var sig = mpState.signature;
+        try {
+          fetch(oembed).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+            if (!data) return;
+            var meta = { title: data.title || "", thumb: data.thumbnail_url || "" };
+            mpMetaCache[key] = meta;
+            if (mpState.signature !== sig) return;
+            if (meta.title) mpState.title = meta.title;
+            if (meta.thumb) mpState.thumb = meta.thumb;
+            renderMiniPlayerMeta();
+          }).catch(function () { /* título genérico continua valendo */ });
+        } catch (e) { /* idem */ }
+      }
+      function buildMpMedia(room, autoplay) {
+        var wrap = $("#mpFrameWrap");
+        var media = $("#mpMedia");
+        var shield = $("#mpShield");
+        var el = $("#miniPlayer");
+        wrap.innerHTML = "";
+        clearMpWatchdog();
+        mpState.spotifyController = null;
+        mpState.spotifyReady = false;
+        mpState.spotifyFallback = false;
+        mpState.spotifyStarted = false;
+        mpState.ytReady = false;
+        mpState.ytStarted = false;
+        mpState.ytError = false;
+        mpState.wantPlay = !!autoplay;
+        el.className = "miniplayer" + (mpState.expanded ? " expanded" : "") +
+          (room.music_source === "spotify" ? " src-spotify"
+            : room.music_source === "youtube" ? " src-youtube" : " src-audio");
+        shield.className = "mp-shield";
+        if (room.music_source === "radio" || room.music_source === "upload") {
+          media.hidden = !mpState.expanded;
+          shield.hidden = true;
+          var audio = document.createElement("audio");
+          audio.id = "roomAudio";
+          audio.controls = true;
+          audio.preload = "none";
+          audio.setAttribute("aria-label", "Player de música da sala");
           audio.volume = roomVolume;
           audio.muted = musicMuted;
+          audio.addEventListener("play", function () { setMpPlaying(true); });
+          audio.addEventListener("playing", function () { setMpPlaying(true); clearMpWatchdog(); });
+          audio.addEventListener("pause", function () { setMpPlaying(false); });
           audio.addEventListener("ended", function () {
-            if (activeRoom && activeRoom.music_source === "upload") nextTrack(isRoomOwner(activeRoom));
+            if (mpState.room && mpState.room.music_source === "upload") {
+              nextTrack(isRoomOwner(mpState.room));
+            }
           });
           audio.addEventListener("error", function () {
-            /* link assinado vencido: busca outro e tenta uma vez */
             var path = audio.getAttribute("data-path");
             if (path && !audio.getAttribute("data-retried")) {
               audio.setAttribute("data-retried", "1");
@@ -7660,9 +8577,286 @@
               startAudioPlayback();
             }
           });
-          if (musicEnabled) startAudioPlayback();
+          wrap.appendChild(audio);
+          /* rádio já com endereço pronto: o play sai no próprio toque;
+             upload pré-busca o link temporário pelo mesmo motivo */
+          if (room.music_source === "radio" && room.music_url) {
+            audio.src = room.music_url;
+            audio.setAttribute("data-src", room.music_url);
+          } else if (room.music_source === "upload") {
+            var prePaths = parseMusicPaths(room);
+            if (prePaths.length) {
+              signedUrlForPath(prePaths[Math.min(currentTrackIndex, prePaths.length - 1)])
+                .catch(function () { /* busca de novo no play */ });
+            }
+          }
+          setMpPlaying(false);
+        } else if (room.music_source === "youtube") {
+          media.hidden = false;
+          var vid = parseYouTubeId(room.music_url);
+          var iframe = document.createElement("iframe");
+          iframe.id = "roomYouTube";
+          iframe.title = "Player do YouTube da sala";
+          iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+          iframe.setAttribute("allowfullscreen", "");
+          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          /* autoplay com som só fora do iOS; no iPhone o play é o toque
+             direto no vídeo (escudo fora do caminho enquanto pausado) */
+          var ytAutoplay = !!autoplay && !isIOSDevice();
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + vid +
+            "?enablejsapi=1&rel=0&playsinline=1&modestbranding=1" +
+            (ytAutoplay ? "&autoplay=1" : "");
+          iframe.addEventListener("load", function () {
+            ytCommand("listening", []);
+            setTimeout(function () { ytCommand("listening", []); }, 800);
+          });
+          wrap.appendChild(iframe);
+          setMpPlaying(false); /* só vira "tocando" quando o embed confirma */
+          syncShield();
+        } else if (room.music_source === "spotify") {
+          media.hidden = !mpState.expanded;
+          var holder = document.createElement("div");
+          holder.id = "mpSpotifyEmbed";
+          wrap.appendChild(holder);
+          setMpPlaying(false);
+          initSpotifyEmbed(room, holder);
         }
-        if (musicEnabled && room.music_source === "youtube") applyYouTubeVolume();
+      }
+      var spotifyApiPromise = null;
+      function loadSpotifyApi() {
+        if (spotifyApiPromise) return spotifyApiPromise;
+        spotifyApiPromise = new Promise(function (resolve) {
+          var done = false;
+          var finish = function (api) { if (!done) { done = true; resolve(api || null); } };
+          window.onSpotifyIframeApiReady = function (api) { finish(api); };
+          var script = document.createElement("script");
+          script.src = "https://open.spotify.com/embed/iframe-api/v1";
+          script.async = true;
+          script.onerror = function () { finish(null); };
+          document.head.appendChild(script);
+          setTimeout(function () { finish(null); }, 7000);
+        });
+        return spotifyApiPromise;
+      }
+      function initSpotifyEmbed(room, holder) {
+        var sp = parseSpotify(room.music_url);
+        var sig = mpState.signature;
+        loadSpotifyApi().then(function (api) {
+          if (mpState.signature !== sig || !holder.isConnected) return;
+          if (!api) { spotifyFallbackEmbed(room, holder); return; }
+          try {
+            api.createController(holder, {
+              uri: "spotify:" + sp.type + ":" + sp.id,
+              width: "100%", height: "152"
+            }, function (controller) {
+              if (mpState.signature !== sig) return;
+              mpState.spotifyController = controller;
+              controller.addListener("ready", function () {
+                mpState.spotifyReady = true;
+                if (mpState.wantPlay) {
+                  mpState.wantPlay = false;
+                  if (isIOSDevice() && !mpState.spotifyStarted) promptDirectTap();
+                  else { controller.togglePlay(); armMpWatchdog(); }
+                }
+              });
+              controller.addListener("playback_update", function (e) {
+                if (e && e.data) {
+                  setMpPlaying(!e.data.isPaused);
+                  if (!e.data.isPaused) {
+                    mpState.spotifyStarted = true;
+                    clearMpWatchdog();
+                    if (mpState.promptExpanded) { mpState.promptExpanded = false; setMpExpanded(false); }
+                  }
+                  syncShield();
+                }
+              });
+            });
+          } catch (e) { spotifyFallbackEmbed(room, holder); }
+        });
+      }
+      function spotifyFallbackEmbed(room, holder) {
+        /* Sem a API oficial: embed comum, com o escudo só sobre a capa e
+           o título (que abririam o Spotify); o play do player fica livre. */
+        var sp = parseSpotify(room.music_url);
+        mpState.spotifyFallback = true;
+        var iframe = document.createElement("iframe");
+        iframe.id = "roomSpotify";
+        iframe.title = "Player do Spotify da sala";
+        iframe.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
+        iframe.src = "https://open.spotify.com/embed/" + sp.type + "/" + sp.id + "?utm_source=generator";
+        holder.replaceWith(iframe);
+        var media = $("#mpMedia");
+        if (media) media.hidden = !mpState.expanded;
+        syncShield();
+        var hint = $("#mpHint");
+        if (hint) hint.textContent = "Toque no play do player oficial do Spotify, aqui dentro do Hi Nukito. O volume é o do seu aparelho.";
+      }
+      function openMiniPlayer(room, autoplay) {
+        if (!room || !room.music_source) return false;
+        if (room.music_source === "youtube" && !parseYouTubeId(room.music_url)) {
+          toast("O link do YouTube desta sala não é válido.");
+          return false;
+        }
+        if (room.music_source === "spotify" && !parseSpotify(room.music_url)) {
+          toast("O link do Spotify desta sala não é válido.");
+          return false;
+        }
+        var sig = musicSignature(room);
+        var same = mpIsRoom(room) && mpState.signature === sig;
+        mpState.room = room;
+        mpState.source = room.music_source;
+        if (!same) {
+          mpState.fallbackRadio = false;
+          mpState.signature = sig;
+          mpState.title = mpDefaultTitle(room);
+          mpState.thumb = room.music_source === "youtube"
+            ? "https://i.ytimg.com/vi/" + parseYouTubeId(room.music_url) + "/hqdefault.jpg" : "";
+          buildMpMedia(room, autoplay);
+          fetchMpMeta(room);
+        } else if (room.music_source === "upload") {
+          mpState.title = mpDefaultTitle(room);
+        }
+        var el = $("#miniPlayer");
+        el.hidden = false;
+        document.body.classList.add("has-miniplayer");
+        syncMusicEnabled();
+        renderMiniPlayerMeta();
+        if (autoplay) mpPlay();
+        return true;
+      }
+      function closeMiniPlayer(skipPanel) {
+        pauseLocalMusic();
+        var el = $("#miniPlayer");
+        if (el) el.hidden = true;
+        document.body.classList.remove("has-miniplayer");
+        var wrap = $("#mpFrameWrap");
+        if (wrap) wrap.innerHTML = "";
+        mpState.room = null;
+        mpState.source = null;
+        mpState.signature = "";
+        mpState.spotifyController = null;
+        mpState.spotifyReady = false;
+        mpState.wantPlay = false;
+        mpState.ytReady = false;
+        mpState.ytStarted = false;
+        mpState.ytError = false;
+        mpState.fallbackRadio = false;
+        mpState.promptExpanded = false;
+        clearMpWatchdog();
+        setMpPlaying(false);
+        setMpExpanded(false);
+        syncMusicEnabled();
+        if (!skipPanel && activeRoom) renderMusicBox(true);
+      }
+      function setMpExpanded(on) {
+        mpState.expanded = !!on;
+        var el = $("#miniPlayer");
+        if (!el) return;
+        el.classList.toggle("expanded", mpState.expanded);
+        $("#mpExtra").hidden = !mpState.expanded;
+        if (mpState.source !== "youtube") {
+          $("#mpMedia").hidden = !mpState.expanded;
+        }
+        renderMiniPlayerMeta();
+      }
+      function ytCommand(func, args) {
+        var yt = $("#roomYouTube");
+        if (yt && yt.contentWindow) {
+          yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*");
+        }
+      }
+      function mpPlay() {
+        if (!mpState.room) return;
+        if (mpState.source === "radio" || mpState.source === "upload") {
+          startAudioPlayback();
+        } else if (mpState.source === "youtube") {
+          if (mpState.ytError) { setMpExpanded(true); renderMiniPlayerMeta(); return; }
+          if (isIOSDevice() && !mpState.ytStarted) { promptDirectTap(); return; }
+          mpState.wantPlay = true;
+          ytCommand("playVideo", []);
+          armMpWatchdog(); /* sem confirmação do embed, pede toque direto */
+        } else if (mpState.source === "spotify") {
+          if (mpState.spotifyFallback) { promptDirectTap(); return; }
+          if (isIOSDevice() && !mpState.spotifyStarted) { promptDirectTap(); return; }
+          if (mpState.spotifyController && mpState.spotifyReady) {
+            if (!mpState.playing) { mpState.spotifyController.togglePlay(); armMpWatchdog(); }
+          } else {
+            mpState.wantPlay = true;
+          }
+        }
+      }
+      function mpPause() { pauseLocalMusic(); }
+      function mpToggle() {
+        if (!mpState.room) return;
+        if (mpState.playing) mpPause(); else mpPlay();
+      }
+      function initMiniPlayer() {
+        var play = $("#mpPlay"), close = $("#mpClose"), expand = $("#mpExpand"),
+          cover = $("#mpCover"), shield = $("#mpShield"), goRoom = $("#mpGoRoom");
+        if (!play) return;
+        play.addEventListener("click", mpToggle);
+        close.addEventListener("click", function () { closeMiniPlayer(); });
+        expand.addEventListener("click", function () { setMpExpanded(!mpState.expanded); });
+        cover.addEventListener("click", function () { setMpExpanded(true); });
+        shield.addEventListener("click", function () {
+          if (mpState.playing) mpPause(); else mpPlay();
+        });
+        var radioAlt = $("#mpRadioAlt");
+        if (radioAlt) radioAlt.addEventListener("click", playFallbackRadio);
+        if (window.visualViewport) {
+          var syncKb = function () {
+            var vv = window.visualViewport;
+            var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+            document.documentElement.style.setProperty("--kb", kb + "px");
+            if (kb > 0 && document.body.classList.contains("room-open")) {
+              var list = $("#msgList");
+              if (list) list.scrollTop = list.scrollHeight;
+            }
+          };
+          window.visualViewport.addEventListener("resize", syncKb);
+          window.visualViewport.addEventListener("scroll", syncKb);
+          syncKb();
+        }
+        goRoom.addEventListener("click", function () {
+          if (!mpState.room) return;
+          var id = mpState.room.id;
+          setMpExpanded(false);
+          openRoom(id, { listen: false });
+        });
+        window.addEventListener("message", function (e) {
+          if (!/youtube(-nocookie)?\.com$/.test(String(e.origin || "").replace(/^https?:\/\//, ""))) return;
+          var data = e.data;
+          if (typeof data === "string") {
+            try { data = JSON.parse(data); } catch (err) { return; }
+          }
+          if (!data) return;
+          if (data.event === "onReady") {
+            mpState.ytReady = true;
+            applyYouTubeVolume();
+            if (mpState.wantPlay && !isIOSDevice()) { ytCommand("playVideo", []); armMpWatchdog(); }
+          } else if (data.event === "onStateChange") {
+            if (data.info === 1) {
+              mpState.ytStarted = true;
+              mpState.wantPlay = false;
+              clearMpWatchdog();
+              setMpPlaying(true);
+              applyYouTubeVolume();
+              if (mpState.promptExpanded) { mpState.promptExpanded = false; setMpExpanded(false); }
+            } else if (data.info === 2 || data.info === 0) {
+              setMpPlaying(false);
+            }
+            syncShield();
+          } else if (data.event === "onError") {
+            /* 101/150: dono do vídeo bloqueou incorporação; 100: removido */
+            mpState.ytError = true;
+            mpState.wantPlay = false;
+            clearMpWatchdog();
+            setMpPlaying(false);
+            setMpExpanded(true);
+            renderMiniPlayerMeta();
+            toast("Este vídeo não permite tocar fora do YouTube. Você pode ouvir uma rádio aqui dentro ou pedir ao dono da sala para trocar a música.");
+          }
+        });
       }
       async function signedUrlForPath(path) {
         if (signedTrackUrls[path]) return signedTrackUrls[path];
@@ -7672,7 +8866,7 @@
         return signedTrackUrls[path];
       }
       async function startAudioPlayback(position) {
-        var room = activeRoom, audio = $("#roomAudio");
+        var room = mpState.room, audio = $("#roomAudio");
         if (!room || !audio) return;
         try {
           if (room.music_source === "radio") {
@@ -7687,9 +8881,11 @@
             var path = paths[currentTrackIndex];
             if (audio.getAttribute("data-path") !== path) {
               var url = await signedUrlForPath(path);
-              if (!activeRoom || activeRoom.id !== room.id) return;
+              if (!mpState.room || String(mpState.room.id) !== String(room.id)) return;
               audio.src = url;
               audio.setAttribute("data-path", path);
+              mpState.title = trackNameFromPath(path);
+              renderMiniPlayerMeta();
               $$(".track-list li").forEach(function (li, i) {
                 li.classList.toggle("playing", i === currentTrackIndex);
               });
@@ -7700,40 +8896,43 @@
           }
           await audio.play();
         } catch (err) {
-          toast("Não consegui tocar a música agora. Toque no play do player para tentar de novo.");
+          setMpPlaying(false);
+          toast(err && err.name === "NotAllowedError"
+            ? "Toque no play do player, aqui dentro, para ouvir com som."
+            : "Não consegui tocar a música agora. Toque no play do miniplayer para tentar de novo.");
         }
       }
       function pauseLocalMusic() {
         var audio = $("#roomAudio");
         if (audio && !audio.paused) audio.pause();
-        var yt = $("#roomYouTube");
-        if (yt && yt.contentWindow) {
-          yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "*");
+        if (mpState.source === "youtube") ytCommand("pauseVideo", []);
+        if (mpState.source === "spotify" && mpState.spotifyController && mpState.playing) {
+          mpState.spotifyController.togglePlay();
         }
+        mpState.wantPlay = false;
+        clearMpWatchdog();
+        setMpPlaying(false);
+        syncShield();
       }
       function enableListening(autoplay) {
         if (!activeRoom || !activeRoom.music_source) return;
-        musicEnabled = true;
-        renderMusicBox(true);
-        if (autoplay && (activeRoom.music_source === "radio" || activeRoom.music_source === "upload")) {
-          startAudioPlayback();
-        }
+        if (openMiniPlayer(activeRoom, autoplay)) renderMusicBox(true);
       }
       function applyYouTubeVolume() {
-        var yt = $("#roomYouTube");
-        if (!yt || !yt.contentWindow) return;
-        var send = function (func, args) {
-          yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*");
-        };
+        if (!mpState.ytReady) return; /* o onReady aplica quando estiver pronto */
         setTimeout(function () {
-          send("setVolume", [Math.round(roomVolume * 100)]);
-          send(musicMuted ? "mute" : "unMute", []);
-        }, 600);
+          ytCommand("setVolume", [Math.round(roomVolume * 100)]);
+          ytCommand(musicMuted ? "mute" : "unMute", []);
+        }, 150);
       }
       function setRoomVolume(value) {
         roomVolume = Math.max(0, Math.min(1, value));
         var audio = $("#roomAudio");
         if (audio) audio.volume = roomVolume;
+        ["roomVolume", "mpVolume"].forEach(function (id) {
+          var slider = document.getElementById(id);
+          if (slider) slider.value = Math.round(roomVolume * 100);
+        });
         applyYouTubeVolume();
       }
       function toggleRoomMute() {
@@ -7741,11 +8940,10 @@
         var audio = $("#roomAudio");
         if (audio) audio.muted = musicMuted;
         applyYouTubeVolume();
-        var btn = document.querySelector('[data-room-action="mute"]');
-        if (btn) {
+        $$('[data-room-action="mute"]').forEach(function (btn) {
           btn.textContent = musicMuted ? "Ativar som" : "Silenciar para mim";
           btn.setAttribute("aria-pressed", musicMuted ? "true" : "false");
-        }
+        });
       }
       function broadcastMusicControl(action) {
         if (!activeRoom) return;
@@ -7765,14 +8963,7 @@
         if (!activeRoom || !isRoomOwner(activeRoom)) return;
         if (!musicEnabled) enableListening(false);
         if (action === "play") {
-          if (activeRoom.music_source === "youtube") {
-            var yt = $("#roomYouTube");
-            if (yt && yt.contentWindow) yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
-          } else if (activeRoom.music_source === "spotify") {
-            toast("No Spotify, cada pessoa toca no play do player oficial.");
-          } else {
-            startAudioPlayback();
-          }
+          mpPlay();
           broadcastMusicControl("play");
           toast("Tocando para quem está ouvindo na sala.");
         } else if (action === "pause") {
@@ -7784,12 +8975,15 @@
         }
       }
       function nextTrack(broadcast) {
-        if (!activeRoom || activeRoom.music_source !== "upload") return;
-        var paths = parseMusicPaths(activeRoom);
+        var room = mpState.room || activeRoom;
+        if (!room || room.music_source !== "upload") return;
+        var paths = parseMusicPaths(room);
         if (paths.length < 2) return;
         currentTrackIndex = (currentTrackIndex + 1) % paths.length;
-        musicEnabled = true;
-        renderMusicBox(true);
+        if (!mpIsRoom(room)) openMiniPlayer(room, false);
+        mpState.title = trackNameFromPath(paths[currentTrackIndex]);
+        renderMiniPlayerMeta();
+        if (activeRoom && String(activeRoom.id) === String(room.id)) renderMusicBox(true);
         startAudioPlayback(0);
         if (broadcast) broadcastMusicControl("next");
       }
@@ -7798,7 +8992,7 @@
         if (payload.by !== activeRoom.owner_id) return;
         if (currentUser && payload.by === currentUser.id) return;
         if (payload.action === "pause") {
-          pauseLocalMusic();
+          if (mpIsRoom(activeRoom)) pauseLocalMusic();
           toast("O dono pausou a música da sala.");
           return;
         }
@@ -7808,14 +9002,13 @@
         }
         if (typeof payload.trackIndex === "number") currentTrackIndex = payload.trackIndex;
         var elapsed = payload.at ? Math.max(0, (Date.now() - payload.at) / 1000) : 0;
-        if (activeRoom.music_source === "youtube") {
-          var yt = $("#roomYouTube");
-          if (yt && yt.contentWindow) yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
-        } else if (activeRoom.music_source === "radio" || activeRoom.music_source === "upload") {
+        if (activeRoom.music_source === "upload") {
           $$(".track-list li").forEach(function (li, i) {
             li.classList.toggle("playing", i === currentTrackIndex);
           });
-          startAudioPlayback(activeRoom.music_source === "upload" ? (payload.position || 0) + elapsed : undefined);
+          startAudioPlayback((payload.position || 0) + elapsed);
+        } else {
+          mpPlay();
         }
       }
 
@@ -7826,7 +9019,7 @@
         var room = activeRoom;
         if (!panel || !room) return;
         var sig = [room.id, room.is_open, room.music_source || "", room.music_url || "",
-          room.pinned_notice || "", isRoomOwner(room), isRoomMember(room),
+          room.pinned_notice || "", room.welcome_message || "", isRoomOwner(room), isRoomMember(room),
           (typeof isAdmin === "function" && isAdmin())].join("|");
         if (sig === ownerPanelSignature && panel.innerHTML) return;
         if (panel.contains(document.activeElement) && panel.innerHTML) return;
@@ -7845,6 +9038,7 @@
             '<p class="hint" style="font-size:13.5px;color:var(--dim);font-weight:600;line-height:1.55;margin:8px 2px 0">Você participa desta sala como viajante. Para sair, toque abaixo — dá para voltar depois' +
             (room.is_private ? " com o código de convite." : " quando quiser.") + "</p>" +
             '<div class="card-actions"><button type="button" class="btn-light clay-1 clay-press" data-room-action="leave">Sair da sala</button></div>' +
+            '<div class="voice-row"><button type="button" class="voice-soon-btn clay-1 clay-press" data-voice-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voz na sala<span class="soon-tag">em breve</span></button></div>' +
             (adminTools ? "</div>" : "");
           return;
         }
@@ -7855,6 +9049,10 @@
             '<form id="roomPinnedForm"><label class="flabel" for="emPinned" style="font-family:\'Sora\',sans-serif;font-weight:700;font-size:14px;display:block;margin-bottom:6px">Aviso fixado</label>' +
             '<input class="field clay-inset" id="emPinned" maxlength="200" value="' + esc(room.pinned_notice || "") + '" placeholder="Ex.: Respeito sempre, sem spam." />' +
             '<div class="card-actions"><button type="submit" class="btn-light clay-1 clay-press">Salvar aviso</button></div></form>' +
+            '<form id="roomWelcomeForm"><label class="flabel" for="emWelcome" style="font-family:\'Sora\',sans-serif;font-weight:700;font-size:14px;display:block;margin-bottom:6px">Mensagem de boas-vindas</label>' +
+            '<textarea class="field clay-inset" id="emWelcome" maxlength="240" rows="3" placeholder="Ex.: Que bom te ver por aqui! Conta de onde você é e qual destino sonha conhecer.">' + esc(room.welcome_message || "") + "</textarea>" +
+            '<p class="hint">Aparece para quem entra na sala, junto do Nukito. Deixe vazio para usar a mensagem padrão.</p>' +
+            '<div class="card-actions"><button type="submit" class="btn-light clay-1 clay-press">Salvar boas-vindas</button></div></form>' +
             '<form id="roomMusicForm" class="room-form"><label class="flabel" for="emMusicSource">Música da sala</label>' +
             '<select class="field clay-inset" id="emMusicSource">' +
               '<option value="none"' + (!room.music_source ? " selected" : "") + ">Sem música</option>" +
@@ -7888,6 +9086,7 @@
             '<p class="hint">' + (room.is_open === false
               ? "A sala está fechada: ninguém novo entra e a conversa fica só para leitura até você reabrir."
               : "Fechar a sala impede novas entradas e deixa a conversa só para leitura. Dá para reabrir quando quiser.") + "</p></div>" +
+            '<div class="voice-row"><button type="button" class="voice-soon-btn clay-1 clay-press" data-voice-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Voz na sala<span class="soon-tag">em breve</span></button></div>' +
           "</div>";
         var emRadio = $("#emRadio");
         emRadio.innerHTML = RADIO_STATIONS.map(function (r) {
@@ -7897,6 +9096,7 @@
         syncEditMusicFields();
         $("#emMusicSource").addEventListener("change", syncEditMusicFields);
         $("#roomPinnedForm").addEventListener("submit", savePinnedNotice);
+        $("#roomWelcomeForm").addEventListener("submit", saveWelcomeMessage);
         $("#roomMusicForm").addEventListener("submit", saveRoomMusic);
       }
       function syncEditMusicFields() {
@@ -7910,9 +9110,11 @@
         if (source === "spotify") $("#emMusicLinkLabel").textContent = "Link do Spotify";
       }
       async function updateActiveRoom(patch, successMsg) {
-        var res = await sb.from("chat_rooms").update(patch).eq("id", activeRoom.id).select().single();
+        var prevCode = activeRoom.invite_code;
+        var res = await sb.from("chat_rooms").update(patch).eq("id", activeRoom.id).select(ROOM_COLS).single();
         if (res.error) throw res.error;
         activeRoom = res.data;
+        if (prevCode) activeRoom.invite_code = prevCode;
         var idx = allRooms.findIndex(function (r) { return String(r.id) === String(activeRoom.id); });
         if (idx >= 0) allRooms[idx] = activeRoom; else allRooms.unshift(activeRoom);
         ownerPanelSignature = "";
@@ -7932,6 +9134,25 @@
           await updateActiveRoom({ pinned_notice: $("#emPinned").value.trim() || null }, "Aviso fixado atualizado!");
         } catch (err) {
           toast("Não consegui salvar o aviso agora: " + friendlyError(err));
+        } finally { setSubmitBusy(btn, false); }
+      }
+      async function saveWelcomeMessage(ev) {
+        ev.preventDefault();
+        if (!activeRoom || !isRoomOwner(activeRoom)) return;
+        var btn = ev.target.querySelector('button[type="submit"]');
+        setSubmitBusy(btn, true, "Salvando…");
+        try {
+          await updateActiveRoom(
+            { welcome_message: $("#emWelcome").value.trim() || null },
+            "Mensagem de boas-vindas atualizada!");
+          renderRoomMessages(false);
+        } catch (err) {
+          var msg = String((err && err.message) || err || "");
+          if (/welcome_message|column|schema cache/i.test(msg)) {
+            toast("Para salvar a mensagem personalizada, rode uma vez o SQL em data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIEhpIE51a2l0byDigJQgTWVuc2FnZW0gZGUgYm9hcy12aW5kYXMgZGFzIHNhbGFzIChTdXBhYmFzZSkKLS0gUm9kYXIgdW1hIHZleiBubyBTUUwgRWRpdG9yIGRvIFN1cGFiYXNlIChwcm9qZXRvIGhpLW51a2l0bykuCi0tCi0tIE8gYXBwIGrDoSBtb3N0cmEgYSBtZW5zYWdlbSBwYWRyw6NvIGRvIE51a2l0byBwYXJhIHF1ZW0gZW50cmEKLS0gbnVtYSBzYWxhLiBFc3RhIGNvbHVuYSBndWFyZGEgYSBtZW5zYWdlbSBwZXJzb25hbGl6YWRhIHF1ZSBvCi0tIGRvbm8gZGEgc2FsYSBlc2NyZXZlIGVtICJHZXJlbmNpYXIgYSBzYWxhIi4gU2VtIGVsYSwgbyBhcHAKLS0gYXZpc2EgbyBkb25vIGUgbWFudMOpbSBhIG1lbnNhZ2VtIHBhZHLDo28g4oCUIG5hZGEgcXVlYnJhLgotLSBBIHBvbMOtdGljYSBkZSBVUERBVEUgZXhpc3RlbnRlIGRlIGNoYXRfcm9vbXMgKHPDsyBvIGRvbm8pCi0tIGNvbnRpbnVhIHZhbGVuZG8gcGFyYSBlc3RhIGNvbHVuYS4KLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgphbHRlciB0YWJsZSBwdWJsaWMuY2hhdF9yb29tcwogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyB3ZWxjb21lX21lc3NhZ2UgdGV4dDsKCmRvICQkCmJlZ2luCiAgaWYgbm90IGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHBnX2NvbnN0cmFpbnQKICAgIHdoZXJlIGNvbm5hbWUgPSAnY2hhdF9yb29tc193ZWxjb21lX21lc3NhZ2VfbGVuJwogICkgdGhlbgogICAgYWx0ZXIgdGFibGUgcHVibGljLmNoYXRfcm9vbXMKICAgICAgYWRkIGNvbnN0cmFpbnQgY2hhdF9yb29tc193ZWxjb21lX21lc3NhZ2VfbGVuCiAgICAgIGNoZWNrICh3ZWxjb21lX21lc3NhZ2UgaXMgbnVsbCBvciBjaGFyX2xlbmd0aCh3ZWxjb21lX21lc3NhZ2UpIDw9IDI0MCk7CiAgZW5kIGlmOwplbmQgJCQ7Cgpjb21tZW50IG9uIGNvbHVtbiBwdWJsaWMuY2hhdF9yb29tcy53ZWxjb21lX21lc3NhZ2UgaXMKICAnTWVuc2FnZW0gZGUgYm9hcy12aW5kYXMgZWRpdMOhdmVsIHBlbG8gZG9ubyBkYSBzYWxhICh2YXppbyA9IHBhZHLDo28gZG8gTnVraXRvKS4nOwo= no Supabase. A mensagem padrão já está valendo.");
+          } else {
+            toast("Não consegui salvar as boas-vindas agora: " + friendlyError(err));
+          }
         } finally { setSubmitBusy(btn, false); }
       }
       async function saveRoomMusic(ev) {
@@ -8000,9 +9221,10 @@
         }
       }
       async function setRoomOpen(room, open) {
-        var res = await sb.from("chat_rooms").update({ is_open: open }).eq("id", room.id).select().single();
+        var res = await sb.from("chat_rooms").update({ is_open: open }).eq("id", room.id).select(ROOM_COLS).single();
         if (res.error) throw res.error;
         var updated = res.data;
+        if (room.invite_code) updated.invite_code = room.invite_code;
         var idx = allRooms.findIndex(function (r) { return String(r.id) === String(room.id); });
         if (idx >= 0) allRooms[idx] = updated; else allRooms.unshift(updated);
         if (activeRoom && String(activeRoom.id) === String(room.id)) {
@@ -8036,6 +9258,12 @@
           delete myRoomRoles[activeRoom.id];
           roomMemberCounts[activeRoom.id] = Math.max(1, (roomMemberCounts[activeRoom.id] || 1) - 1);
           var name = activeRoom.name;
+          var leftId = activeRoom.id;
+          delete welcomedRoomIds[leftId];
+          roomSystemNotes = roomSystemNotes.filter(function (n) {
+            return String(n.roomId) !== String(leftId);
+          });
+          if (mpIsRoom({ id: leftId })) closeMiniPlayer(true);
           closeRoomDetail();
           toast("Você saiu da sala “" + name + "”.");
           loadRooms();
@@ -8154,6 +9382,7 @@
       }
 
       function initRooms() {
+        initMiniPlayer();
         populateRoomSelects();
         syncCreateMusicFields();
         syncVisibilityHint();
@@ -8189,9 +9418,40 @@
           renderRoomsList();
         });
         document.addEventListener("input", function (e) {
-          if (e.target && e.target.id === "roomVolume") setRoomVolume(e.target.value / 100);
+          if (e.target && (e.target.id === "roomVolume" || e.target.id === "mpVolume")) setRoomVolume(e.target.value / 100);
         });
         document.addEventListener("click", function (e) {
+          var panelTab = e.target.closest && e.target.closest("[data-room-panel]");
+          if (panelTab) {
+            var side = $("#roomSide");
+            var which = panelTab.getAttribute("data-room-panel");
+            if (side) {
+              var wasOpen = side.classList.contains("open") && side.getAttribute("data-active") === which;
+              side.setAttribute("data-active", which);
+              side.classList.toggle("open", !wasOpen);
+              $$(".room-panel-tabs button").forEach(function (b) {
+                b.classList.toggle("on", !wasOpen && b === panelTab);
+              });
+            }
+            return;
+          }
+          var msgMenuBtn = e.target.closest && e.target.closest(".act-msg-menu");
+          if (msgMenuBtn) {
+            var msgMenu = msgMenuBtn.closest(".msg-menu-wrap").querySelector(".msg-menu");
+            var willOpenMsg = msgMenu.hidden;
+            $$(".msg-menu").forEach(function (mm) {
+              mm.hidden = true;
+              var w = mm.closest(".msg-menu-wrap");
+              var bb = w && w.querySelector(".act-msg-menu");
+              if (bb) bb.setAttribute("aria-expanded", "false");
+            });
+            msgMenu.hidden = !willOpenMsg;
+            msgMenuBtn.setAttribute("aria-expanded", willOpenMsg ? "true" : "false");
+            return;
+          }
+          if (!(e.target.closest && e.target.closest(".msg-menu-wrap"))) {
+            $$(".msg-menu").forEach(function (mm) { mm.hidden = true; });
+          }
           var msgBtn = e.target.closest("[data-msg-action]");
           if (msgBtn) {
             var action = msgBtn.getAttribute("data-msg-action");
@@ -8243,14 +9503,15 @@
             if (wrap) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
           }
           else if (act === "listen-enable") enableListening(true);
+          else if (act === "mp-open") { setMpExpanded(true); }
+          else if (act === "mp-stop") closeMiniPlayer();
           else if (act === "mute") toggleRoomMute();
           else if (act === "owner-play") ownerMusicControl("play");
           else if (act === "owner-pause") ownerMusicControl("pause");
           else if (act === "owner-next") ownerMusicControl("next");
           else if (act === "track-play") {
             currentTrackIndex = +btn.getAttribute("data-track") || 0;
-            musicEnabled = true;
-            renderMusicBox(true);
+            enableListening(false);
             startAudioPlayback(0);
             broadcastMusicControl("play");
           }
@@ -11151,6 +12412,17 @@
             var m = /^RSVP · (.+) · (\d{4}-\d{2}-\d{2})$/.exec(k);
             if (m && counts[m[1] + "|" + m[2]] === undefined) counts[m[1] + "|" + m[2]] = 0;
           });
+          if (currentUser) {
+            var mineRes = await sb.from("community_posts").select("id,community")
+              .in("community", keys).eq("user_id", currentUser.id).limit(200);
+            if (!mineRes.error) {
+              mine = {};
+              (mineRes.data || []).forEach(function (r) {
+                var mm = /^RSVP · (.+) · (\d{4}-\d{2}-\d{2})$/.exec(r.community || "");
+                if (mm) mine[mm[1] + "|" + mm[2]] = r.id;
+              });
+            }
+          }
           rsvpCounts = counts;
           rsvpMine = mine;
           rsvpLoaded = true;
@@ -11450,13 +12722,14 @@
         var buttons = STAMP_TYPES.map(function (t) {
           var on = !!mine[t.id];
           var n = counts[t.id] || 0;
-          return '<button type="button" class="act-stamp clay-1 clay-press' + (on ? " on-" + t.id : "") + '"' +
+          return '<button type="button" class="act-stamp' + (on ? " on-" + t.id : "") + '"' +
             ' data-stamp="' + t.id + '" aria-pressed="' + (on ? "true" : "false") + '"' +
             ' aria-label="' + (on ? "Remover carimbo " : "Dar carimbo ") + esc(t.label) + '"' +
             (p.mine ? ' disabled title="Você não carimba a própria jornada"' : "") + ">" +
-            t.icon + esc(t.label) + (n ? " · " + fmt(n) : "") + "</button>";
+            t.icon + '<span class="stamp-txt">' + esc(t.label) + "</span>" +
+            (n ? '<span class="stamp-n">' + fmt(n) + "</span>" : "") + "</button>";
         }).join("");
-        return '<div class="stamp-row"><span class="stamp-lbl">Carimbos:</span>' + buttons + "</div>";
+        return '<div class="stamp-row" role="group" aria-label="Carimbos de reconhecimento">' + buttons + "</div>";
       }
       document.addEventListener("click", async function (e) {
         var btn = e.target.closest && e.target.closest(".act-stamp");
@@ -14022,6 +15295,40 @@
           "Receber avisos": ["Get alerts", "Recibir avisos"],
           "Avisos ligados ✓": ["Alerts on ✓", "Avisos activados ✓"],
           "Compartilhar": ["Share", "Compartir"],
+          "Opções da publicação": ["Post options", "Opciones de la publicación"],
+          "Opções da mensagem": ["Message options", "Opciones del mensaje"],
+          "Comentar": ["Comment", "Comentar"],
+          "Repostar": ["Repost", "Republicar"],
+          "Repostado": ["Reposted", "Republicado"],
+          "Carimbos de reconhecimento": ["Recognition stamps", "Sellos de reconocimiento"],
+          "Painéis da sala": ["Room panels", "Paneles de la sala"],
+          "Quem está": ["Who's here", "Quién está"],
+          "Gerenciar": ["Manage", "Gestionar"],
+          "Miniplayer de música": ["Music miniplayer", "Minirreproductor de música"],
+          "Tocar ou pausar a música": ["Play or pause the music", "Reproducir o pausar la música"],
+          "Expandir player": ["Expand player", "Expandir reproductor"],
+          "Recolher player": ["Collapse player", "Contraer reproductor"],
+          "Fechar player": ["Close player", "Cerrar reproductor"],
+          "Pausar": ["Pause", "Pausar"],
+          "Ir para a sala": ["Go to the room", "Ir a la sala"],
+          "Abrir player": ["Open player", "Abrir reproductor"],
+          "Parar de ouvir": ["Stop listening", "Dejar de escuchar"],
+          "Tocando no miniplayer, dentro do app. Pode navegar e conversar: a música continua.": ["Playing in the miniplayer, inside the app. Browse and chat away: the music keeps going.", "Sonando en el minirreproductor, dentro de la app. Navega y conversa: la música sigue."],
+          "A música toca no miniplayer, dentro do Hi Nukito — sem abrir outro app. Dá para silenciar quando quiser.": ["The music plays in the miniplayer, inside Hi Nukito — without opening another app. You can mute it anytime.", "La música suena en el minirreproductor, dentro de Hi Nukito, sin abrir otra app. Puedes silenciarla cuando quieras."],
+          "Você está ouvindo outra sala agora; tocar aqui troca a música.": ["You're listening to another room right now; tapping here switches the music.", "Ahora estás escuchando otra sala; tocar aquí cambia la música."],
+          "Tocando dentro do Hi Nukito: navegue à vontade, a música continua.": ["Playing inside Hi Nukito: browse freely, the music keeps going.", "Sonando dentro de Hi Nukito: navega a gusto, la música sigue."],
+          "Tocando no player oficial do Spotify, dentro do Hi Nukito. O volume é o do seu aparelho.": ["Playing in Spotify's official player, inside Hi Nukito. Volume is your device's.", "Sonando en el reproductor oficial de Spotify, dentro de Hi Nukito. El volumen es el de tu dispositivo."],
+          "Toque no play do player oficial do Spotify, aqui dentro do Hi Nukito. O volume é o do seu aparelho.": ["Tap play on Spotify's official player, right here inside Hi Nukito. Volume is your device's.", "Toca play en el reproductor oficial de Spotify, aquí dentro de Hi Nukito. El volumen es el de tu dispositivo."],
+          "Toque no play do player do Spotify, aqui dentro.": ["Tap play on the Spotify player, right here.", "Toca play en el reproductor de Spotify, aquí dentro."],
+          "Não consegui tocar a música agora. Toque no play do miniplayer para tentar de novo.": ["I couldn't play the music right now. Tap play on the miniplayer to try again.", "No pude reproducir la música ahora. Toca play en el minirreproductor para intentarlo de nuevo."],
+          "Boas-vindas do Nukito!": ["Welcome from Nukito!", "¡Bienvenida de Nukito!"],
+          "Mensagem de boas-vindas": ["Welcome message", "Mensaje de bienvenida"],
+          "Salvar boas-vindas": ["Save welcome", "Guardar bienvenida"],
+          "Aparece para quem entra na sala, junto do Nukito. Deixe vazio para usar a mensagem padrão.": ["Shown to everyone who enters the room, next to Nukito. Leave it empty to use the default message.", "Aparece para quien entra en la sala, junto a Nukito. Déjalo vacío para usar el mensaje predeterminado."],
+          "Ex.: Que bom te ver por aqui! Conta de onde você é e qual destino sonha conhecer.": ["E.g.: Great to see you here! Tell us where you're from and which destination you dream of visiting.", "Ej.: ¡Qué bueno verte por aquí! Cuenta de dónde eres y qué destino sueñas conocer."],
+          "Mensagem de boas-vindas atualizada!": ["Welcome message updated!", "¡Mensaje de bienvenida actualizado!"],
+          "Para salvar a mensagem personalizada, rode uma vez o SQL em data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIEhpIE51a2l0byDigJQgTWVuc2FnZW0gZGUgYm9hcy12aW5kYXMgZGFzIHNhbGFzIChTdXBhYmFzZSkKLS0gUm9kYXIgdW1hIHZleiBubyBTUUwgRWRpdG9yIGRvIFN1cGFiYXNlIChwcm9qZXRvIGhpLW51a2l0bykuCi0tCi0tIE8gYXBwIGrDoSBtb3N0cmEgYSBtZW5zYWdlbSBwYWRyw6NvIGRvIE51a2l0byBwYXJhIHF1ZW0gZW50cmEKLS0gbnVtYSBzYWxhLiBFc3RhIGNvbHVuYSBndWFyZGEgYSBtZW5zYWdlbSBwZXJzb25hbGl6YWRhIHF1ZSBvCi0tIGRvbm8gZGEgc2FsYSBlc2NyZXZlIGVtICJHZXJlbmNpYXIgYSBzYWxhIi4gU2VtIGVsYSwgbyBhcHAKLS0gYXZpc2EgbyBkb25vIGUgbWFudMOpbSBhIG1lbnNhZ2VtIHBhZHLDo28g4oCUIG5hZGEgcXVlYnJhLgotLSBBIHBvbMOtdGljYSBkZSBVUERBVEUgZXhpc3RlbnRlIGRlIGNoYXRfcm9vbXMgKHPDsyBvIGRvbm8pCi0tIGNvbnRpbnVhIHZhbGVuZG8gcGFyYSBlc3RhIGNvbHVuYS4KLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgphbHRlciB0YWJsZSBwdWJsaWMuY2hhdF9yb29tcwogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyB3ZWxjb21lX21lc3NhZ2UgdGV4dDsKCmRvICQkCmJlZ2luCiAgaWYgbm90IGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHBnX2NvbnN0cmFpbnQKICAgIHdoZXJlIGNvbm5hbWUgPSAnY2hhdF9yb29tc193ZWxjb21lX21lc3NhZ2VfbGVuJwogICkgdGhlbgogICAgYWx0ZXIgdGFibGUgcHVibGljLmNoYXRfcm9vbXMKICAgICAgYWRkIGNvbnN0cmFpbnQgY2hhdF9yb29tc193ZWxjb21lX21lc3NhZ2VfbGVuCiAgICAgIGNoZWNrICh3ZWxjb21lX21lc3NhZ2UgaXMgbnVsbCBvciBjaGFyX2xlbmd0aCh3ZWxjb21lX21lc3NhZ2UpIDw9IDI0MCk7CiAgZW5kIGlmOwplbmQgJCQ7Cgpjb21tZW50IG9uIGNvbHVtbiBwdWJsaWMuY2hhdF9yb29tcy53ZWxjb21lX21lc3NhZ2UgaXMKICAnTWVuc2FnZW0gZGUgYm9hcy12aW5kYXMgZWRpdMOhdmVsIHBlbG8gZG9ubyBkYSBzYWxhICh2YXppbyA9IHBhZHLDo28gZG8gTnVraXRvKS4nOwo= no Supabase. A mensagem padrão já está valendo.": ["To save the custom message, run the SQL in data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIEhpIE51a2l0byDigJQgTWVuc2FnZW0gZGUgYm9hcy12aW5kYXMgZGFzIHNhbGFzIChTdXBhYmFzZSkKLS0gUm9kYXIgdW1hIHZleiBubyBTUUwgRWRpdG9yIGRvIFN1cGFiYXNlIChwcm9qZXRvIGhpLW51a2l0bykuCi0tCi0tIE8gYXBwIGrDoSBtb3N0cmEgYSBtZW5zYWdlbSBwYWRyw6NvIGRvIE51a2l0byBwYXJhIHF1ZW0gZW50cmEKLS0gbnVtYSBzYWxhLiBFc3RhIGNvbHVuYSBndWFyZGEgYSBtZW5zYWdlbSBwZXJzb25hbGl6YWRhIHF1ZSBvCi0tIGRvbm8gZGEgc2FsYSBlc2NyZXZlIGVtICJHZXJlbmNpYXIgYSBzYWxhIi4gU2VtIGVsYSwgbyBhcHAKLS0gYXZpc2EgbyBkb25vIGUgbWFudMOpbSBhIG1lbnNhZ2VtIHBhZHLDo28g4oCUIG5hZGEgcXVlYnJhLgotLSBBIHBvbMOtdGljYSBkZSBVUERBVEUgZXhpc3RlbnRlIGRlIGNoYXRfcm9vbXMgKHPDsyBvIGRvbm8pCi0tIGNvbnRpbnVhIHZhbGVuZG8gcGFyYSBlc3RhIGNvbHVuYS4KLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgphbHRlciB0YWJsZSBwdWJsaWMuY2hhdF9yb29tcwogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyB3ZWxjb21lX21lc3NhZ2UgdGV4dDsKCmRvICQkCmJlZ2luCiAgaWYgbm90IGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHBnX2NvbnN0cmFpbnQKICAgIHdoZXJlIGNvbm5hbWUgPSAnY2hhdF9yb29tc193ZWxjb21lX21lc3NhZ2VfbGVuJwogICkgdGhlbgogICAgYWx0ZXIgdGFibGUgcHVibGljLmNoYXRfcm9vbXMKICAgICAgYWRkIGNvbnN0cmFpbnQgY2hhdF9yb29tc193ZWxjb21lX21lc3NhZ2VfbGVuCiAgICAgIGNoZWNrICh3ZWxjb21lX21lc3NhZ2UgaXMgbnVsbCBvciBjaGFyX2xlbmd0aCh3ZWxjb21lX21lc3NhZ2UpIDw9IDI0MCk7CiAgZW5kIGlmOwplbmQgJCQ7Cgpjb21tZW50IG9uIGNvbHVtbiBwdWJsaWMuY2hhdF9yb29tcy53ZWxjb21lX21lc3NhZ2UgaXMKICAnTWVuc2FnZW0gZGUgYm9hcy12aW5kYXMgZWRpdMOhdmVsIHBlbG8gZG9ubyBkYSBzYWxhICh2YXppbyA9IHBhZHLDo28gZG8gTnVraXRvKS4nOwo= once in Supabase. The default message is already live.", "Para guardar el mensaje personalizado, ejecuta una vez el SQL en data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIEhpIE51a2l0byDigJQgTWVuc2FnZW0gZGUgYm9hcy12aW5kYXMgZGFzIHNhbGFzIChTdXBhYmFzZSkKLS0gUm9kYXIgdW1hIHZleiBubyBTUUwgRWRpdG9yIGRvIFN1cGFiYXNlIChwcm9qZXRvIGhpLW51a2l0bykuCi0tCi0tIE8gYXBwIGrDoSBtb3N0cmEgYSBtZW5zYWdlbSBwYWRyw6NvIGRvIE51a2l0byBwYXJhIHF1ZW0gZW50cmEKLS0gbnVtYSBzYWxhLiBFc3RhIGNvbHVuYSBndWFyZGEgYSBtZW5zYWdlbSBwZXJzb25hbGl6YWRhIHF1ZSBvCi0tIGRvbm8gZGEgc2FsYSBlc2NyZXZlIGVtICJHZXJlbmNpYXIgYSBzYWxhIi4gU2VtIGVsYSwgbyBhcHAKLS0gYXZpc2EgbyBkb25vIGUgbWFudMOpbSBhIG1lbnNhZ2VtIHBhZHLDo28g4oCUIG5hZGEgcXVlYnJhLgotLSBBIHBvbMOtdGljYSBkZSBVUERBVEUgZXhpc3RlbnRlIGRlIGNoYXRfcm9vbXMgKHPDsyBvIGRvbm8pCi0tIGNvbnRpbnVhIHZhbGVuZG8gcGFyYSBlc3RhIGNvbHVuYS4KLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgphbHRlciB0YWJsZSBwdWJsaWMuY2hhdF9yb29tcwogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyB3ZWxjb21lX21lc3NhZ2UgdGV4dDsKCmRvICQkCmJlZ2luCiAgaWYgbm90IGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHBnX2NvbnN0cmFpbnQKICAgIHdoZXJlIGNvbm5hbWUgPSAnY2hhdF9yb29tc193ZWxjb21lX21lc3NhZ2VfbGVuJwogICkgdGhlbgogICAgYWx0ZXIgdGFibGUgcHVibGljLmNoYXRfcm9vbXMKICAgICAgYWRkIGNvbnN0cmFpbnQgY2hhdF9yb29tc193ZWxjb21lX21lc3NhZ2VfbGVuCiAgICAgIGNoZWNrICh3ZWxjb21lX21lc3NhZ2UgaXMgbnVsbCBvciBjaGFyX2xlbmd0aCh3ZWxjb21lX21lc3NhZ2UpIDw9IDI0MCk7CiAgZW5kIGlmOwplbmQgJCQ7Cgpjb21tZW50IG9uIGNvbHVtbiBwdWJsaWMuY2hhdF9yb29tcy53ZWxjb21lX21lc3NhZ2UgaXMKICAnTWVuc2FnZW0gZGUgYm9hcy12aW5kYXMgZWRpdMOhdmVsIHBlbG8gZG9ubyBkYSBzYWxhICh2YXppbyA9IHBhZHLDo28gZG8gTnVraXRvKS4nOwo= en Supabase. El mensaje predeterminado ya está activo."],
+          "Não consegui salvar as boas-vindas agora:": ["I couldn't save the welcome message right now:", "No pude guardar el mensaje de bienvenida ahora:"],
           "Compartilhar desafio": ["Share challenge", "Compartir desafío"],
           "Cartão com foto e título, pronto para enviar.": ["A card with photo and title, ready to send.", "Tarjeta con foto y título, lista para enviar."],
           "Fechar compartilhamento": ["Close sharing", "Cerrar compartir"],
@@ -14038,6 +15345,15 @@
           "Não consegui abrir o compartilhamento agora.": ["I couldn't open sharing right now.", "No pude abrir el compartir ahora."],
           "Voz nas salas": ["Voice in rooms", "Voz en las salas"],
           "Voz na sala": ["Voice in this room", "Voz en la sala"],
+          "Regras da sala": ["Room rules", "Reglas de la sala"],
+          "Todas as salas": ["All rooms", "Todas las salas"],
+          "Que bom te ver por aqui! Boa conversa — respeito sempre, sem spam nem dados pessoais.": ["Great to see you here! Happy chatting — respect always, no spam or personal data.", "¡Qué bueno verte por aquí! Buena conversación — respeto siempre, sin spam ni datos personales."],
+          "Toque no play do vídeo, aqui no miniplayer, para ouvir com som.": ["Tap play on the video, right here in the miniplayer, to listen with sound.", "Toca play en el video, aquí en el minirreproductor, para escuchar con sonido."],
+          "Toque no play do player, aqui dentro, para ouvir com som.": ["Tap play on the player, right here, to listen with sound.", "Toca play en el reproductor, aquí dentro, para escuchar con sonido."],
+          "Este vídeo não permite tocar fora do YouTube. Você pode ouvir uma rádio aqui dentro ou pedir ao dono da sala para trocar a música.": ["This video doesn't allow playing outside YouTube. You can listen to a radio station right here or ask the room owner to change the music.", "Este video no permite reproducirse fuera de YouTube. Puedes escuchar una radio aquí dentro o pedir al dueño de la sala que cambie la música."],
+          "Ouvir uma rádio": ["Listen to a radio station", "Escuchar una radio"],
+          "Rádio online · alternativa para você": ["Online radio · an alternative for you", "Radio online · una alternativa para ti"],
+          "Não consegui salvar agora. Vou tentar de novo — suas escolhas não se perdem.": ["I couldn't save right now. I'll try again — your choices won't be lost.", "No pude guardar ahora. Lo intentaré de nuevo — tus elecciones no se pierden."],
           "em breve": ["coming soon", "muy pronto"],
           "Voz nas salas — em breve": ["Voice in rooms — coming soon", "Voz en las salas — muy pronto"],
           "Ainda não está funcionando, e a gente não finge que está.": ["It isn't working yet, and we won't pretend it is.", "Todavía no funciona, y no fingimos que sí."],
@@ -14396,6 +15712,16 @@
             return (l === "en"
               ? "You came through @" + m[1] + "'s invite. When you create your account, we record that origin without exposing your data."
               : "Viniste por la invitación de @" + m[1] + ". Al crear tu cuenta, registramos ese origen sin exponer tus datos.");
+          if ((m = /^Quem está \((\d+)\)$/.exec(s)))
+            return (l === "en" ? "Who's here (" : "Quién está (") + m[1] + ")";
+          if ((m = /^(.+) entrou \uD83D\uDC4B$/.exec(s)))
+            return m[1] + (l === "en" ? " joined \uD83D\uDC4B" : " entró \uD83D\uDC4B");
+          if ((m = /^Que bom te ver na sala \u201C(.+)\u201D! Respeito sempre, sem spam nem dados pessoais \u2014 e boa conversa\.$/.exec(s)))
+            return l === "en"
+              ? "Great to see you in the room \u201C" + m[1] + "\u201D! Always be respectful, no spam or personal data \u2014 and enjoy the chat."
+              : "¡Qué bueno verte en la sala \u201C" + m[1] + "\u201D! Respeto siempre, sin spam ni datos personales, y buena conversación.";
+          if ((m = /^(A música toca no miniplayer, dentro do Hi Nukito — sem abrir outro app\. Dá para silenciar quando quiser\.) (Você está ouvindo outra sala agora; tocar aqui troca a música\.)$/.exec(s)))
+            return T(m[1], l) + " " + T(m[2], l);
           if ((m = /^(Me ajudou|Foto incrível|Roteiro salvo) · (\d+)$/.exec(s)))
             return T(m[1], l) + " · " + m[2];
           if ((m = /^(\d+) (pessoa|pessoas) na sala$/.exec(s)))
