@@ -215,6 +215,15 @@
       .auth-btn:first-child { margin-top: 0; }
       .auth-btn svg { width: 23px; height: 23px; flex: none; }
       .auth-btn.primary { background: var(--yellow); color: var(--navy); border-color: transparent; font-weight: 800; }
+      /* Acesso rápido de visitante: grande, turquesa, sem pedir e-mail */
+      .auth-btn.guest {
+        background: var(--turq-deep); color: #fff; border-color: transparent;
+        font-weight: 800; font-size: 17.5px; min-height: 60px; padding: 15px 20px;
+      }
+      .auth-btn.guest svg { width: 25px; height: 25px; }
+      .guest-note { margin: 10px 8px 0; font-size: 13.5px; color: var(--dim); font-weight: 600; line-height: 1.55; }
+      .auth-step .guest-block { margin-top: 22px; }
+      .auth-step .guest-block .auth-btn { margin-top: 0; }
       .auth-divider {
         display: flex; align-items: center; gap: 14px; margin: 20px 4px 8px;
         color: var(--dim); font-weight: 600; font-size: 15px;
@@ -752,6 +761,102 @@
       }
       .team-dest-row .grow { flex: 1 1 180px; min-width: 0; font-weight: 800; font-family: "Sora", sans-serif; }
       .team-dest-row .grow small { display: block; font-family: "Inter", sans-serif; font-weight: 600; color: var(--dim); margin-top: 2px; }
+
+
+      /* ---------- Acontecendo agora: presença ao vivo, missão e reconhecimento ---------- */
+      .now-section { margin-bottom: 20px; }
+      .now-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 2px 12px; }
+      .now-head h2 { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.15; }
+      .now-head .now-sub { flex: 1 1 220px; margin: 0; font-weight: 600; font-size: 14px; color: var(--dim); line-height: 1.45; }
+      .live-dot { flex: none; width: 13px; height: 13px; border-radius: 999px; background: var(--coral); box-shadow: 0 0 0 4px var(--coral-soft); }
+      @media (prefers-reduced-motion: no-preference) {
+        .live-dot { animation: nowPulse 1.8s ease-in-out infinite; }
+        @keyframes nowPulse { 0%,100% { box-shadow: 0 0 0 3px var(--coral-soft); } 50% { box-shadow: 0 0 0 7px var(--coral-soft); } }
+      }
+      .now-rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+      .now-room { background: var(--surface); border-radius: 24px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+      .now-room h3 { margin: 0; font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
+      .now-room .topic { margin: 0; font-weight: 600; font-size: 14px; line-height: 1.5; color: var(--dim); }
+      .now-room .room-meta { margin: 0; font-weight: 800; font-size: 13.5px; color: var(--turq-deep); }
+      @media (prefers-color-scheme: dark) { .now-room .room-meta { color: var(--turq); } }
+      .now-room .card-actions { margin-top: auto; padding-top: 8px; }
+      .now-active-badge {
+        align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+        background: var(--coral); color: #fff; border-radius: 999px; padding: 4px 11px;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 12px;
+      }
+      .now-empty { background: var(--surface); border-radius: 24px; padding: 18px 20px; }
+      .now-empty p { margin: 0; font-weight: 600; line-height: 1.55; }
+      .now-empty p b { font-family: "Sora", sans-serif; }
+      .now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; margin-top: 12px; align-items: start; }
+      .live-card { background: var(--navy); color: var(--cream); border-radius: 26px; padding: 20px; }
+      .mission-card { background: var(--surface); border-radius: 26px; padding: 20px; }
+      .now-kicker {
+        display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 12px;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 12.5px;
+        background: var(--yellow); color: var(--navy);
+      }
+      .now-kicker svg { width: 15px; height: 15px; }
+      .mission-card .now-kicker { background: var(--turq-soft); color: var(--turq-deep); }
+      @media (prefers-color-scheme: dark) { .mission-card .now-kicker { color: var(--turq); } }
+      .live-card h3, .mission-card h3 { margin: 12px 0 0; font-size: 22px; line-height: 1.2; }
+      .live-when { margin: 8px 0 0; font-weight: 800; font-size: 15.5px; color: var(--yellow); line-height: 1.45; }
+      .live-card .live-desc, .mission-card .mission-desc { margin: 8px 0 0; font-weight: 600; line-height: 1.55; font-size: 14.5px; }
+      .live-card .live-desc { color: rgba(251,246,238,.9); }
+      .mission-card .mission-desc { color: var(--dim); }
+      .live-card .team-form { border-top-color: rgba(251,246,238,.3); }
+      .live-card .team-form .note { color: rgba(251,246,238,.85); }
+      .live-card .team-form .field { background: rgba(251,246,238,.14); color: var(--cream); }
+      .live-card .team-form .field::placeholder { color: rgba(251,246,238,.65); }
+      .live-card .team-form select.field option { color: var(--navy); }
+      .mission-photo { margin-top: 14px; border-radius: 20px; overflow: hidden; }
+      .mission-photo img { width: 100%; height: 190px; object-fit: cover; display: block; }
+      .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; margin-top: 14px; }
+      .quiz-options button {
+        border: 0; background: var(--surface-2); color: var(--text); border-radius: 16px;
+        padding: 12px 14px; min-height: 48px; font-weight: 800; font-size: 14.5px; text-align: left;
+        display: flex; align-items: center; gap: 8px;
+      }
+      .quiz-options button svg { width: 17px; height: 17px; flex: none; }
+      .quiz-options button.right { background: var(--turq); color: #fff; }
+      .quiz-options button.wrong { background: var(--coral-soft); color: var(--danger); opacity: .75; }
+      .quiz-options button:disabled { cursor: default; }
+      .mission-result { margin-top: 14px; font-weight: 700; line-height: 1.55; font-size: 14.5px; }
+      .daily-seal {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+        background: var(--yellow); color: var(--navy); border-radius: 999px; padding: 9px 16px;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 14.5px;
+      }
+      .daily-seal svg { width: 18px; height: 18px; }
+      .now-challenge {
+        margin-top: 12px; background: var(--surface); border-radius: 24px; padding: 16px 20px;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      }
+      .now-challenge .nc-txt { flex: 1 1 240px; min-width: 0; }
+      .now-challenge .nc-title { margin: 0; font-family: "Sora", sans-serif; font-weight: 800; font-size: 16.5px; line-height: 1.3; }
+      .now-challenge .nc-meta { margin: 3px 0 0; font-weight: 700; font-size: 13.5px; color: var(--dim); line-height: 1.45; }
+      /* Carimbos de reconhecimento nas jornadas e no perfil */
+      .stamp-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .stamp-row .stamp-lbl { font-weight: 800; font-size: 13px; color: var(--dim); }
+      .stamp-row button.act-stamp {
+        border: 0; border-radius: 999px; padding: 8px 14px; min-height: 38px;
+        font-weight: 800; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px;
+        background: var(--surface-2); color: var(--text);
+      }
+      .stamp-row button.act-stamp svg { width: 16px; height: 16px; }
+      .stamp-row button.act-stamp.on-ajudou { background: var(--coral); color: #fff; }
+      .stamp-row button.act-stamp.on-foto { background: var(--turq); color: #fff; }
+      .stamp-row button.act-stamp.on-roteiro { background: var(--yellow); color: var(--navy); }
+      .stamp-row button.act-stamp:disabled { opacity: .65; cursor: default; }
+      .profile-stamps { margin-top: 14px; }
+      .profile-stamps h3 { margin: 0 0 8px; font-size: 16px; }
+      .profile-stamps .stamp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .profile-stamps .stamp-chip {
+        display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 8px 14px;
+        background: var(--surface-2); font-weight: 800; font-size: 13.5px;
+      }
+      .profile-stamps .stamp-chip svg { width: 16px; height: 16px; }
+      .profile-stamps .stamp-note { margin: 8px 0 0; font-weight: 600; font-size: 13.5px; color: var(--dim); line-height: 1.5; }
 
       .feed-tabs {
         margin-top: 20px; background: var(--surface); border-radius: 999px; padding: 5px;
@@ -1394,7 +1499,17 @@
       .post .body a { color:var(--turq-deep); font-weight:700; overflow-wrap:anywhere; }
       @media (prefers-color-scheme: dark) { .post .body a { color:var(--turq); } }
       .post-actions button.act-delete { background:var(--coral-soft); color:var(--danger); }
-      .inbox-item { cursor:pointer; width:100%; border:0; background:transparent; color:var(--text); text-align:left; font:inherit; }
+      .inbox-item { cursor:pointer; width:100%; border:0; background:transparent; color:var(--text); text-align:left; font:inherit; border-radius:18px; }
+      .inbox-item.unread { background: var(--yellow-pale); }
+      .inbox-item .t { overflow-wrap:anywhere; }
+      .notif-pref-row { display:flex; align-items:center; gap:14px; padding:13px 2px; border-top:1px solid var(--border); }
+      .notif-pref-row:first-of-type { border-top:0; }
+      .notif-pref-row .np-txt { flex:1; min-width:0; }
+      .notif-pref-row .np-txt b { font-family:"Sora",sans-serif; font-size:15.5px; display:block; }
+      .notif-pref-row .np-txt small { color:var(--dim); font-weight:600; font-size:13.5px; line-height:1.45; display:block; margin-top:2px; }
+      .notif-toggle { flex:none; min-width:104px; justify-content:center; background:var(--surface-2); color:var(--dim); }
+      .notif-toggle.on { background:var(--turq-deep); color:#fff; }
+      [data-notif-badge][hidden] { display:none !important; }
       .chat-msg img.chat-photo { display:block; margin-top:8px; max-width:min(320px,100%); border-radius:16px; }
       .stamp, .cont-tile, .trend-grid figure[data-trend], .sugg[data-dest-action] { cursor:pointer; }
       .story-actions { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
@@ -1413,10 +1528,16 @@
       body.auth-open { overflow: hidden; }
       .auth-close {
         position: fixed; top: max(12px, env(safe-area-inset-top, 0px)); right: 12px; z-index: 105;
-        border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px;
-        background: var(--navy); color: var(--cream);
-        font-family: "Sora", sans-serif; font-weight: 700; font-size: 14.5px;
-        display: inline-flex; align-items: center; gap: 8px;
+        border: 0; border-radius: 999px; padding: 11px 18px; min-height: 48px;
+        background: var(--turq-deep); color: #fff;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 14.5px;
+        display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+      }
+      .auth-close svg { width: 20px; height: 20px; flex: none; }
+      @media (max-width: 480px) {
+        .auth-close { padding: 9px 13px; min-height: 44px; font-size: 13px; gap: 6px; }
+        .auth-close svg { width: 17px; height: 17px; }
+        .auth-lang button { padding: 6px 8px; }
       }
       .auth-visitor-link { margin-top: 16px; }
       .auth-model-note { margin: 14px 4px 0; font-size: 13.5px; color: var(--dim); font-weight: 600; line-height: 1.55; }
@@ -1437,7 +1558,7 @@
       .public-hero .shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(23,36,58,.94) 30%, rgba(23,36,58,.62) 62%, rgba(23,36,58,.18)); }
       .public-hero .in { position: relative; padding: 26px 24px 24px; max-width: 640px; }
       .public-hero h1 { margin: 0; font-size: 30px; line-height: 1.18; font-weight: 800; padding-right: 8px; }
-      .public-hero h1 .hl { background: var(--yellow); color: var(--navy); border-radius: 10px; padding: 0 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+      .public-hero h1 .hl { color: var(--yellow); }
       .public-hero p.lead { margin: 10px 0 0; font-size: 15.5px; font-weight: 600; line-height: 1.55; color: rgba(251,246,238,.92); }
       .hero-search { margin-top: 18px; display: flex; gap: 8px; background: #fff; border-radius: 999px; padding: 6px 6px 6px 18px; align-items: center; max-width: 560px; }
       .hero-search svg { width: 20px; height: 20px; color: var(--dim); flex: none; }
@@ -1449,6 +1570,13 @@
       .hero-actions .btn-create { border: 0; border-radius: 999px; padding: 13px 26px; min-height: 52px; background: var(--yellow); color: var(--navy); font-family: "Sora", sans-serif; font-weight: 800; font-size: 16px; }
       .hero-actions .btn-enter { border: 2px solid rgba(251,246,238,.8); border-radius: 999px; padding: 11px 26px; min-height: 52px; background: transparent; color: var(--cream); font-family: "Sora", sans-serif; font-weight: 700; font-size: 16px; }
       .hero-actions .free { font-size: 13.5px; font-weight: 700; color: rgba(251,246,238,.88); }
+      .hero-actions .btn-guest {
+        flex: 1 1 100%; max-width: 460px; border: 0; border-radius: 999px;
+        padding: 15px 26px; min-height: 58px; background: var(--turq-deep); color: #fff;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 17.5px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      }
+      .hero-actions .btn-guest svg { width: 24px; height: 24px; flex: none; }
       .public-hero img.masc { position: absolute; right: 18px; bottom: 0; width: 128px; height: auto; filter: drop-shadow(0 10px 14px rgba(0,0,0,.4)); }
       @media (max-width: 640px) {
         .public-hero .in { padding: 22px 18px 20px; }
@@ -1934,8 +2062,9 @@
   <body class="is-visitor">
     <!-- ============ ACESSO / CADASTRO ============ -->
     <div class="welcome hidden" id="welcome" role="dialog" aria-modal="true" aria-label="Entrar ou criar conta no Hi Nukito">
-      <button class="auth-close clay-2 clay-press" type="button" id="authClose">Explorar sem conta
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      <button class="auth-close clay-2 clay-press" type="button" id="authClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+        Ver o app sem conta
       </button>
       <div class="lang-switch auth-lang" role="group" aria-label="Idioma"><button type="button" data-lang-btn="pt" aria-pressed="true" aria-label="Português">PT</button><button type="button" data-lang-btn="en" aria-pressed="false" aria-label="Inglês">EN</button><button type="button" data-lang-btn="es" aria-pressed="false" aria-label="Espanhol">ES</button></div>
       <div class="welcome-col">
@@ -1952,6 +2081,12 @@
         <div class="auth-sheet clay-2">
           <!-- Opções de acesso: um Entrar, um Criar conta -->
           <section class="auth-step" id="authAccess" aria-label="Opções de acesso">
+            <button class="auth-btn guest clay-2 clay-press" type="button" data-guest-enter>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+              Ver o app sem conta
+            </button>
+            <p class="guest-note">Sem pedir e-mail: veja o que está acontecendo agora, o feed, Destinos do mundo, comunidades e Intercâmbio e Parceiros.</p>
+            <div class="auth-divider" aria-hidden="true">ou</div>
             <button class="auth-btn primary clay-1 clay-press" type="button" data-auth-go="signup">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
               Criar conta
@@ -1962,7 +2097,6 @@
             </button>
             <p class="auth-msg" id="authAccessMsg" role="status"></p>
             <p class="auth-model-note">Grátis para viajantes: o Hi Nukito se sustenta com publicidade e espaços de destinos parceiros. Sem plano pago, sem cobrança para usar.</p>
-            <p class="auth-switch auth-visitor-link"><button class="auth-link" type="button" data-auth-close="1">Explorar como visitante, sem conta</button></p>
             <nav class="auth-mini-links" aria-label="Links públicos">
               <button type="button" data-auth-close-go="partners">Anuncie seu destino</button>
               <button type="button" data-auth-close-go="about">Sobre o Hi Nukito</button>
@@ -2049,6 +2183,13 @@
             <p class="auth-msg" id="authSignupMsg" role="status"></p>
             <p class="auth-terms">Sua conta fica salva: entre com o mesmo e-mail e senha em qualquer aparelho.</p>
             <p class="auth-switch">Já tem uma conta? <button class="auth-link" type="button" data-auth-go="login">Entrar</button></p>
+            <div class="guest-block">
+              <button class="auth-btn guest clay-2 clay-press" type="button" data-guest-enter>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+              Ver o app sem conta
+            </button>
+              <p class="guest-note">Sem pedir e-mail: veja o que está acontecendo agora, o feed, Destinos do mundo, comunidades e Intercâmbio e Parceiros.</p>
+            </div>
           </section>
 
           <!-- Entrar -->
@@ -2092,6 +2233,13 @@
             <p class="auth-msg" id="authLoginMsg" role="status"></p>
             <p class="auth-terms">Use o e-mail e a senha do seu cadastro. Você continua conectado neste aparelho até sair da conta.</p>
             <p class="auth-switch">Ainda não tem conta? <button class="auth-link" type="button" data-auth-go="signup">Criar conta</button></p>
+            <div class="guest-block">
+              <button class="auth-btn guest clay-2 clay-press" type="button" data-guest-enter>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+              Ver o app sem conta
+            </button>
+              <p class="guest-note">Sem pedir e-mail: veja o que está acontecendo agora, o feed, Destinos do mundo, comunidades e Intercâmbio e Parceiros.</p>
+            </div>
           </section>
 
           <!-- Recuperar senha -->
@@ -2180,7 +2328,7 @@
           </button>
           <button class="icon-btn clay-1" data-go="inbox" aria-label="Notificações">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-            
+            <span class="badge-dot" data-notif-badge hidden></span>
           </button>
           <button type="button" class="avatar clay-1" id="topAvatar" data-go="profile" aria-label="Abrir meu perfil" style="width:46px;height:46px;background:var(--navy);font-size:17px;border:0;color:#fff">N</button>
         </div>
@@ -2210,7 +2358,7 @@
             <summary class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="lbl">Mais</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
           <button class="nav-item" data-go="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v13.2a.5.5 0 0 0 .7.4L9 17.5l6 3 5.3-2.3a1 1 0 0 0 .7-1V4a.5.5 0 0 0-.7-.4L15 6z"/><path d="M9 3v14.5"/><path d="M15 6v14.5"/></svg><span class="lbl">Mapa</span></button>
           <button class="nav-item" data-go="contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span class="lbl">Conteúdos</span></button>
-          <button class="nav-item" data-go="inbox" data-logged-only><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="lbl">Notificações</span></button>
+          <button class="nav-item" data-go="inbox" data-logged-only><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="lbl">Notificações</span><span class="badge-dot" data-notif-badge hidden></span></button>
           <button class="nav-item" data-go="conquistas" data-logged-only><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="lbl">Conquistas</span></button>
           <button class="nav-item" data-go="suggestions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="lbl">Sugestões</span></button>
           </details>
@@ -2242,6 +2390,98 @@
       <main>
         <!-- ============ FEED ============ -->
         <section class="view active" id="view-feed">
+          <div class="now-section" id="nowSection">
+            <div class="now-head">
+              <span class="live-dot" aria-hidden="true"></span>
+              <h2>Acontecendo agora</h2>
+              <p class="now-sub">Salas abertas com viajantes, a próxima sala de destino e a missão do dia — antes do feed.</p>
+              <button type="button" class="pill-btn btn-light clay-1 clay-press" data-go="rooms" style="min-height:42px">Ver todas as salas</button>
+            </div>
+            <div id="nowRooms"><div class="now-empty clay-2"><p>Carregando as salas…</p></div></div>
+            <div class="now-grid">
+              <article class="live-card clay-2" id="liveCard">
+                <div id="liveBody"><p class="live-desc">Carregando a próxima sala agendada…</p></div>
+                <form class="team-form" id="liveForm" hidden>
+                  <h4>Editar sala agendada</h4>
+                  <p class="note">Só a equipe vê este formulário. Ao salvar, a próxima sala agendada aparece para todo mundo.</p>
+                  <label class="flabel" for="lvTitle">Título da sala agendada</label>
+                  <input class="field clay-inset" id="lvTitle" type="text" maxlength="70" placeholder="Ex.: Orlando ao vivo" />
+                  <label class="flabel" for="lvDest">Destino</label>
+                  <input class="field clay-inset" id="lvDest" type="text" maxlength="60" placeholder="Ex.: Orlando, Flórida" />
+                  <div class="grid2">
+                    <div>
+                      <label class="flabel" for="lvWeekday">Dia da semana</label>
+                      <select class="field clay-inset" id="lvWeekday">
+                        <option value="0">Domingo</option>
+                        <option value="1">Segunda-feira</option>
+                        <option value="2">Terça-feira</option>
+                        <option value="3">Quarta-feira</option>
+                        <option value="4">Quinta-feira</option>
+                        <option value="5">Sexta-feira</option>
+                        <option value="6">Sábado</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="flabel" for="lvTime">Horário (Brasília)</label>
+                      <input class="field clay-inset" id="lvTime" type="time" />
+                    </div>
+                  </div>
+                  <label class="flabel" for="lvDesc">Descrição</label>
+                  <textarea class="field clay-inset" id="lvDesc" rows="3" maxlength="320" placeholder="Conte o que vai rolar na sala e quem conduz a conversa."></textarea>
+                  <div class="card-actions" style="margin-top:16px">
+                    <button class="pill-btn btn-yellow clay-1 clay-press" type="submit" id="lvSave">Salvar sala agendada</button>
+                    <button class="pill-btn btn-light clay-1 clay-press" type="button" id="lvCancel">Cancelar</button>
+                  </div>
+                </form>
+              </article>
+              <article class="mission-card clay-2" id="missionCard">
+                <div id="missionBody"><p class="mission-desc">Carregando a missão do dia…</p></div>
+                <form class="team-form" id="missionForm" hidden>
+                  <h4>Editar missão do dia</h4>
+                  <p class="note">Só a equipe vê este formulário. A missão salva vale para hoje; nos outros dias entra o quiz diário da equipe Hi Nukito.</p>
+                  <label class="flabel" for="msQuestion">Pergunta da missão</label>
+                  <input class="field clay-inset" id="msQuestion" type="text" maxlength="140" placeholder="Ex.: Adivinhe a cidade desta foto" />
+                  <label class="flabel" for="msPhoto">Foto da missão</label>
+                  <select class="field clay-inset" id="msPhoto">
+                    <option value="kyoto">Kyoto</option>
+                    <option value="colosseum">Roma</option>
+                    <option value="paris">Paris</option>
+                    <option value="taj">Agra</option>
+                    <option value="bali">Bali</option>
+                    <option value="canyon">Grand Canyon</option>
+                    <option value="positano">Positano</option>
+                    <option value="nyc">Nova York</option>
+                    <option value="coast">Big Sur</option>
+                    <option value="trail">Dolomitas</option>
+                  </select>
+                  <label class="flabel" for="msOptions">Opções de resposta (uma por linha, de 2 a 4)</label>
+                  <textarea class="field clay-inset" id="msOptions" rows="4" maxlength="240" placeholder="Kyoto, Japão&#10;Seul, Coreia do Sul&#10;Pequim, China&#10;Bangcoc, Tailândia"></textarea>
+                  <div class="grid2">
+                    <div>
+                      <label class="flabel" for="msAnswer">Resposta certa</label>
+                      <select class="field clay-inset" id="msAnswer">
+                        <option value="0">Opção 1</option>
+                        <option value="1">Opção 2</option>
+                        <option value="2">Opção 3</option>
+                        <option value="3">Opção 4</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="flabel" for="msSeal">Nome do selo do dia</label>
+                      <input class="field clay-inset" id="msSeal" type="text" maxlength="40" placeholder="Ex.: Olho de viajante" />
+                    </div>
+                  </div>
+                  <label class="flabel" for="msExplain">Explicação da resposta</label>
+                  <textarea class="field clay-inset" id="msExplain" rows="3" maxlength="320" placeholder="Conte por que essa é a resposta, com uma dica de viagem."></textarea>
+                  <div class="card-actions" style="margin-top:16px">
+                    <button class="pill-btn btn-yellow clay-1 clay-press" type="submit" id="msSave">Salvar missão de hoje</button>
+                    <button class="pill-btn btn-light clay-1 clay-press" type="button" id="msCancel">Cancelar</button>
+                  </div>
+                </form>
+              </article>
+            </div>
+            <div class="now-challenge clay-2" id="nowChallenge" hidden></div>
+          </div>
           <button type="button" class="exchange-entry clay-2 clay-press" data-go="partners">
             <span class="ee-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
             <span class="ee-txt">
@@ -2269,6 +2509,10 @@
                 <button type="button" data-hero-q="Roma">Roma</button>
               </div>
               <div class="hero-actions" data-visitor-only>
+                <button class="btn-guest clay-2 clay-press" type="button" data-guest-enter="content">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                  Ver o app sem conta
+                </button>
                 <button class="btn-create clay-2 clay-press" type="button" data-open-auth="signup">Criar conta</button>
                 <button class="btn-enter clay-press" type="button" data-open-auth="login">Entrar</button>
                 <span class="free">Grátis para viajantes · 18+</span>
@@ -2909,11 +3153,16 @@
         <!-- ============ INBOX ============ -->
         <section class="view" id="view-inbox">
           <div class="panel clay-2" style="margin-top:16px">
-            <div class="chips" id="inboxChips" style="margin-top:0">
+            <h2 class="title">Notificações</h2>
+            <p class="muted" style="margin:4px 0 0;font-weight:600;font-size:14px;line-height:1.55">Seguidores, comentários, curtidas, salas ao vivo, mensagens e cadastros pelo seu convite — toque em uma notificação para abrir o conteúdo.</p>
+            <div class="chips" id="inboxChips">
               <button class="active" data-filter="all">Tudo</button>
-              <button data-filter="likes">Curtidas</button>
-              <button data-filter="comments">Comentários</button>
               <button data-filter="followers">Seguidores</button>
+              <button data-filter="comments">Comentários</button>
+              <button data-filter="likes">Curtidas</button>
+              <button data-filter="rooms">Salas</button>
+              <button data-filter="messages">Mensagens</button>
+              <button data-filter="invites">Convites</button>
               <button data-filter="badges">Insígnias</button>
               <button data-filter="system">Sistema</button>
             </div>
@@ -2957,6 +3206,7 @@
                 <p class="bio" id="profileBio">Conte quem você é como viajante — toque em Editar Perfil.</p>
                 <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="profileLoc">Adicione sua cidade</span></p>
                 <p class="counts">Seguindo: <span id="countFollowing" style="margin:0;color:inherit">0</span> <span>|</span> Seguidores: 0</p>
+                <div class="profile-stamps" id="profileStamps"></div>
                 <span class="points-chip clay-1"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span id="profilePoints">0 NukitoPoints · Viajante Nível 1</span></span><span class="founder-seal" id="founderSeal" hidden title="Insígnia de Fundador do Hi Nukito"><span class="founder-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span>Fundador — um dos primeiros 100 viajantes</span><span class="team-seal" id="teamSeal" hidden title="Conta da equipe do Hi Nukito"><span class="team-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Equipe Hi Nukito</span>
                 <div class="logout-row">
                   <button class="pill-btn btn-light clay-1 clay-press" type="button" data-logout style="color:var(--danger)">
@@ -3089,6 +3339,12 @@
               <button class="pill-btn btn-dark clay-1 clay-press" type="button" data-invite="whatsapp">WhatsApp</button>
             </div>
             <p class="invite-count" id="inviteCount" hidden></p>
+          </div>
+
+          <div class="panel clay-2" style="margin-top:20px">
+            <h2 class="title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--turq)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Preferências de notificações</h2>
+            <p class="muted" style="margin:4px 0 8px;font-weight:600;font-size:14px;line-height:1.55">Escolha o que aparece no seu sino. As preferências ficam salvas na sua conta.</p>
+            <div id="notifPrefs"></div>
           </div>
 
           <div class="panel clay-2" style="margin-top:20px">
@@ -3593,11 +3849,11 @@
         </div>
         <div class="panel clay-2">
           <h2 class="title" style="font-size:20px">Contas oficiais da equipe</h2>
-          <div class="explorer-row"><span class="avatar clay-1" style="width:42px;height:42px;background:#17243A;font-size:15px">HN</span><span><span class="nm">Hi Nukito (oficial)</span><br /><span class="lc">@hinukito</span></span><button class="pill-btn btn-light clay-1 clay-press follow-btn" data-follow-name="Hi Nukito (oficial)">Seguir</button></div>
-          <div class="explorer-row"><span class="avatar clay-1" style="width:42px;height:42px;background:#079E91;font-size:15px">NP</span><span><span class="nm">Nukito Praias (equipe)</span><br /><span class="lc">@nukito.praias</span></span><button class="pill-btn btn-light clay-1 clay-press follow-btn" data-follow-name="Nukito Praias (equipe)">Seguir</button></div>
-          <div class="explorer-row"><span class="avatar clay-1" style="width:42px;height:42px;background:#c2571b;font-size:15px">NG</span><span><span class="nm">Nukito Gastronomia (equipe)</span><br /><span class="lc">@nukito.gastronomia</span></span><button class="pill-btn btn-light clay-1 clay-press follow-btn" data-follow-name="Nukito Gastronomia (equipe)">Seguir</button></div>
-          <div class="explorer-row"><span class="avatar clay-1" style="width:42px;height:42px;background:#2e7d4f;font-size:15px">NA</span><span><span class="nm">Nukito Aventura (equipe)</span><br /><span class="lc">@nukito.aventura</span></span><button class="pill-btn btn-light clay-1 clay-press follow-btn" data-follow-name="Nukito Aventura (equipe)">Seguir</button></div>
-          <div class="explorer-row"><span class="avatar clay-1" style="width:42px;height:42px;background:#b03a5b;font-size:15px">NE</span><span><span class="nm">Nukito Econômico (equipe)</span><br /><span class="lc">@nukito.economico</span></span><button class="pill-btn btn-light clay-1 clay-press follow-btn" data-follow-name="Nukito Econômico (equipe)">Seguir</button></div>
+          <div class="explorer-row"><span class="avatar clay-1" style="width:42px;height:42px;background:#17243A;font-size:15px">HN</span><span><span class="nm">Hi Nukito (oficial)</span><br /><span class="lc">@hinukito</span></span><button class="pill-btn btn-light clay-1 clay-press follow-btn" data-follow-name="Hi Nukito (oficial)" data-follow-handle="hinukito">Seguir</button></div>
+          <div class="explorer-row"><span class="avatar clay-1" style="width:42px;height:42px;background:#079E91;font-size:15px">NP</span><span><span class="nm">Nukito Praias (equipe)</span><br /><span class="lc">@nukito.praias</span></span><button class="pill-btn btn-light clay-1 clay-press follow-btn" data-follow-name="Nukito Praias (equipe)" data-follow-handle="nukito.praias">Seguir</button></div>
+          <div class="explorer-row"><span class="avatar clay-1" style="width:42px;height:42px;background:#c2571b;font-size:15px">NG</span><span><span class="nm">Nukito Gastronomia (equipe)</span><br /><span class="lc">@nukito.gastronomia</span></span><button class="pill-btn btn-light clay-1 clay-press follow-btn" data-follow-name="Nukito Gastronomia (equipe)" data-follow-handle="nukito.gastronomia">Seguir</button></div>
+          <div class="explorer-row"><span class="avatar clay-1" style="width:42px;height:42px;background:#2e7d4f;font-size:15px">NA</span><span><span class="nm">Nukito Aventura (equipe)</span><br /><span class="lc">@nukito.aventura</span></span><button class="pill-btn btn-light clay-1 clay-press follow-btn" data-follow-name="Nukito Aventura (equipe)" data-follow-handle="nukito.aventura">Seguir</button></div>
+          <div class="explorer-row"><span class="avatar clay-1" style="width:42px;height:42px;background:#b03a5b;font-size:15px">NE</span><span><span class="nm">Nukito Econômico (equipe)</span><br /><span class="lc">@nukito.economico</span></span><button class="pill-btn btn-light clay-1 clay-press follow-btn" data-follow-name="Nukito Econômico (equipe)" data-follow-handle="nukito.economico">Seguir</button></div>
         </div>
       </aside>
     </div>
@@ -4063,6 +4319,19 @@
         $("#welcome").classList.add("hidden");
         document.body.classList.remove("auth-open");
       }
+      /* Acesso rápido: entra direto no feed como visitante, sem pedir e-mail.
+         Do hero da primeira tela, rola até o "Acontecendo agora": o primeiro
+         clique de quem chega cai em conteúdo vivo, sem pedir cadastro. */
+      function enterAsGuest(toContent) {
+        closeAuth();
+        go("feed");
+        if (toContent) {
+          setTimeout(function () {
+            var el = document.getElementById("nowSection") || document.querySelector("#view-feed .shortcuts");
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 80);
+        }
+      }
       function requireLogin(action) {
         if (sb && currentUser) return true;
         toast("Entre na sua conta para " + (action || "continuar") + ".");
@@ -4144,6 +4413,8 @@
           if (typeof renderRoomMessages === "function") renderRoomMessages();
           if (typeof renderRoomMembers === "function") renderRoomMembers();
         }
+        if (typeof applyNotifMeta === "function") applyNotifMeta(meta);
+        if (typeof applyDailySeals === "function") applyDailySeals(meta.daily_seals || []);
         var following = meta.following_explorers || [];
         followingCount = following.length;
         var cf = $("#countFollowing"); if (cf) cf.textContent = followingCount;
@@ -4168,7 +4439,7 @@
         }
       }
       function notify(kind, title, preview) {
-        INBOX.unshift({ kind: kind, title: title, preview: preview, when: "agora", unread: true, initials: "HN", color: "#17243A", local: true });
+        INBOX.unshift({ id: "local:" + kind + ":" + Date.now(), kind: kind, title: title, preview: preview, when: "agora", sort: Date.now(), unread: true, initials: "HN", color: "#17243A", local: true });
         renderInbox(inboxFilter);
       }
       function earnBadge(name) {
@@ -4203,13 +4474,15 @@
       });
       /* abrir/fechar a tela de acesso a partir do app público */
       document.addEventListener("click", function (e) {
+        var ge = e.target.closest("[data-guest-enter]");
+        if (ge) { enterAsGuest(ge.getAttribute("data-guest-enter") === "content"); return; }
         var oa = e.target.closest("[data-open-auth]");
         if (oa) { openAuth(oa.getAttribute("data-open-auth")); return; }
         if (e.target.closest("[data-auth-close]")) { closeAuth(); return; }
         var cg = e.target.closest("[data-auth-close-go]");
         if (cg) { closeAuth(); go(cg.getAttribute("data-auth-close-go")); }
       });
-      $("#authClose").addEventListener("click", closeAuth);
+      $("#authClose").addEventListener("click", function () { enterAsGuest(false); });
       document.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
         if ($("#legalModal").classList.contains("open") || $("#deleteModal").classList.contains("open")) return;
@@ -4463,6 +4736,7 @@
           if (typeof loadContentsPosts === "function") loadContentsPosts();
           if (typeof loadRooms === "function") loadRooms();
           if (typeof loadExchange === "function") loadExchange();
+          if (typeof startNotifications === "function") startNotifications();
         })();
         try {
           await applySessionPromise;
@@ -4476,6 +4750,7 @@
       }
       function handleSignedOut(msg) {
         currentUser = null;
+        if (typeof stopNotifications === "function") stopNotifications();
         resetAccountState();
         applyProfileToUI();
         syncAuthUI();
@@ -4761,6 +5036,7 @@
             b.classList.toggle("active", b.getAttribute("data-go") === view);
           }
         });
+        if (view === "inbox" && typeof loadNotifications === "function") loadNotifications(true);
         if (view === "suggestions") loadSuggestions();
         if (view === "contents" && typeof renderContents === "function") { renderContents(); if (typeof loadContentsPosts === "function") loadContentsPosts(); }
         if (view === "communities" && typeof loadCommunityIndex === "function") loadCommunityIndex();
@@ -4957,6 +5233,11 @@
             np.reposts = Math.max(np.reposts || 0, old.reposts || 0);
           }
           if (old.likeFallbackId && !np.likeFallbackId) np.likeFallbackId = old.likeFallbackId;
+          if (old.stamps && typeof stampTotal === "function" && stampTotal(old) > stampTotal(np)) np.stamps = old.stamps;
+          if (old.myStamps) {
+            np.myStamps = np.myStamps || {};
+            Object.keys(old.myStamps).forEach(function (k) { if (!np.myStamps[k]) np.myStamps[k] = old.myStamps[k]; });
+          }
           POSTS[POSTS.indexOf(old)] = np;
           byId[np.id] = np;
         });
@@ -5003,6 +5284,7 @@
           (((p.mine || (typeof isAdmin === "function" && isAdmin())) && (p.remote || p.communityPostId))
             ? '<button type="button" class="act-delete clay-1 clay-press">' + (!p.mine ? "Remover (admin)" : "Excluir") + "</button>" : "") +
           "</div>" +
+          (typeof stampsHTML === "function" ? stampsHTML(p) : "") +
           '<div class="comments">' + comments + "</div></article>";
       }
       function sponsoredHTML(s) {
@@ -5268,13 +5550,13 @@
           location: row.place || "", when: relativeWhen(row.created_at),
           title: row.title || "", body: row.body || row.title || "",
           img: row.photo_url || localImg || null, likes: 0, comments: [], reposts: 0,
-          community: null, mine: mine, liked: false,
+          community: null, mine: mine, liked: false, stamps: { ajudou: 0, foto: 0, roteiro: 0 }, myStamps: {},
           createdAt: row.created_at || null
         };
       }
       /* curtidas e comentários reais de um conjunto de publicações */
       async function fetchInteractions(ids) {
-        var out = { likes: {}, likedByMe: {}, comments: {}, likeRows: [], commentRows: [], likeFallback: {} };
+        var out = { likes: {}, likedByMe: {}, comments: {}, likeRows: [], commentRows: [], likeFallback: {}, stamps: {}, myStamps: {} };
         if (!sb || !ids.length) return out;
         try {
           var lr = await sb.from("likes").select("post_id,user_id").in("post_id", ids).limit(1000);
@@ -5308,7 +5590,7 @@
            community_posts (quando comments/likes recusam o post_id) */
         try {
           var tags = [];
-          ids.forEach(function (id) { tags.push("Comentários · " + id); tags.push("Curtidas · " + id); });
+          ids.forEach(function (id) { tags.push("Comentários · " + id); tags.push("Curtidas · " + id); tags.push("Carimbos · " + id); });
           var fr = await sb.from("community_posts").select("*").in("community", tags)
             .order("created_at", { ascending: true }).limit(1000);
           if (!fr.error) {
@@ -5318,7 +5600,7 @@
               likedUsers[r.post_id][r.user_id] = true;
             });
             (fr.data || []).forEach(function (r) {
-              var m = /^(Comentários|Curtidas) · (.+)$/.exec(r.community || "");
+              var m = /^(Comentários|Curtidas|Carimbos) · (.+)$/.exec(r.community || "");
               if (!m) return;
               var target = m[2];
               if (m[1] === "Comentários") {
@@ -5328,6 +5610,22 @@
                   who: r.author_name || "Viajante Hi Nukito", text: r.body || "",
                   id: r.id, userId: r.user_id, authorRole: null
                 });
+              } else if (m[1] === "Carimbos") {
+                var st = null;
+                try { st = JSON.parse(r.body || "{}"); } catch (e3) { st = null; }
+                var stampType = st && st.s;
+                if (stampType === "ajudou" || stampType === "foto" || stampType === "roteiro") {
+                  if (!out.stamps[target]) out.stamps[target] = { ajudou: 0, foto: 0, roteiro: 0, seen: {} };
+                  var skey = r.user_id + "|" + stampType;
+                  if (!out.stamps[target].seen[skey]) {
+                    out.stamps[target].seen[skey] = true;
+                    out.stamps[target][stampType] += 1;
+                  }
+                  if (currentUser && r.user_id === currentUser.id) {
+                    if (!out.myStamps[target]) out.myStamps[target] = {};
+                    out.myStamps[target][stampType] = r.id;
+                  }
+                }
               } else {
                 if (!likedUsers[target]) likedUsers[target] = {};
                 if (!likedUsers[target][r.user_id]) {
@@ -5349,39 +5647,15 @@
         post.liked = !!inter.likedByMe[targetId];
         post.comments = inter.comments[targetId] || [];
         post.likeFallbackId = (inter.likeFallback && inter.likeFallback[targetId]) || null;
+        var stc = inter.stamps && inter.stamps[targetId];
+        post.stamps = stc ? { ajudou: stc.ajudou || 0, foto: stc.foto || 0, roteiro: stc.roteiro || 0 }
+          : { ajudou: 0, foto: 0, roteiro: 0 };
+        post.myStamps = (inter.myStamps && inter.myStamps[targetId]) || {};
         return post;
       }
-      /* notificações reais: curtidas e comentários nas minhas jornadas */
-      async function buildInboxFromInteractions(myPosts, inter) {
-        var myIds = {};
-        myPosts.forEach(function (p) { myIds[p.remoteId] = p; });
-        var items = [];
-        var actorIds = [];
-        inter.likeRows.forEach(function (r) {
-          if (myIds[r.post_id] && currentUser && r.user_id !== currentUser.id) actorIds.push(r.user_id);
-        });
-        inter.commentRows.forEach(function (r) {
-          if (myIds[r.post_id] && currentUser && r.user_id !== currentUser.id) actorIds.push(r.user_id);
-        });
-        var authors = await fetchAuthors(actorIds.map(function (id) { return { user_id: id }; }));
-        function actorName(id, fallback) {
-          return fallback || (authors[id] && authors[id].name) || "Um viajante";
-        }
-        inter.likeRows.forEach(function (r) {
-          if (!myIds[r.post_id] || (currentUser && r.user_id === currentUser.id)) return;
-          var name = actorName(r.user_id);
-          items.push({ kind: "likes", title: name + " curtiu sua jornada", preview: myIds[r.post_id].body.slice(0, 90), when: "", unread: true, initials: initialsFromName(name), color: colorForId(r.user_id), postId: myIds[r.post_id].id, sort: 1 });
-        });
-        inter.commentRows.forEach(function (r) {
-          if (!myIds[r.post_id] || (currentUser && r.user_id === currentUser.id)) return;
-          var name = actorName(r.user_id, r.author_name);
-          items.push({ kind: "comments", title: name + " comentou sua jornada", preview: r.body || "", when: relativeWhen(r.created_at), unread: true, initials: initialsFromName(name), color: colorForId(r.user_id), postId: myIds[r.post_id].id, sort: r.created_at ? new Date(r.created_at).getTime() : 0 });
-        });
-        items.sort(function (a, b) { return b.sort - a.sort; });
-        var local = INBOX.filter(function (i) { return i.local; });
-        INBOX.length = 0;
-        items.concat(local).forEach(function (i) { INBOX.push(i); });
-        renderInbox(inboxFilter);
+      /* notificações reais: ver o módulo de notificações (loadNotifications) */
+      function buildInboxFromInteractions() {
+        if (typeof loadNotifications === "function") loadNotifications(false);
       }
       /* feed: só jornadas reais do banco (equipe oficial e viajantes) */
       async function loadRemotePosts() {
@@ -5827,7 +6101,7 @@
           location: /^Conteúdos/.test(row.community || "") ? row.community : "", when: relativeWhen(row.created_at),
           title: "", body: row.body || "",
           img: row.photo_url || null, likes: 0, comments: [], reposts: 0,
-          community: row.community, mine: mine, liked: false,
+          community: row.community, mine: mine, liked: false, stamps: { ajudou: 0, foto: 0, roteiro: 0 }, myStamps: {},
           createdAt: row.created_at || null
         };
       }
@@ -5852,8 +6126,9 @@
           (res.data || []).forEach(function (r) {
             var name = r.community;
             if (!name || /^Sala · /.test(name) || /^Conteúdos/.test(name) ||
-                /^Comentários · /.test(name) || /^Curtidas · /.test(name) ||
-                /^Desafio semanal · /.test(name) || /^Destinos do mundo · /.test(name)) return;
+                /^Comentários · /.test(name) || /^Curtidas · /.test(name) || /^Carimbos · /.test(name) ||
+                /^Desafio semanal · /.test(name) || /^Destinos do mundo · /.test(name) ||
+                /^Missão diária · /.test(name) || /^Live agendada · /.test(name)) return;
             if (!authorsByComm[name]) authorsByComm[name] = {};
             if (r.user_id) authorsByComm[name][r.user_id] = true;
           });
@@ -6558,6 +6833,8 @@
             roomsLoadingPromise = null;
             if (roomsReloadQueued) { roomsReloadQueued = false; loadRooms(); }
             renderRoomsList();
+            if (typeof renderNowRooms === "function") renderNowRooms();
+            if (typeof loadRoomActivity === "function") loadRoomActivity();
             if (typeof currentComm !== "undefined" && currentComm) renderCommunityRooms(currentComm.name);
             if (typeof renderWorldDestinationStates === "function") renderWorldDestinationStates();
             if (activeRoom) {
@@ -8033,23 +8310,420 @@
         renderWorldDestinationStates();
       }
 
-      /* ---------------- Inbox ---------------- */
+      /* ---------------- Notificações reais ----------------
+         Fontes reais do Supabase, sem inventar nada:
+         - curtidas e comentários nas minhas jornadas (likes/comments e o
+           registro interno em community_posts);
+         - respostas em jornadas que eu comentei;
+         - mensagens novas de Intercâmbio e Parceiros (exchange_messages);
+         - salas que participo com conversa recente (room_members +
+           room_messages), como "sala ao vivo";
+         - cadastros pelo meu convite (profiles.referral = meu usuário);
+         - seguidores e eventos gravados na tabela notifications, quando
+           ela existir (SQL pronto em assets/notificacoes-supabase.sql;
+           sem a tabela, o resto continua funcionando).
+         Lidas e preferências por tipo ficam salvas na conta (metadados
+         do login). Atualiza sozinho com o app aberto (45s + ao voltar
+         para a aba). Nada aqui apaga ou esconde publicações. */
       var INBOX = [];
-      function renderInbox(filter) {
-        var list = INBOX.filter(function (i) { return filter === "all" || i.kind === filter; });
-        $("#inboxList").innerHTML = list.length ? list.map(function (i) {
-          var idx = INBOX.indexOf(i);
-          return '<button type="button" class="inbox-item" data-inbox-i="' + idx + '"><span class="avatar clay-1" style="width:42px;height:42px;background:' + safeColor(i.color) + ';font-size:15px">' + esc(i.initials) + '</span><span style="min-width:0"><span class="t">' + esc(i.title) + '</span><br /><span class="p">' + esc(i.preview) + '</span></span>' + (i.unread ? '<span class="unread-dot"></span>' : "") + '<span class="when">' + esc(i.when) + "</span></button>";
-        }).join("") : '<p class="muted" style="font-weight:700;padding:14px 4px">' + (filter === "all" ? "Nenhuma notificação ainda. Curtidas, comentários e novos seguidores aparecem aqui." : "Nada por aqui nesta categoria.") + '</p>';
+      var NOTIF_TYPES = [
+        { kind: "followers", label: "Novos seguidores", desc: "Quando alguém começar a seguir você ou sua página." },
+        { kind: "comments", label: "Comentários e respostas", desc: "Comentários nas suas jornadas e respostas onde você comentou." },
+        { kind: "likes", label: "Curtidas", desc: "Quando alguém curtir uma jornada sua." },
+        { kind: "rooms", label: "Salas ao vivo", desc: "Conversa acontecendo em sala que você participa." },
+        { kind: "messages", label: "Mensagens novas", desc: "Mensagens de Intercâmbio e Parceiros para você." },
+        { kind: "invites", label: "Cadastros pelo seu convite", desc: "Quando alguém criar conta pelo seu link de convite." },
+        { kind: "badges", label: "Insígnias", desc: "Insígnias conquistadas no Hi Nukito." },
+        { kind: "system", label: "Avisos do Hi Nukito", desc: "Avisos gerais da equipe e do app." }
+      ];
+      var notifPrefs = {};
+      var notifReadIds = {};
+      var notifReadAllAt = 0;
+      var notifTimer = null, notifLoading = false, notifLastLoad = 0, notifFirstLoadDone = false;
+      function notifEnabled(kind) { return notifPrefs[kind] !== false; }
+      function notifIsUnread(n) {
+        if (n.local) return !!n.unread;
+        if (n.readAt) return false;
+        if (notifReadIds[n.id]) return false;
+        if (n.sort && n.sort <= notifReadAllAt) return false;
+        return true;
+      }
+      function notifVisible() {
+        return INBOX.filter(function (n) { return notifEnabled(n.kind); });
+      }
+      function updateNotifBadges() {
+        var count = notifVisible().filter(notifIsUnread).length;
+        $$("[data-notif-badge]").forEach(function (b) {
+          b.hidden = count === 0;
+          b.textContent = count > 99 ? "99+" : String(count);
+        });
+        return count;
+      }
+      function applyNotifMeta(meta) {
+        meta = meta || {};
+        notifPrefs = (meta.notif_prefs && typeof meta.notif_prefs === "object") ? meta.notif_prefs : {};
+        notifReadIds = {};
+        (meta.notif_read_ids || []).forEach(function (id) { notifReadIds[id] = true; });
+        notifReadAllAt = meta.notif_read_all_at || 0;
+        renderNotifPrefs();
+        renderInbox(inboxFilter);
+      }
+      function persistNotifRead() {
+        var ids = Object.keys(notifReadIds).slice(-400);
+        saveMeta({ notif_read_ids: ids, notif_read_all_at: notifReadAllAt });
+      }
+      function markNotifRead(n) {
+        if (!n) return;
+        if (n.local) { n.unread = false; }
+        else {
+          notifReadIds[n.id] = true;
+          persistNotifRead();
+          if (n.tableId && sb) {
+            sb.from("notifications").update({ read_at: new Date().toISOString() })
+              .eq("id", n.tableId).or(notifRecipientFilter())
+              .then(function () {}, function () {});
+          }
+        }
+        renderInbox(inboxFilter);
+      }
+      function renderNotifPrefs() {
+        var wrap = $("#notifPrefs");
+        if (!wrap) return;
+        wrap.innerHTML = NOTIF_TYPES.map(function (t) {
+          var on = notifEnabled(t.kind);
+          return '<div class="notif-pref-row"><span class="np-txt"><b>' + esc(t.label) + "</b><small>" + esc(t.desc) + "</small></span>" +
+            '<button type="button" class="pill-btn clay-1 clay-press notif-toggle' + (on ? " on" : "") + '" data-notif-pref="' + t.kind + '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? "Ligado" : "Desligado") + "</button></div>";
+        }).join("");
       }
       document.addEventListener("click", function (e) {
-        var item = e.target.closest("[data-inbox-i]");
+        var tg = e.target.closest && e.target.closest("[data-notif-pref]");
+        if (!tg) return;
+        if (!requireLogin("mudar suas preferências de notificações")) return;
+        var kind = tg.getAttribute("data-notif-pref");
+        notifPrefs[kind] = notifEnabled(kind) ? false : true;
+        saveMeta({ notif_prefs: notifPrefs });
+        renderNotifPrefs();
+        renderInbox(inboxFilter);
+      });
+      function notifItem(o) {
+        o.initials = o.initials || initialsFromName(o.actorName || "Hi Nukito");
+        o.color = o.color || colorForId(o.actorId || o.id);
+        o.when = o.sort ? relativeWhen(new Date(o.sort).toISOString()) : (o.when || "");
+        return o;
+      }
+      /* escopo do destinatário: só as minhas notificações (id ou meu
+         nome de usuário, como as contas oficiais são endereçadas) */
+      function notifRecipientFilter() {
+        var uname = (typeof myUsername === "function") ? myUsername() : "";
+        var parts = ["recipient_id.eq." + currentUser.id];
+        if (uname && /^[A-Za-z0-9._-]+$/.test(uname)) parts.push("recipient_username.eq." + uname);
+        return parts.join(",");
+      }
+      async function notifQuery(promise) {
+        try { var r = await promise; return (r && !r.error && r.data) ? r.data : []; }
+        catch (e) { return []; }
+      }
+      async function loadNotifications(force) {
+        if (!sb || !currentUser || notifLoading) return;
+        var now = Date.now();
+        if (!force && now - notifLastLoad < 20000) return;
+        notifLoading = true;
+        notifLastLoad = now;
+        var me = currentUser.id;
+        try {
+          var items = [];
+          var actorIds = [];
+          function actor(id) { if (id && id !== me) actorIds.push(id); }
+          /* minhas jornadas */
+          var myPosts = await notifQuery(sb.from("posts").select("id,title,body,created_at")
+            .eq("user_id", me).order("created_at", { ascending: false }).limit(200));
+          var myPostById = {};
+          myPosts.forEach(function (p) { myPostById[p.id] = p; });
+          var myIds = myPosts.map(function (p) { return p.id; });
+          var likeRows = [], commentRows = [];
+          if (myIds.length) {
+            likeRows = await notifQuery(sb.from("likes").select("*").in("post_id", myIds).limit(500));
+            commentRows = await notifQuery(sb.from("comments").select("*").in("post_id", myIds)
+              .order("created_at", { ascending: false }).limit(300));
+            /* registro interno em community_posts (curtidas/comentários) */
+            var tags = [];
+            myIds.forEach(function (id) { tags.push("Comentários · " + id); tags.push("Curtidas · " + id); });
+            var fb = await notifQuery(sb.from("community_posts").select("*").in("community", tags)
+              .order("created_at", { ascending: false }).limit(500));
+            fb.forEach(function (r) {
+              var m = /^(Comentários|Curtidas) · (.+)$/.exec(r.community || "");
+              if (!m) return;
+              if (m[1] === "Curtidas") {
+                var dup = likeRows.some(function (x) { return String(x.post_id) === m[2] && x.user_id === r.user_id; });
+                if (!dup) likeRows.push({ post_id: m[2], user_id: r.user_id, created_at: r.created_at });
+              } else if (!commentRows.some(function (x) { return x.id === r.id; })) {
+                commentRows.push({ id: r.id, post_id: m[2], user_id: r.user_id, author_name: r.author_name, body: r.body, created_at: r.created_at });
+              }
+            });
+          }
+          likeRows.forEach(function (r) { actor(r.user_id); });
+          commentRows.forEach(function (r) { actor(r.user_id); });
+          /* respostas em jornadas que eu comentei */
+          var myComments = await notifQuery(sb.from("comments").select("post_id,created_at")
+            .eq("user_id", me).order("created_at", { ascending: false }).limit(300));
+          var myLastOnPost = {};
+          myComments.forEach(function (c) {
+            if (myPostById[c.post_id]) return;
+            var t = c.created_at ? new Date(c.created_at).getTime() : 0;
+            if (!myLastOnPost[c.post_id] || t > myLastOnPost[c.post_id]) myLastOnPost[c.post_id] = t;
+          });
+          var replyPostIds = Object.keys(myLastOnPost);
+          var replyRows = [], replyPosts = {};
+          if (replyPostIds.length) {
+            replyRows = await notifQuery(sb.from("comments").select("*").in("post_id", replyPostIds)
+              .order("created_at", { ascending: false }).limit(300));
+            var rp = await notifQuery(sb.from("posts").select("id,title,body").in("id", replyPostIds).limit(200));
+            rp.forEach(function (p) { replyPosts[p.id] = p; });
+            replyRows.forEach(function (r) { actor(r.user_id); });
+          }
+          /* mensagens novas (Intercâmbio e Parceiros) */
+          var msgRows = await notifQuery(sb.from("exchange_messages").select("*")
+            .eq("recipient_id", me).order("created_at", { ascending: false }).limit(100));
+          msgRows.forEach(function (r) { actor(r.sender_id); });
+          /* salas que participo, com conversa recente */
+          var memberRows = await notifQuery(sb.from("room_members").select("room_id,role")
+            .eq("user_id", me).limit(200));
+          var roomIds = memberRows.map(function (r) { return r.room_id; });
+          var roomByIdMap = {}, roomMsgRows = [];
+          if (roomIds.length) {
+            var rooms = await notifQuery(sb.from("chat_rooms").select("id,name,is_open,owner_id")
+              .in("id", roomIds).limit(200));
+            rooms.forEach(function (r) { roomByIdMap[r.id] = r; });
+            roomMsgRows = await notifQuery(sb.from("room_messages").select("*")
+              .in("room_id", roomIds).neq("user_id", me)
+              .order("created_at", { ascending: false }).limit(200));
+            roomMsgRows.forEach(function (r) { actor(r.user_id); });
+          }
+          /* cadastros pelo meu convite */
+          var inviteRows = [];
+          var uname = (typeof myUsername === "function") ? myUsername() : "";
+          if (uname) {
+            inviteRows = await notifQuery(sb.from("profiles").select("id,name,username,created_at")
+              .eq("referral", uname).limit(100));
+            if (!inviteRows.length) {
+              inviteRows = await notifQuery(sb.from("profiles").select("id,name,username")
+                .eq("referral", uname).limit(100));
+            }
+            inviteRows.forEach(function (r) { actor(r.id); });
+          }
+          /* tabela notifications (seguidores + triggers), se já existir */
+          var tableRows = await notifQuery(sb.from("notifications").select("*")
+            .or(notifRecipientFilter())
+            .order("created_at", { ascending: false }).limit(150));
+          tableRows.forEach(function (r) { actor(r.actor_id); });
+          var authors = await fetchAuthors(actorIds.map(function (id) { return { user_id: id }; }));
+          function nameOf(id, fallback) {
+            return fallback || (authors[id] && authors[id].name) || "Um viajante";
+          }
+          likeRows.forEach(function (r) {
+            if (!myPostById[r.post_id] || r.user_id === me) return;
+            if (typeof blockedUsers !== "undefined" && blockedUsers[r.user_id]) return;
+            var name = nameOf(r.user_id);
+            items.push(notifItem({
+              id: "like:" + r.post_id + ":" + r.user_id, kind: "likes",
+              title: name + " curtiu sua jornada",
+              preview: (myPostById[r.post_id].title || myPostById[r.post_id].body || "").slice(0, 90),
+              sort: r.created_at ? new Date(r.created_at).getTime()
+                : (myPostById[r.post_id].created_at ? new Date(myPostById[r.post_id].created_at).getTime() : 0),
+              actorId: r.user_id, actorName: name, postId: "sb-" + r.post_id
+            }));
+          });
+          commentRows.forEach(function (r) {
+            if (!myPostById[r.post_id] || r.user_id === me) return;
+            if (typeof blockedUsers !== "undefined" && blockedUsers[r.user_id]) return;
+            var name = nameOf(r.user_id, r.author_name);
+            items.push(notifItem({
+              id: "comment:" + r.id, kind: "comments",
+              title: name + " comentou sua jornada",
+              preview: r.body || "",
+              sort: r.created_at ? new Date(r.created_at).getTime() : 0,
+              actorId: r.user_id, actorName: name, postId: "sb-" + r.post_id
+            }));
+          });
+          replyRows.forEach(function (r) {
+            if (r.user_id === me) return;
+            if (typeof blockedUsers !== "undefined" && blockedUsers[r.user_id]) return;
+            var t = r.created_at ? new Date(r.created_at).getTime() : 0;
+            if (!t || t <= (myLastOnPost[r.post_id] || 0)) return;
+            var name = nameOf(r.user_id, r.author_name);
+            var post = replyPosts[r.post_id];
+            items.push(notifItem({
+              id: "reply:" + r.id + ":" + me, kind: "comments",
+              title: name + " respondeu em uma jornada que você comentou",
+              preview: r.body || (post ? (post.title || post.body || "").slice(0, 90) : ""),
+              sort: t, actorId: r.user_id, actorName: name, postId: "sb-" + r.post_id
+            }));
+          });
+          msgRows.forEach(function (r) {
+            if (typeof blockedUsers !== "undefined" && blockedUsers[r.sender_id]) return;
+            var name = nameOf(r.sender_id);
+            items.push(notifItem({
+              id: "message:" + r.id, kind: "messages",
+              title: name + " enviou uma mensagem para você",
+              preview: r.body || "",
+              sort: r.created_at ? new Date(r.created_at).getTime() : 0,
+              actorId: r.sender_id, actorName: name,
+              thread: { kind: r.listing_kind, listingId: r.listing_id, otherId: r.sender_id }
+            }));
+          });
+          var latestRoomMsg = {};
+          roomMsgRows.forEach(function (r) {
+            var room = roomByIdMap[r.room_id];
+            if (!room || room.is_open === false) return;
+            if (typeof blockedUsers !== "undefined" && blockedUsers[r.user_id]) return;
+            var t = r.created_at ? new Date(r.created_at).getTime() : 0;
+            if (!t || Date.now() - t > 6 * 60 * 60 * 1000) return;
+            if (!latestRoomMsg[r.room_id] || t > latestRoomMsg[r.room_id].t) {
+              latestRoomMsg[r.room_id] = { row: r, t: t, room: room };
+            }
+          });
+          Object.keys(latestRoomMsg).forEach(function (roomId) {
+            var x = latestRoomMsg[roomId];
+            var name = nameOf(x.row.user_id, x.row.author_name);
+            items.push(notifItem({
+              id: "room:" + roomId + ":" + x.row.id, kind: "rooms",
+              title: "Sala ao vivo: " + (x.room.name || "Sala de bate-papo"),
+              preview: name + " está conversando agora. Toque para entrar.",
+              sort: x.t, actorId: x.row.user_id, actorName: name, roomId: roomId
+            }));
+          });
+          inviteRows.forEach(function (r) {
+            if (r.id === me) return;
+            var name = r.name || nameOf(r.id);
+            items.push(notifItem({
+              id: "invite:" + r.id, kind: "invites",
+              title: name + " criou conta pelo seu convite",
+              preview: r.username ? "@" + String(r.username).replace(/^@/, "") : "",
+              sort: r.created_at ? new Date(r.created_at).getTime() : 0,
+              actorId: r.id, actorName: name
+            }));
+          });
+          tableRows.forEach(function (r) {
+            if (r.actor_id === me) return;
+            var name = r.actor_name || nameOf(r.actor_id);
+            items.push(notifItem({
+              id: r.source_key || ("table:" + r.id), tableId: r.id,
+              kind: r.kind || "system",
+              title: r.title || (name + " interagiu com você"),
+              preview: r.preview || "",
+              sort: r.created_at ? new Date(r.created_at).getTime() : 0,
+              readAt: r.read_at || null,
+              actorId: r.actor_id, actorName: name,
+              postId: r.post_id ? "sb-" + r.post_id : null,
+              roomId: r.room_id || null
+            }));
+          });
+          /* junta com avisos locais (insígnias/sistema), sem duplicar */
+          var seen = {}, merged = [];
+          items.concat(INBOX.filter(function (i) { return i.local; })).forEach(function (n) {
+            var key = n.id || (n.kind + ":" + n.title);
+            if (seen[key]) return;
+            seen[key] = true;
+            merged.push(n);
+          });
+          merged.sort(function (a, b) { return (b.sort || 0) - (a.sort || 0); });
+          var prevUnread = {};
+          INBOX.forEach(function (n) { if (notifIsUnread(n) && notifEnabled(n.kind)) prevUnread[n.id] = true; });
+          INBOX.length = 0;
+          merged.slice(0, 200).forEach(function (n) { INBOX.push(n); });
+          renderInbox(inboxFilter);
+          if (notifFirstLoadDone) {
+            var fresh = INBOX.filter(function (n) {
+              return notifIsUnread(n) && notifEnabled(n.kind) && !prevUnread[n.id] && !n.local;
+            });
+            var inboxOpen = $("#view-inbox") && $("#view-inbox").classList.contains("active");
+            if (fresh.length && !inboxOpen) {
+              toast(fresh.length === 1
+                ? "Você tem 1 nova notificação."
+                : "Você tem " + fresh.length + " novas notificações.");
+            }
+          }
+          notifFirstLoadDone = true;
+        } catch (e) { /* mantém a lista atual; tenta de novo no próximo ciclo */ }
+        finally { notifLoading = false; }
+      }
+      function startNotifications() {
+        if (!currentUser) return;
+        loadNotifications(true);
+        if (notifTimer) clearInterval(notifTimer);
+        notifTimer = setInterval(function () {
+          if (!document.hidden) loadNotifications(false);
+        }, 45000);
+      }
+      function stopNotifications() {
+        if (notifTimer) { clearInterval(notifTimer); notifTimer = null; }
+        notifFirstLoadDone = false;
+        INBOX.length = 0;
+        renderInbox(inboxFilter);
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && currentUser) loadNotifications(false);
+      });
+      window.addEventListener("focus", function () {
+        if (currentUser) loadNotifications(false);
+      });
+      /* grava notificação de novo seguidor (tabela notifications, se existir) */
+      function notifyNewFollower(handle) {
+        if (!sb || !currentUser || !handle) return;
+        sb.from("notifications").insert({
+          recipient_username: handle,
+          actor_id: currentUser.id,
+          actor_name: displayName(),
+          kind: "followers",
+          title: displayName() + " começou a seguir você",
+          preview: (typeof myUsername === "function" && myUsername()) ? "@" + myUsername() : "",
+          source_key: "follow:" + currentUser.id + ":" + handle + ":" + Date.now()
+        }).then(function () {}, function () {});
+      }
+      function renderInbox(filter) {
+        var listEl = $("#inboxList");
+        if (!listEl) return;
+        var visible = notifVisible();
+        var list = visible.filter(function (i) { return filter === "all" || i.kind === filter; });
+        listEl.innerHTML = list.length ? list.map(function (i) {
+          var idx = INBOX.indexOf(i);
+          var unread = notifIsUnread(i);
+          return '<button type="button" class="inbox-item' + (unread ? " unread" : "") + '" data-inbox-i="' + idx + '"><span class="avatar clay-1" style="width:42px;height:42px;background:' + safeColor(i.color) + ';font-size:15px">' + esc(i.initials) + '</span><span style="min-width:0;flex:1"><span class="t">' + esc(i.title) + '</span><br /><span class="p">' + esc(i.preview) + "</span></span>" + (unread ? '<span class="unread-dot"></span>' : "") + '<span class="when">' + esc(i.when) + "</span></button>";
+        }).join("") : '<p class="muted" style="font-weight:700;padding:14px 4px;line-height:1.55">' + (filter === "all"
+          ? "Nenhuma notificação ainda. Quando alguém seguir você, comentar ou curtir suas jornadas, mandar mensagem, criar conta pelo seu convite ou uma sala sua estiver ao vivo, aparece aqui."
+          : "Nada por aqui nesta categoria.") + "</p>";
+        updateNotifBadges();
+      }
+      document.addEventListener("click", function (e) {
+        var item = e.target.closest && e.target.closest("[data-inbox-i]");
         if (item) {
           var n = INBOX[+item.getAttribute("data-inbox-i")];
           if (!n) return;
-          n.unread = false;
-          renderInbox(inboxFilter);
+          markNotifRead(n);
           if (n.kind === "badges") { go("conquistas"); return; }
+          if (n.roomId) {
+            go("rooms");
+            if (typeof openRoom === "function") setTimeout(function () { openRoom(n.roomId); }, 120);
+            return;
+          }
+          if (n.thread) {
+            go("partners");
+            setTimeout(function () {
+              var title = (typeof conversationListingTitle === "function")
+                ? conversationListingTitle({ kind: n.thread.kind, listingId: n.thread.listingId })
+                : "Conversa";
+              if (typeof openThread === "function") openThread(n.thread.kind, n.thread.listingId, title, n.thread.otherId);
+            }, 150);
+            return;
+          }
+          if (n.kind === "invites" || n.kind === "followers") {
+            go("profile");
+            setTimeout(function () {
+              var el = document.getElementById("inviteLinkInput");
+              if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 150);
+            return;
+          }
           go("feed");
           if (n.postId) {
             setTimeout(function () {
@@ -8059,12 +8733,20 @@
                 var box = art.querySelector(".comments");
                 if (box) box.classList.add("open");
               }
-            }, 200);
+            }, 250);
           }
           return;
         }
-        if (e.target.closest("#btnInboxReadAll")) {
-          INBOX.forEach(function (i) { i.unread = false; });
+        if (e.target.closest && e.target.closest("#btnInboxReadAll")) {
+          INBOX.forEach(function (i) { if (i.local) i.unread = false; });
+          notifReadAllAt = Date.now();
+          notifReadIds = {};
+          persistNotifRead();
+          if (sb && currentUser) {
+            sb.from("notifications").update({ read_at: new Date().toISOString() })
+              .is("read_at", null).or(notifRecipientFilter())
+              .then(function () {}, function () {});
+          }
           renderInbox(inboxFilter);
           toast("Tudo marcado como lido.");
         }
@@ -8105,7 +8787,7 @@
             .order("created_at", { ascending: false }).limit(200);
           if (res.error) throw res.error;
           var rows = (res.data || []).filter(function (r) {
-            return !/^(Sala|Comentários|Curtidas|Desafio semanal|Destinos do mundo) · /.test(r.community || "");
+            return !/^(Sala|Comentários|Curtidas|Carimbos|Desafio semanal|Destinos do mundo|Missão diária|Live agendada) · /.test(r.community || "");
           });
           var inter = await fetchInteractions(rows.map(function (r) { return r.id; }));
           var authors = await fetchAuthors(rows);
@@ -9058,6 +9740,7 @@
           followingCount = Math.max(0, followingCount + (on ? -1 : 1));
           $("#countFollowing").textContent = followingCount;
           saveMeta({ following_explorers: $$(".follow-btn").filter(function (x) { return x.getAttribute("data-on") === "1"; }).map(function (x) { return x.getAttribute("data-follow-name"); }) });
+          if (!on && typeof notifyNewFollower === "function") notifyNewFollower(b.getAttribute("data-follow-handle"));
           toast(on ? "Você deixou de seguir " + b.getAttribute("data-follow-name") + "." : "Agora você segue " + b.getAttribute("data-follow-name") + "!");
           if (followingCount >= 3) earnBadge("Explorador Social");
         });
@@ -9310,6 +9993,8 @@
         var liked = POSTS.filter(function (p) { return p.liked && !p.mine; });
         $("#likedPosts").innerHTML = liked.length ? liked.map(postHTML).join("") : '<p class="muted" style="font-weight:700">Você ainda não curtiu nenhuma jornada.</p>';
         renderQA();
+        if (typeof loadMyStamps === "function") loadMyStamps();
+        if (typeof renderProfileStamps === "function") renderProfileStamps();
       }
       function renderQA() {
         var box = $("#qaList");
@@ -9510,7 +10195,7 @@
           var items = [];
           (results[0].data || []).forEach(function (r) { items.push({ table: "posts", row: r, where: "Feed" }); });
           (results[1].data || []).forEach(function (r) {
-            if (/^(Sala|Comentários|Curtidas|Desafio semanal|Destinos do mundo) · /.test(r.community || "")) return;
+            if (/^(Sala|Comentários|Curtidas|Carimbos|Desafio semanal|Destinos do mundo|Missão diária|Live agendada) · /.test(r.community || "")) return;
             items.push({ table: "community_posts", row: r, where: r.community || "Comunidade" });
           });
           items.sort(function (a, b) {
@@ -9840,10 +10525,11 @@
         var btn = document.getElementById("btnInstallApp");
         if (btn) btn.addEventListener("click", function () {
           if (!deferredInstallPrompt) return;
-          var promptEvent = deferredInstallPrompt;
+          var installEvent = deferredInstallPrompt;
           deferredInstallPrompt = null;
-          promptEvent.prompt();
-          if (promptEvent.userChoice) promptEvent.userChoice.then(function (choice) {
+          /* método do BeforeInstallPromptEvent (instalar o app), não é diálogo da janela */
+          installEvent["prompt"]();
+          if (installEvent.userChoice) installEvent.userChoice.then(function (choice) {
             if (choice && choice.outcome === "accepted") document.getElementById("installBar").hidden = true;
             else syncInstallBar();
           }, function () { syncInstallBar(); });
@@ -9921,6 +10607,19 @@
             (ended ? "" : '<button type="button" class="btn-yellow clay-1 clay-press" id="btnChallengeJoin" style="min-height:46px;padding:10px 20px;font-size:15px">Participar do desafio</button>') +
             '<button type="button" class="btn-light clay-1 clay-press" id="btnEditChallenge" data-team-only style="min-height:46px;padding:10px 20px;font-size:15px">Editar desafio</button>' +
           "</div>";
+        var strip = document.getElementById("nowChallenge");
+        if (strip) {
+          strip.hidden = false;
+          strip.innerHTML =
+            '<div class="nc-txt"><p class="nc-title"><span>Desafio da semana</span> · <span' + skip + '>' + esc(ch.title) + "</span></p>" +
+            '<p class="nc-meta"><span data-i18n-skip>' + esc(ch.hashtag) + "</span>" +
+            (challengeCount !== null ? " · " + esc(
+              challengeCount === 0 ? "Nenhuma foto ainda — seja a primeira pessoa a participar!"
+              : challengeCount === 1 ? "1 foto participando"
+              : challengeCount + " fotos participando") : "") +
+            "</p></div>" +
+            '<button type="button" class="btn-yellow clay-1 clay-press" data-go="feed" data-scroll="challengeCard" style="min-height:44px;padding:10px 18px">Ver o desafio</button>';
+        }
       }
       async function loadChallengeCount() {
         if (!sb || !currentChallenge.hashtag) return;
@@ -9930,6 +10629,8 @@
             sb.from("posts").select("id", { count: "exact", head: true }).ilike("body", pattern),
             sb.from("community_posts").select("id", { count: "exact", head: true }).ilike("body", pattern)
               .neq("community", CHALLENGE_COMMUNITY).neq("community", DEST_COMMUNITY)
+              .not("community", "like", "Carimbos · %").not("community", "like", "Missão diária · %")
+              .not("community", "like", "Live agendada · %")
           ]);
           var total = 0, ok = false;
           results.forEach(function (r) {
@@ -10034,6 +10735,558 @@
           }
         });
       })();
+
+      /* ----- Acontecendo agora: presença ao vivo, missão diária e reconhecimento -----
+         Mecanismo (presença + missão + reconhecimento) sem minijogos genéricos,
+         sem metaverso e sem promessa de ganho: salas reais com contagem real,
+         próxima sala de destino agendada pela equipe, quiz diário com selo e
+         carimbos que viajantes dão numa jornada boa. Voz nas salas e live de
+         viajante são próxima fase — aqui nada finge que já existem. */
+      var WEEKDAY_NAMES = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+      function spNow() { return new Date(Date.now() - 3 * 3600000); } /* Brasília: UTC-3 fixo */
+      function spToday() {
+        var d = spNow();
+        var m = String(d.getUTCMonth() + 1), day = String(d.getUTCDate());
+        return d.getUTCFullYear() + "-" + (m.length < 2 ? "0" + m : m) + "-" + (day.length < 2 ? "0" + day : day);
+      }
+
+      /* Salas abertas agora: membros reais + última mensagem real, sem fingir gente */
+      var roomLastActivity = {};
+      var roomActivityAt = 0;
+      async function loadRoomActivity() {
+        if (!sb || typeof allRooms === "undefined" || !allRooms.length) return;
+        if (Date.now() - roomActivityAt < 60000) return;
+        roomActivityAt = Date.now();
+        try {
+          var res = await sb.from("room_messages").select("room_id,created_at")
+            .order("created_at", { ascending: false }).limit(300);
+          if (res.error) return; /* sem leitura, nenhuma atividade é afirmada */
+          var seen = {};
+          (res.data || []).forEach(function (r) {
+            if (r.room_id && !seen[r.room_id]) seen[r.room_id] = r.created_at;
+          });
+          roomLastActivity = seen;
+          renderNowRooms();
+        } catch (e) { /* mantém só a contagem de membros */ }
+      }
+      function nowRoomCardHTML(room) {
+        var count = roomMemberCount(room);
+        var last = roomLastActivity[room.id] || null;
+        var lastMs = last ? new Date(last).getTime() : 0;
+        var activeNow = lastMs && (Date.now() - lastMs) < 30 * 60000;
+        var member = isRoomMember(room);
+        var btn;
+        if (!currentUser) {
+          btn = '<button type="button" class="btn-yellow clay-1 clay-press" data-room-action="login">Entrar para conversar</button>';
+        } else if (member) {
+          btn = '<button type="button" class="btn-yellow clay-1 clay-press" data-room-action="' + (room.music_source ? "listen" : "open") + '" data-room-id="' + esc(room.id) + '">' +
+            (room.music_source ? "Abrir e ouvir" : "Abrir sala") + "</button>";
+        } else {
+          btn = '<button type="button" class="btn-yellow clay-1 clay-press" data-room-action="' + (room.music_source ? "listen" : "open") + '" data-room-id="' + esc(room.id) + '">' +
+            (room.music_source ? "Entrar e ouvir" : "Entrar na sala") + "</button>";
+        }
+        return '<article class="now-room clay-2">' +
+          (activeNow ? '<span class="now-active-badge"><span class="live-dot" style="width:9px;height:9px;box-shadow:none;background:#fff"></span>Conversa ativa agora</span>' : "") +
+          '<h3 data-i18n-skip>' + esc(room.name) + "</h3>" +
+          (room.topic ? '<p class="topic" data-i18n-skip>' + esc(room.topic) + "</p>"
+            : '<p class="topic">Conversa aberta entre viajantes.</p>') +
+          '<p class="room-meta"><span>' + count + (count === 1 ? " pessoa na sala" : " pessoas na sala") + "</span>" +
+          (last ? ' · <span>última mensagem</span> <span>' + esc(relativeWhen(last)) + "</span>" : "") +
+          ' · <span>aberta por</span> <span data-i18n-skip>' + esc(roomOwnerName(room)) + "</span></p>" +
+          '<div class="card-actions">' + btn + "</div></article>";
+      }
+      function renderNowRooms() {
+        var wrap = document.getElementById("nowRooms");
+        if (!wrap || typeof visibleRooms !== "function") return;
+        if ((roomsState === "loading" || roomsState === "idle") && !allRooms.length) {
+          wrap.innerHTML = '<div class="now-empty clay-2"><p>Carregando as salas…</p></div>';
+          return;
+        }
+        if (roomsState === "error" && !allRooms.length) {
+          wrap.innerHTML = '<div class="now-empty clay-2"><p>Não consegui carregar as salas agora. Confira sua conexão e tente de novo.</p>' +
+            '<div class="card-actions"><button type="button" class="btn-yellow clay-1 clay-press" data-room-action="retry">Tentar de novo</button></div></div>';
+          return;
+        }
+        var rooms = visibleRooms().filter(function (r) { return !r.is_private && r.is_open !== false; });
+        rooms.sort(function (a, b) {
+          var ta = roomLastActivity[a.id] ? new Date(roomLastActivity[a.id]).getTime() : 0;
+          var tb = roomLastActivity[b.id] ? new Date(roomLastActivity[b.id]).getTime() : 0;
+          if (tb !== ta) return tb - ta;
+          var byMembers = roomMemberCount(b) - roomMemberCount(a);
+          if (byMembers) return byMembers;
+          return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+        });
+        if (!rooms.length) {
+          wrap.innerHTML = '<div class="now-empty clay-2">' +
+            "<p><b>Nenhuma sala aberta agora.</b> A próxima sala agendada está logo abaixo — ou abra a sua e chame os viajantes para conversar.</p>" +
+            '<div class="card-actions">' +
+            '<button type="button" class="btn-yellow clay-1 clay-press" data-room-action="create">Abrir uma sala</button>' +
+            '<button type="button" class="btn-light clay-1 clay-press" data-go="rooms">Ver salas</button>' +
+            "</div></div>";
+          return;
+        }
+        wrap.innerHTML = '<div class="now-rooms">' + rooms.slice(0, 3).map(nowRoomCardHTML).join("") + "</div>";
+      }
+
+      /* Próxima sala de destino agendada pela equipe (editável, como o desafio) */
+      var LIVE_COMMUNITY = "Live agendada · equipe";
+      var LIVE_SEED = {
+        title: "Orlando ao vivo", dest: "Orlando, Flórida", weekday: 4, time: "20:00",
+        desc: "Encontro ao vivo na sala de bate-papo do Hi Nukito, com a equipe: parques, hospedagem, custos e dúvidas dos viajantes no chat. Traga suas perguntas sobre Orlando!",
+        seed: true
+      };
+      var currentLive = LIVE_SEED;
+      function nextLiveInfo() {
+        var sp = spNow();
+        var parts = String(currentLive.time || "20:00").split(":");
+        var hh = Math.min(23, Math.max(0, parseInt(parts[0], 10) || 0));
+        var mm = Math.min(59, Math.max(0, parseInt(parts[1], 10) || 0));
+        var targetMin = hh * 60 + mm;
+        var nowMin = sp.getUTCHours() * 60 + sp.getUTCMinutes();
+        var delta = (currentLive.weekday - sp.getUTCDay() + 7) % 7;
+        var happening = delta === 0 && nowMin >= targetMin && nowMin <= targetMin + 60;
+        if (delta === 0 && nowMin > targetMin + 60) delta = 7;
+        var instant = new Date(Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate() + delta, hh + 3, mm));
+        return { instant: instant, happening: happening, hh: hh, mm: mm };
+      }
+      function liveTimeLabel(hh, mm) { return hh + "h" + (mm ? String(mm < 10 ? "0" + mm : mm) : ""); }
+      function renderLive() {
+        var body = document.getElementById("liveBody");
+        if (!body) return;
+        var info = nextLiveInfo();
+        var locale = window.HN_LANG === "en" ? "en-US" : window.HN_LANG === "es" ? "es-ES" : "pt-BR";
+        var dateLabel = info.instant.toLocaleDateString(locale, { day: "numeric", month: "long", timeZone: "America/Sao_Paulo" });
+        var skip = currentLive.seed ? "" : " data-i18n-skip";
+        body.innerHTML =
+          '<span class="now-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>' +
+          (info.happening ? "Sala ao vivo agora" : "Próxima sala ao vivo") + "</span>" +
+          "<h3" + skip + ">" + esc(currentLive.title) + "</h3>" +
+          '<p class="live-when"><span' + skip + ">" + esc(currentLive.dest) + "</span> · <span>" +
+            esc(WEEKDAY_NAMES[currentLive.weekday] || "") + '</span>, <span data-i18n-skip>' + esc(dateLabel) +
+            '</span> · <span data-i18n-skip>' + esc(liveTimeLabel(info.hh, info.mm)) + "</span> <span>(horário de Brasília)</span></p>" +
+          (info.happening ? '<p class="live-desc">É agora: a sala está acontecendo. Entre e participe da conversa.</p>' : "") +
+          (currentLive.desc ? '<p class="live-desc"' + skip + ">" + esc(currentLive.desc) + "</p>" : "") +
+          '<div class="card-actions" style="margin-top:16px">' +
+            '<button type="button" class="btn-yellow clay-1 clay-press" data-go="rooms" style="min-height:46px;padding:10px 20px;font-size:15px">' +
+              (info.happening ? "Entrar nas salas" : "Ver salas de bate-papo") + "</button>" +
+            '<button type="button" class="clay-1 clay-press" id="btnEditLive" data-team-only style="min-height:46px;padding:10px 20px;font-size:15px;background:rgba(255,255,255,.16);color:var(--cream)">Editar sala agendada</button>' +
+          "</div>";
+      }
+      async function loadLive() {
+        renderLive();
+        if (!sb) return;
+        try {
+          var res = await sb.from("community_posts").select("*")
+            .eq("community", LIVE_COMMUNITY)
+            .order("created_at", { ascending: false }).limit(20);
+          if (!res.error && res.data && res.data.length) {
+            var authors = await fetchAuthors(res.data);
+            for (var i = 0; i < res.data.length; i++) {
+              if (!isTeamAuthor(authors, res.data[i])) continue;
+              var data = parseTeamRecord(res.data[i].body, "HN_LIVE_V1");
+              if (data && data.title && data.dest &&
+                  data.weekday >= 0 && data.weekday <= 6 && /^\d{2}:\d{2}$/.test(data.time || "")) {
+                currentLive = {
+                  title: String(data.title).slice(0, 70), dest: String(data.dest).slice(0, 60),
+                  weekday: data.weekday, time: data.time,
+                  desc: String(data.desc || "").slice(0, 320), seed: false
+                };
+                break;
+              }
+            }
+            renderLive();
+          }
+        } catch (e) { /* mantém a sala agendada inicial na tela */ }
+      }
+
+      /* Missão diária: quiz "adivinhe a cidade" com foto, resposta e selo do dia.
+         A equipe pode trocar a missão de hoje; sem troca, o quiz gira todo dia. */
+      var MISSION_COMMUNITY = "Missão diária · equipe";
+      var MISSION_BANK = [
+        { photo: "kyoto", question: "Adivinhe a cidade: onde fica este pagode entre cerejeiras?",
+          options: ["Kyoto, Japão", "Seul, Coreia do Sul", "Pequim, China", "Bangcoc, Tailândia"], answer: 0,
+          seal: "Olho de viajante",
+          explain: "É Kyoto, no Japão — antiga capital, cheia de templos e pagodes como o Yasaka-no-to. Na primavera, as cerejeiras tomam as ruas do bairro de Gion." },
+        { photo: "colosseum", question: "Adivinhe a cidade: onde fica este anfiteatro de quase 2 mil anos?",
+          options: ["Roma, Itália", "Atenas, Grécia", "Istambul, Turquia", "Madri, Espanha"], answer: 0,
+          seal: "História viva",
+          explain: "É o Coliseu, em Roma, na Itália. Chegue cedo para ver a luz da manhã nas arcadas e fuja das filas do meio-dia." },
+        { photo: "paris", question: "Adivinhe a cidade: de onde é esta torre de ferro?",
+          options: ["Paris, França", "Bruxelas, Bélgica", "Londres, Inglaterra", "Berlim, Alemanha"], answer: 0,
+          seal: "Cidade luz",
+          explain: "É Paris, na França. A Torre Eiffel fica ainda mais bonita vista do Trocadéro ao entardecer." },
+        { photo: "taj", question: "Adivinhe a cidade: onde fica este mausoléu de mármore branco?",
+          options: ["Agra, Índia", "Jaipur, Índia", "Lahore, Paquistão", "Daca, Bangladesh"], answer: 0,
+          seal: "Maravilha do mundo",
+          explain: "É o Taj Mahal, em Agra, na Índia. Ao nascer do sol, o mármore muda de cor com a luz." },
+        { photo: "bali", question: "Adivinhe o destino: onde ficam estes templos entre arrozais?",
+          options: ["Bali, Indonésia", "Phuket, Tailândia", "Cebu, Filipinas", "Colombo, Sri Lanka"], answer: 0,
+          seal: "Ilha dos deuses",
+          explain: "É Bali, na Indonésia. Templos, arrozais em terraços e o pôr do sol em Uluwatu valem a viagem." },
+        { photo: "canyon", question: "Adivinhe o destino: qual é este cânion gigante?",
+          options: ["Grand Canyon, Estados Unidos", "Cânion do Colca, Peru", "Fish River, Namíbia", "Kings Canyon, Austrália"], answer: 0,
+          seal: "Pé na trilha",
+          explain: "É o Grand Canyon, nos Estados Unidos. A borda sul tem mirantes acessíveis e o nascer do sol é inesquecível." },
+        { photo: "positano", question: "Adivinhe a cidade: onde ficam estas casas coloridas sobre o mar?",
+          options: ["Positano, Itália", "Santorini, Grécia", "Dubrovnik, Croácia", "Nice, França"], answer: 0,
+          seal: "Dolce vita",
+          explain: "É Positano, na Costa Amalfitana, Itália. Suba as escadarias no fim da tarde para a melhor vista da vila." }
+      ];
+      function missionOfTheDay() {
+        var sp = spNow();
+        var start = Date.UTC(sp.getUTCFullYear(), 0, 0);
+        var dayOfYear = Math.floor((Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate()) - start) / 86400000);
+        var base = MISSION_BANK[dayOfYear % MISSION_BANK.length];
+        /* ordem das opções gira com o dia, para a resposta não ficar sempre no mesmo lugar */
+        var shift = dayOfYear % base.options.length;
+        var options = base.options.slice(shift).concat(base.options.slice(0, shift));
+        return {
+          photo: base.photo, question: base.question, options: options,
+          answer: (base.answer - shift + base.options.length) % base.options.length,
+          seal: base.seal, explain: base.explain, seed: true
+        };
+      }
+      var currentMission = missionOfTheDay();
+      var missionState = { wrong: {}, correct: false };
+      var DAILY_SEALS = [];
+      function sealEarnedToday() {
+        return DAILY_SEALS.some(function (x) { return x && x.date === spToday() && x.seal === currentMission.seal; });
+      }
+      function applyDailySeals(list) {
+        DAILY_SEALS = Array.isArray(list) ? list.filter(function (x) { return x && x.date && x.seal; }) : [];
+        if (sealEarnedToday()) missionState.correct = true;
+        renderMission();
+        renderProfileStamps();
+      }
+      function renderMission() {
+        var body = document.getElementById("missionBody");
+        if (!body) return;
+        var m = currentMission;
+        var skip = m.seed ? "" : " data-i18n-skip";
+        var done = missionState.correct || sealEarnedToday();
+        var photo = safeImgSrc(IMAGES[m.photo] || m.photo);
+        var options = m.options.map(function (opt, i) {
+          var cls = "", dis = "", mark = "";
+          if (done && i === m.answer) {
+            cls = "right"; dis = " disabled";
+            mark = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+          } else if (missionState.wrong[i]) {
+            cls = "wrong"; dis = " disabled";
+            mark = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+          } else if (done) dis = " disabled";
+          return '<button type="button" class="clay-1 clay-press ' + cls + '" data-quiz-opt="' + i + '"' + dis + ">" +
+            mark + "<span" + skip + ">" + esc(opt) + "</span></button>";
+        }).join("");
+        var result = "";
+        if (done) {
+          result = '<p class="mission-result"><span>Resposta certa!</span> <span' + skip + ">" + esc(m.explain) + "</span></p>" +
+            '<span class="daily-seal clay-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>' +
+            '<span>Selo do dia:</span> <span' + skip + ">" + esc(m.seal) + "</span></span>" +
+            (!currentUser
+              ? '<div class="card-actions"><button type="button" class="btn-yellow clay-1 clay-press" data-open-auth="signup" style="min-height:44px;padding:10px 18px">Criar conta para guardar meus selos</button></div>'
+              : '<p class="mission-result">Selo guardado no seu perfil. Amanhã tem missão nova!</p>');
+        } else if (Object.keys(missionState.wrong).length) {
+          result = '<p class="mission-result">Não foi dessa vez — tente outra opção.</p>';
+        }
+        body.innerHTML =
+          '<span class="now-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Missão do dia</span>' +
+          "<h3" + skip + ">" + esc(m.question) + "</h3>" +
+          '<p class="mission-desc">Responda o quiz de viagem de hoje e ganhe o selo do dia. Sem pressa: visitante também joga.</p>' +
+          (photo ? '<div class="mission-photo clay-1"><img src="' + esc(photo) + '" alt="Foto da missão do dia: adivinhe o destino" loading="lazy" /></div>' : "") +
+          '<div class="quiz-options" role="group" aria-label="Opções de resposta da missão do dia">' + options + "</div>" +
+          result +
+          '<div class="card-actions" style="margin-top:16px">' +
+            '<button type="button" class="btn-light clay-1 clay-press" id="btnEditMission" data-team-only style="min-height:44px;padding:10px 18px">Editar missão do dia</button>' +
+          "</div>";
+      }
+      async function loadMission() {
+        currentMission = missionOfTheDay();
+        if (sealEarnedToday()) missionState.correct = true;
+        renderMission();
+        if (!sb) return;
+        try {
+          var res = await sb.from("community_posts").select("*")
+            .eq("community", MISSION_COMMUNITY)
+            .order("created_at", { ascending: false }).limit(20);
+          if (!res.error && res.data && res.data.length) {
+            var authors = await fetchAuthors(res.data);
+            for (var i = 0; i < res.data.length; i++) {
+              if (!isTeamAuthor(authors, res.data[i])) continue;
+              var data = parseTeamRecord(res.data[i].body, "HN_MISSAO_V1");
+              if (data && data.date === spToday() && data.question &&
+                  Array.isArray(data.options) && data.options.length >= 2 &&
+                  data.answer >= 0 && data.answer < data.options.length) {
+                currentMission = {
+                  photo: IMAGES[data.photo] ? data.photo : "kyoto",
+                  question: String(data.question).slice(0, 140),
+                  options: data.options.slice(0, 4).map(function (o) { return String(o).slice(0, 60); }),
+                  answer: data.answer,
+                  seal: String(data.seal || "Selo do dia").slice(0, 40),
+                  explain: String(data.explain || "").slice(0, 320),
+                  seed: false
+                };
+                if (!sealEarnedToday()) missionState = { wrong: {}, correct: false };
+                break;
+              }
+            }
+            renderMission();
+          }
+        } catch (e) { /* mantém o quiz diário na tela */ }
+      }
+      function answerMission(i) {
+        if (missionState.correct || sealEarnedToday()) return;
+        if (i === currentMission.answer) {
+          missionState.correct = true;
+          if (currentUser) {
+            var today = spToday();
+            DAILY_SEALS = DAILY_SEALS.filter(function (x) { return x.date !== today; });
+            DAILY_SEALS.push({ date: today, seal: currentMission.seal });
+            DAILY_SEALS = DAILY_SEALS.slice(-60);
+            saveMeta({ daily_seals: DAILY_SEALS });
+            renderProfileStamps();
+          }
+          toast("Selo do dia conquistado: " + currentMission.seal + "!");
+        } else {
+          missionState.wrong[i] = true;
+        }
+        renderMission();
+      }
+
+      /* Carimbos de reconhecimento: viajantes carimbam uma jornada boa.
+         Contagem real no post e no perfil, sem moeda nem ganho financeiro. */
+      var STAMP_TYPES = [
+        { id: "ajudou", label: "Me ajudou",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' },
+        { id: "foto", label: "Foto incrível",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>' },
+        { id: "roteiro", label: "Roteiro salvo",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>' }
+      ];
+      function stampTotal(p) {
+        var st = (p && p.stamps) || {};
+        return (st.ajudou || 0) + (st.foto || 0) + (st.roteiro || 0);
+      }
+      function stampsHTML(p) {
+        if (!p || !(p.remoteId || p.communityPostId)) return "";
+        var counts = p.stamps || { ajudou: 0, foto: 0, roteiro: 0 };
+        var mine = p.myStamps || {};
+        var buttons = STAMP_TYPES.map(function (t) {
+          var on = !!mine[t.id];
+          var n = counts[t.id] || 0;
+          return '<button type="button" class="act-stamp clay-1 clay-press' + (on ? " on-" + t.id : "") + '"' +
+            ' data-stamp="' + t.id + '" aria-pressed="' + (on ? "true" : "false") + '"' +
+            ' aria-label="' + (on ? "Remover carimbo " : "Dar carimbo ") + esc(t.label) + '"' +
+            (p.mine ? ' disabled title="Você não carimba a própria jornada"' : "") + ">" +
+            t.icon + esc(t.label) + (n ? " · " + fmt(n) : "") + "</button>";
+        }).join("");
+        return '<div class="stamp-row"><span class="stamp-lbl">Carimbos:</span>' + buttons + "</div>";
+      }
+      document.addEventListener("click", async function (e) {
+        var btn = e.target.closest && e.target.closest(".act-stamp");
+        if (!btn || btn.disabled) return;
+        var p = findPostFromEl(btn);
+        if (!p) return;
+        if (!requireLogin("dar um carimbo")) return;
+        var type = btn.getAttribute("data-stamp");
+        var label = (STAMP_TYPES.filter(function (t) { return t.id === type; })[0] || {}).label || type;
+        var targetId = p.remoteId || p.communityPostId;
+        if (!targetId || !sb || !currentUser) return;
+        p.stamps = p.stamps || { ajudou: 0, foto: 0, roteiro: 0 };
+        p.myStamps = p.myStamps || {};
+        var existingId = p.myStamps[type] || null;
+        btn.disabled = true;
+        try {
+          if (existingId) {
+            var del = await sb.from("community_posts").delete().eq("id", existingId).eq("user_id", currentUser.id).select();
+            if (del.error) throw del.error;
+            if (!del.data || !del.data.length) throw new Error("sem permissão para remover o carimbo");
+            delete p.myStamps[type];
+            p.stamps[type] = Math.max(0, (p.stamps[type] || 0) - 1);
+            refreshPostViews();
+            toast("Carimbo removido.");
+          } else {
+            var ins = await sb.from("community_posts").insert({
+              community: "Carimbos · " + targetId, user_id: currentUser.id,
+              author_name: displayName(),
+              body: JSON.stringify({ s: type, to: p.userId || "", post: targetId }),
+              photo_url: null
+            }).select().single();
+            if (ins.error) throw ins.error;
+            p.myStamps[type] = ins.data.id;
+            p.stamps[type] = (p.stamps[type] || 0) + 1;
+            refreshPostViews();
+            toast("Carimbo enviado: " + label);
+          }
+        } catch (err) {
+          btn.disabled = false;
+          toast("Não consegui salvar o carimbo agora: " + friendlyError(err));
+        }
+      });
+      var myStampCounts = null;
+      var myStampsAt = 0;
+      async function loadMyStamps() {
+        if (!sb || !currentUser) return;
+        if (Date.now() - myStampsAt < 30000) return;
+        myStampsAt = Date.now();
+        try {
+          var res = await sb.from("community_posts").select("body,user_id")
+            .like("body", '%"to":"' + currentUser.id + '"%').limit(1000);
+          if (res.error) return;
+          var counts = { ajudou: 0, foto: 0, roteiro: 0 };
+          var seen = {};
+          (res.data || []).forEach(function (r) {
+            var st = null;
+            try { st = JSON.parse(r.body || "{}"); } catch (e) { st = null; }
+            if (!st || counts[st.s] === undefined) return;
+            var key = r.user_id + "|" + st.s + "|" + (st.post || "");
+            if (seen[key]) return;
+            seen[key] = true;
+            counts[st.s] += 1;
+          });
+          myStampCounts = counts;
+          renderProfileStamps();
+        } catch (e) { /* perfil mantém a última contagem real */ }
+      }
+      function renderProfileStamps() {
+        var wrap = document.getElementById("profileStamps");
+        if (!wrap) return;
+        if (!currentUser) { wrap.innerHTML = ""; return; }
+        var counts = myStampCounts || { ajudou: 0, foto: 0, roteiro: 0 };
+        var total = counts.ajudou + counts.foto + counts.roteiro;
+        var chips = STAMP_TYPES.map(function (t) {
+          return '<span class="stamp-chip clay-1">' + t.icon + esc(t.label) + " · " + fmt(counts[t.id] || 0) + "</span>";
+        }).join("");
+        var seals = DAILY_SEALS.slice(-7).reverse().map(function (x) {
+          var d = new Date(x.date + "T12:00:00");
+          var locale = window.HN_LANG === "en" ? "en-US" : window.HN_LANG === "es" ? "es-ES" : "pt-BR";
+          var label = isNaN(d.getTime()) ? x.date : d.toLocaleDateString(locale, { day: "numeric", month: "short" });
+          return '<span class="stamp-chip clay-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>' +
+            esc(x.seal) + ' · <span data-i18n-skip>' + esc(label) + "</span></span>";
+        }).join("");
+        wrap.innerHTML = "<h3>Carimbos recebidos</h3>" +
+          '<div class="stamp-chips">' + chips + "</div>" +
+          (total === 0
+            ? '<p class="stamp-note">Nenhum carimbo ainda — publique uma jornada e receba reconhecimento de outros viajantes.</p>'
+            : '<p class="stamp-note">Reconhecimento de outros viajantes nas suas jornadas.</p>') +
+          (seals ? '<h3 style="margin-top:16px">Selos do dia</h3><div class="stamp-chips">' + seals + "</div>" : "");
+      }
+
+      var nowSectionInit = false;
+      function initNowSection() {
+        renderNowRooms();
+        renderLive();
+        renderMission();
+        loadLive();
+        loadMission();
+        if (nowSectionInit) return;
+        nowSectionInit = true;
+        setInterval(function () {
+          renderLive();
+          if (typeof roomsState !== "undefined" && roomsState === "ready") renderNowRooms();
+        }, 60000);
+        var liveCard = document.getElementById("liveCard");
+        if (liveCard) {
+          liveCard.addEventListener("click", function (e) {
+            if (!e.target.closest("#btnEditLive")) return;
+            if (!isTeam()) { toast("Só a equipe pode editar a sala agendada."); return; }
+            $("#lvTitle").value = currentLive.title || "";
+            $("#lvDest").value = currentLive.dest || "";
+            $("#lvWeekday").value = String(currentLive.weekday);
+            $("#lvTime").value = currentLive.time || "20:00";
+            $("#lvDesc").value = currentLive.desc || "";
+            $("#liveForm").hidden = false;
+            $("#liveForm").scrollIntoView({ behavior: "smooth", block: "center" });
+            $("#lvTitle").focus({ preventScroll: true });
+          });
+          $("#lvCancel").addEventListener("click", function () { $("#liveForm").hidden = true; });
+          $("#liveForm").addEventListener("submit", async function (ev) {
+            ev.preventDefault();
+            if (!isTeam()) { toast("Só a equipe pode editar a sala agendada."); return; }
+            var title = $("#lvTitle").value.trim();
+            var dest = $("#lvDest").value.trim();
+            var weekday = parseInt($("#lvWeekday").value, 10);
+            var time = $("#lvTime").value;
+            var desc = $("#lvDesc").value.trim();
+            if (title.length < 4) { toast("Dê um título para a sala agendada."); $("#lvTitle").focus(); return; }
+            if (dest.length < 2) { toast("Informe o destino da sala agendada."); $("#lvDest").focus(); return; }
+            if (!(weekday >= 0 && weekday <= 6) || !/^\d{2}:\d{2}$/.test(time)) { toast("Escolha o dia e o horário da sala agendada."); return; }
+            var btn = $("#lvSave");
+            setSubmitBusy(btn, true, "Salvando…");
+            try {
+              var payload = { title: title, dest: dest, weekday: weekday, time: time, desc: desc };
+              var res = await sb.from("community_posts").insert({
+                community: LIVE_COMMUNITY, user_id: currentUser.id,
+                author_name: displayName(),
+                body: "HN_LIVE_V1 " + JSON.stringify(payload),
+                photo_url: null
+              }).select().single();
+              if (res.error) throw res.error;
+              currentLive = { title: title, dest: dest, weekday: weekday, time: time, desc: desc, seed: false };
+              $("#liveForm").hidden = true;
+              renderLive();
+              toast("Sala agendada atualizada!");
+            } catch (err) {
+              toast("Não consegui salvar a sala agendada agora: " + friendlyError(err));
+            } finally {
+              setSubmitBusy(btn, false);
+            }
+          });
+        }
+        var missionCard = document.getElementById("missionCard");
+        if (missionCard) {
+          missionCard.addEventListener("click", function (e) {
+            var opt = e.target.closest("[data-quiz-opt]");
+            if (opt && !opt.disabled) { answerMission(parseInt(opt.getAttribute("data-quiz-opt"), 10)); return; }
+            if (!e.target.closest("#btnEditMission")) return;
+            if (!isTeam()) { toast("Só a equipe pode editar a missão do dia."); return; }
+            $("#msQuestion").value = currentMission.question || "";
+            $("#msPhoto").value = IMAGES[currentMission.photo] ? currentMission.photo : "kyoto";
+            $("#msOptions").value = currentMission.options.join("\n");
+            $("#msAnswer").value = String(currentMission.answer);
+            $("#msSeal").value = currentMission.seal || "";
+            $("#msExplain").value = currentMission.explain || "";
+            $("#missionForm").hidden = false;
+            $("#missionForm").scrollIntoView({ behavior: "smooth", block: "center" });
+            $("#msQuestion").focus({ preventScroll: true });
+          });
+          $("#msCancel").addEventListener("click", function () { $("#missionForm").hidden = true; });
+          $("#missionForm").addEventListener("submit", async function (ev) {
+            ev.preventDefault();
+            if (!isTeam()) { toast("Só a equipe pode editar a missão do dia."); return; }
+            var question = $("#msQuestion").value.trim();
+            var photo = $("#msPhoto").value;
+            var options = $("#msOptions").value.split("\n").map(function (o) { return o.trim(); }).filter(Boolean).slice(0, 4);
+            var answer = parseInt($("#msAnswer").value, 10);
+            var seal = $("#msSeal").value.trim();
+            var explain = $("#msExplain").value.trim();
+            if (question.length < 8) { toast("Escreva a pergunta da missão."); $("#msQuestion").focus(); return; }
+            if (options.length < 2) { toast("Escreva pelo menos duas opções de resposta, uma por linha."); $("#msOptions").focus(); return; }
+            if (!(answer >= 0 && answer < options.length)) { toast("Confira a resposta certa: ela precisa ser uma das opções."); $("#msAnswer").focus(); return; }
+            if (seal.length < 3) { toast("Dê um nome para o selo do dia."); $("#msSeal").focus(); return; }
+            var btn = $("#msSave");
+            setSubmitBusy(btn, true, "Salvando…");
+            try {
+              var payload = { date: spToday(), question: question, photo: photo, options: options, answer: answer, seal: seal, explain: explain };
+              var res = await sb.from("community_posts").insert({
+                community: MISSION_COMMUNITY, user_id: currentUser.id,
+                author_name: displayName(),
+                body: "HN_MISSAO_V1 " + JSON.stringify(payload),
+                photo_url: null
+              }).select().single();
+              if (res.error) throw res.error;
+              currentMission = { photo: photo, question: question, options: options, answer: answer, seal: seal, explain: explain, seed: false };
+              missionState = { wrong: {}, correct: sealEarnedToday() };
+              $("#missionForm").hidden = true;
+              renderMission();
+              toast("Missão de hoje atualizada!");
+            } catch (err) {
+              toast("Não consegui salvar a missão agora: " + friendlyError(err));
+            } finally {
+              setSubmitBusy(btn, false);
+            }
+          });
+        }
+      }
 
       /* ----- Destinos do mundo adicionados pela equipe ----- */
       var DEST_COMMUNITY = "Destinos do mundo · equipe";
@@ -10335,6 +11588,7 @@
       initRooms();
       initWorldDestinations();
       renderInbox("all");
+      renderNotifPrefs();
       buildSwatches();
       buildCoverThumbs();
       renderProfilePosts();
@@ -10356,6 +11610,7 @@
       syncInviteUI();
       loadChallenge();
       loadTeamDestinations();
+      if (typeof initNowSection === "function") initNowSection();
     </script>
     <script>
       /* ---------------- Idiomas: português, inglês e espanhol ----------------
@@ -10367,6 +11622,135 @@
       (function () {
         "use strict";
         var DICT = {
+"Acontecendo agora": ["Happening now", "Sucediendo ahora"],
+"Salas abertas com viajantes, a próxima sala de destino e a missão do dia — antes do feed.": ["Open rooms with travelers, the next destination room and today's mission — before the feed.", "Salas abiertas con viajeros, la próxima sala de destino y la misión del día, antes del feed."],
+"Carregando a próxima sala agendada…": ["Loading the next scheduled room…", "Cargando la próxima sala programada…"],
+"Carregando a missão do dia…": ["Loading today's mission…", "Cargando la misión del día…"],
+"Editar sala agendada": ["Edit scheduled room", "Editar sala programada"],
+"Só a equipe vê este formulário. Ao salvar, a próxima sala agendada aparece para todo mundo.": ["Only the team sees this form. When you save, the next scheduled room appears for everyone.", "Solo el equipo ve este formulario. Al guardar, la próxima sala programada aparece para todos."],
+"Título da sala agendada": ["Scheduled room title", "Título de la sala programada"],
+"Ex.: Orlando ao vivo": ["E.g.: Orlando live", "Ej.: Orlando en vivo"],
+"Ex.: Orlando, Flórida": ["E.g.: Orlando, Florida", "Ej.: Orlando, Florida"],
+"Dia da semana": ["Day of the week", "Día de la semana"],
+"Domingo": ["Sunday", "Domingo"],
+"Segunda-feira": ["Monday", "Lunes"],
+"Terça-feira": ["Tuesday", "Martes"],
+"Quarta-feira": ["Wednesday", "Miércoles"],
+"Quinta-feira": ["Thursday", "Jueves"],
+"Sexta-feira": ["Friday", "Viernes"],
+"Sábado": ["Saturday", "Sábado"],
+"Horário (Brasília)": ["Time (Brasília)", "Horario (Brasilia)"],
+"Conte o que vai rolar na sala e quem conduz a conversa.": ["Say what will happen in the room and who leads the conversation.", "Cuenta qué pasará en la sala y quién conduce la conversación."],
+"Salvar sala agendada": ["Save scheduled room", "Guardar sala programada"],
+"Editar missão do dia": ["Edit today's mission", "Editar misión del día"],
+"Só a equipe vê este formulário. A missão salva vale para hoje; nos outros dias entra o quiz diário da equipe Hi Nukito.": ["Only the team sees this form. The saved mission is for today; on other days the Hi Nukito team's daily quiz runs.", "Solo el equipo ve este formulario. La misión guardada vale para hoy; los demás días entra el quiz diario del equipo Hi Nukito."],
+"Pergunta da missão": ["Mission question", "Pregunta de la misión"],
+"Ex.: Adivinhe a cidade desta foto": ["E.g.: Guess the city in this photo", "Ej.: Adivina la ciudad de esta foto"],
+"Foto da missão": ["Mission photo", "Foto de la misión"],
+"Opções de resposta (uma por linha, de 2 a 4)": ["Answer options (one per line, 2 to 4)", "Opciones de respuesta (una por línea, de 2 a 4)"],
+"Resposta certa": ["Correct answer", "Respuesta correcta"],
+"Opção 1": ["Option 1", "Opción 1"],
+"Opção 2": ["Option 2", "Opción 2"],
+"Opção 3": ["Option 3", "Opción 3"],
+"Opção 4": ["Option 4", "Opción 4"],
+"Nome do selo do dia": ["Name of today's badge", "Nombre del sello del día"],
+"Ex.: Olho de viajante": ["E.g.: Traveler's eye", "Ej.: Ojo de viajero"],
+"Explicação da resposta": ["Answer explanation", "Explicación de la respuesta"],
+"Conte por que essa é a resposta, com uma dica de viagem.": ["Say why this is the answer, with a travel tip.", "Cuenta por qué esa es la respuesta, con un consejo de viaje."],
+"Salvar missão de hoje": ["Save today's mission", "Guardar misión de hoy"],
+"Conversa ativa agora": ["Active conversation now", "Conversación activa ahora"],
+"última mensagem": ["last message", "último mensaje"],
+"aberta por": ["opened by", "abierta por"],
+"Nenhuma sala aberta agora.": ["No room open right now.", "Ninguna sala abierta ahora."],
+"A próxima sala agendada está logo abaixo — ou abra a sua e chame os viajantes para conversar.": ["The next scheduled room is right below — or open yours and invite travelers to chat.", "La próxima sala programada está justo abajo, o abre la tuya e invita a los viajeros a conversar."],
+"Abrir uma sala": ["Open a room", "Abrir una sala"],
+"Ver salas": ["See rooms", "Ver salas"],
+"Próxima sala ao vivo": ["Next live room", "Próxima sala en vivo"],
+"Sala ao vivo agora": ["Live room now", "Sala en vivo ahora"],
+"Orlando ao vivo": ["Orlando live", "Orlando en vivo"],
+"Orlando, Flórida": ["Orlando, Florida", "Orlando, Florida"],
+"(horário de Brasília)": ["(Brasília time)", "(horario de Brasilia)"],
+"É agora: a sala está acontecendo. Entre e participe da conversa.": ["It's now: the room is happening. Come in and join the conversation.", "Es ahora: la sala está sucediendo. Entra y participa en la conversación."],
+"Encontro ao vivo na sala de bate-papo do Hi Nukito, com a equipe: parques, hospedagem, custos e dúvidas dos viajantes no chat. Traga suas perguntas sobre Orlando!": ["Live meetup in the Hi Nukito chat room with the team: parks, lodging, costs and travelers' questions in the chat. Bring your Orlando questions!", "Encuentro en vivo en la sala de chat de Hi Nukito, con el equipo: parques, alojamiento, costos y dudas de los viajeros en el chat. ¡Trae tus preguntas sobre Orlando!"],
+"Entrar nas salas": ["Enter the rooms", "Entrar en las salas"],
+"Ver salas de bate-papo": ["See chat rooms", "Ver salas de chat"],
+"Só a equipe pode editar a sala agendada.": ["Only the team can edit the scheduled room.", "Solo el equipo puede editar la sala programada."],
+"Dê um título para a sala agendada.": ["Give the scheduled room a title.", "Ponle un título a la sala programada."],
+"Informe o destino da sala agendada.": ["Enter the scheduled room's destination.", "Indica el destino de la sala programada."],
+"Escolha o dia e o horário da sala agendada.": ["Choose the day and time of the scheduled room.", "Elige el día y el horario de la sala programada."],
+"Sala agendada atualizada!": ["Scheduled room updated!", "¡Sala programada actualizada!"],
+"Não consegui salvar a sala agendada agora:": ["I couldn't save the scheduled room right now:", "No pude guardar la sala programada ahora:"],
+"Missão do dia": ["Mission of the day", "Misión del día"],
+"Responda o quiz de viagem de hoje e ganhe o selo do dia. Sem pressa: visitante também joga.": ["Answer today's travel quiz and earn today's badge. No rush: visitors can play too.", "Responde el quiz de viaje de hoy y gana el sello del día. Sin prisa: los visitantes también juegan."],
+"Foto da missão do dia: adivinhe o destino": ["Photo of today's mission: guess the destination", "Foto de la misión del día: adivina el destino"],
+"Opções de resposta da missão do dia": ["Answer options for today's mission", "Opciones de respuesta de la misión del día"],
+"Resposta certa!": ["Correct answer!", "¡Respuesta correcta!"],
+"Selo do dia:": ["Badge of the day:", "Sello del día:"],
+"Criar conta para guardar meus selos": ["Create an account to keep my badges", "Crear cuenta para guardar mis sellos"],
+"Selo guardado no seu perfil. Amanhã tem missão nova!": ["Badge saved to your profile. Tomorrow there's a new mission!", "Sello guardado en tu perfil. ¡Mañana hay misión nueva!"],
+"Não foi dessa vez — tente outra opção.": ["Not this time — try another option.", "No fue esta vez: prueba otra opción."],
+"Só a equipe pode editar a missão do dia.": ["Only the team can edit today's mission.", "Solo el equipo puede editar la misión del día."],
+"Escreva a pergunta da missão.": ["Write the mission question.", "Escribe la pregunta de la misión."],
+"Escreva pelo menos duas opções de resposta, uma por linha.": ["Write at least two answer options, one per line.", "Escribe al menos dos opciones de respuesta, una por línea."],
+"Confira a resposta certa: ela precisa ser uma das opções.": ["Check the correct answer: it must be one of the options.", "Revisa la respuesta correcta: debe ser una de las opciones."],
+"Dê um nome para o selo do dia.": ["Give today's badge a name.", "Ponle un nombre al sello del día."],
+"Missão de hoje atualizada!": ["Today's mission updated!", "¡Misión de hoy actualizada!"],
+"Não consegui salvar a missão agora:": ["I couldn't save the mission right now:", "No pude guardar la misión ahora:"],
+"Carimbos:": ["Stamps:", "Sellos:"],
+"Me ajudou": ["Helped me", "Me ayudó"],
+"Foto incrível": ["Amazing photo", "Foto increíble"],
+"Roteiro salvo": ["Itinerary saved", "Ruta guardada"],
+"Você não carimba a própria jornada": ["You can't stamp your own journey", "No puedes sellar tu propio viaje"],
+"Carimbo removido.": ["Stamp removed.", "Sello retirado."],
+"Não consegui salvar o carimbo agora:": ["I couldn't save the stamp right now:", "No pude guardar el sello ahora:"],
+"Carimbos recebidos": ["Stamps received", "Sellos recibidos"],
+"Nenhum carimbo ainda — publique uma jornada e receba reconhecimento de outros viajantes.": ["No stamps yet — post a journey and get recognition from other travelers.", "Aún no hay sellos: publica un viaje y recibe reconocimiento de otros viajeros."],
+"Reconhecimento de outros viajantes nas suas jornadas.": ["Recognition from other travelers on your journeys.", "Reconocimiento de otros viajeros en tus viajes."],
+"Selos do dia": ["Daily badges", "Sellos del día"],
+"Ver o desafio": ["See the challenge", "Ver el desafío"],
+"Adivinhe a cidade: onde fica este pagode entre cerejeiras?": ["Guess the city: where is this pagoda among cherry blossoms?", "Adivina la ciudad: ¿dónde está esta pagoda entre cerezos?"],
+"Seul, Coreia do Sul": ["Seoul, South Korea", "Seúl, Corea del Sur"],
+"Pequim, China": ["Beijing, China", "Pekín, China"],
+"Bangcoc, Tailândia": ["Bangkok, Thailand", "Bangkok, Tailandia"],
+"Olho de viajante": ["Traveler's eye", "Ojo de viajero"],
+"É Kyoto, no Japão — antiga capital, cheia de templos e pagodes como o Yasaka-no-to. Na primavera, as cerejeiras tomam as ruas do bairro de Gion.": ["It's Kyoto, Japan — the former capital, full of temples and pagodas like Yasaka-no-to. In spring, cherry blossoms take over the streets of Gion.", "Es Kioto, Japón, la antigua capital, llena de templos y pagodas como Yasaka-no-to. En primavera, los cerezos toman las calles de Gion."],
+"Adivinhe a cidade: onde fica este anfiteatro de quase 2 mil anos?": ["Guess the city: where is this almost 2,000-year-old amphitheater?", "Adivina la ciudad: ¿dónde está este anfiteatro de casi 2 mil años?"],
+"Atenas, Grécia": ["Athens, Greece", "Atenas, Grecia"],
+"Istambul, Turquia": ["Istanbul, Turkey", "Estambul, Turquía"],
+"Madri, Espanha": ["Madrid, Spain", "Madrid, España"],
+"História viva": ["Living history", "Historia viva"],
+"É o Coliseu, em Roma, na Itália. Chegue cedo para ver a luz da manhã nas arcadas e fuja das filas do meio-dia.": ["It's the Colosseum in Rome, Italy. Arrive early to see the morning light on the arches and skip the midday lines.", "Es el Coliseo, en Roma, Italia. Llega temprano para ver la luz de la mañana en las arcadas y evita las filas del mediodía."],
+"Adivinhe a cidade: de onde é esta torre de ferro?": ["Guess the city: where is this iron tower?", "Adivina la ciudad: ¿de dónde es esta torre de hierro?"],
+"Bruxelas, Bélgica": ["Brussels, Belgium", "Bruselas, Bélgica"],
+"Londres, Inglaterra": ["London, England", "Londres, Inglaterra"],
+"Berlim, Alemanha": ["Berlin, Germany", "Berlín, Alemania"],
+"Cidade luz": ["City of light", "Ciudad luz"],
+"É Paris, na França. A Torre Eiffel fica ainda mais bonita vista do Trocadéro ao entardecer.": ["It's Paris, France. The Eiffel Tower looks even better from Trocadéro at dusk.", "Es París, Francia. La Torre Eiffel se ve aún más bonita desde Trocadéro al atardecer."],
+"Adivinhe a cidade: onde fica este mausoléu de mármore branco?": ["Guess the city: where is this white marble mausoleum?", "Adivina la ciudad: ¿dónde está este mausoleo de mármol blanco?"],
+"Jaipur, Índia": ["Jaipur, India", "Jaipur, India"],
+"Lahore, Paquistão": ["Lahore, Pakistan", "Lahore, Pakistán"],
+"Daca, Bangladesh": ["Dhaka, Bangladesh", "Daca, Bangladés"],
+"Maravilha do mundo": ["Wonder of the world", "Maravilla del mundo"],
+"É o Taj Mahal, em Agra, na Índia. Ao nascer do sol, o mármore muda de cor com a luz.": ["It's the Taj Mahal in Agra, India. At sunrise, the marble changes color with the light.", "Es el Taj Mahal, en Agra, India. Al amanecer, el mármol cambia de color con la luz."],
+"Adivinhe o destino: onde ficam estes templos entre arrozais?": ["Guess the destination: where are these temples among rice terraces?", "Adivina el destino: ¿dónde están estos templos entre arrozales?"],
+"Phuket, Tailândia": ["Phuket, Thailand", "Phuket, Tailandia"],
+"Cebu, Filipinas": ["Cebu, Philippines", "Cebú, Filipinas"],
+"Colombo, Sri Lanka": ["Colombo, Sri Lanka", "Colombo, Sri Lanka"],
+"Ilha dos deuses": ["Island of the gods", "Isla de los dioses"],
+"É Bali, na Indonésia. Templos, arrozais em terraços e o pôr do sol em Uluwatu valem a viagem.": ["It's Bali, Indonesia. Temples, terraced rice fields and the Uluwatu sunset are worth the trip.", "Es Bali, Indonesia. Templos, arrozales en terrazas y la puesta de sol en Uluwatu valen el viaje."],
+"Adivinhe o destino: qual é este cânion gigante?": ["Guess the destination: which giant canyon is this?", "Adivina el destino: ¿cuál es este cañón gigante?"],
+"Grand Canyon, Estados Unidos": ["Grand Canyon, United States", "Gran Cañón, Estados Unidos"],
+"Cânion do Colca, Peru": ["Colca Canyon, Peru", "Cañón del Colca, Perú"],
+"Fish River, Namíbia": ["Fish River, Namibia", "Fish River, Namibia"],
+"Kings Canyon, Austrália": ["Kings Canyon, Australia", "Kings Canyon, Australia"],
+"Pé na trilha": ["Happy trails", "Pies en el sendero"],
+"É o Grand Canyon, nos Estados Unidos. A borda sul tem mirantes acessíveis e o nascer do sol é inesquecível.": ["It's the Grand Canyon in the United States. The south rim has accessible viewpoints and an unforgettable sunrise.", "Es el Gran Cañón, en Estados Unidos. El borde sur tiene miradores accesibles y un amanecer inolvidable."],
+"Adivinhe a cidade: onde ficam estas casas coloridas sobre o mar?": ["Guess the city: where are these colorful houses above the sea?", "Adivina la ciudad: ¿dónde están estas casas de colores sobre el mar?"],
+"Santorini, Grécia": ["Santorini, Greece", "Santorini, Grecia"],
+"Dubrovnik, Croácia": ["Dubrovnik, Croatia", "Dubrovnik, Croacia"],
+"Nice, França": ["Nice, France", "Niza, Francia"],
+"Dolce vita": ["Dolce vita", "Dolce vita"],
+"É Positano, na Costa Amalfitana, Itália. Suba as escadarias no fim da tarde para a melhor vista da vila.": ["It's Positano, on Italy's Amalfi Coast. Climb the stairways in the late afternoon for the best view of the village.", "Es Positano, en la Costa Amalfitana, Italia. Sube las escalinatas al final de la tarde para la mejor vista del pueblo."],
 "Adicionar destino": ["Add destination", "Añadir destino"],
 "Adicionar o Hi Nukito à tela inicial": ["Add Hi Nukito to your home screen", "Añade Hi Nukito a tu pantalla de inicio"],
 "Agora não": ["Not now", "Ahora no"],
@@ -11041,6 +12425,7 @@
 "Nenhuma mensagem ainda. Seja a primeira pessoa a dar oi nesta sala!": ["No messages yet. Be the first to say hi in this room!", "Ningún mensaje todavía. ¡Sé la primera persona en saludar en esta sala!"],
 "Nenhuma mensagem nesta sala ainda.": ["No messages in this room yet.", "Ningún mensaje en esta sala todavía."],
 "Nenhuma notificação ainda. Curtidas, comentários e novos seguidores aparecem aqui.": ["No notifications yet. Likes, comments and new followers appear here.", "Ninguna notificación todavía. Los me gusta, comentarios y nuevos seguidores aparecen aquí."],
+"Nenhuma notificação ainda. Quando alguém seguir você, comentar ou curtir suas jornadas, mandar mensagem, criar conta pelo seu convite ou uma sala sua estiver ao vivo, aparece aqui.": ["No notifications yet. When someone follows you, comments on or likes your journeys, sends a message, creates an account through your invite, or one of your rooms is live, it shows up here.", "Ninguna notificación todavía. Cuando alguien te siga, comente o le dé me gusta a tus viajes, te envíe un mensaje, cree una cuenta con tu invitación o una de tus salas esté en vivo, aparece aquí."],
 "Nenhuma pergunta ainda. Faça uma pergunta acima ou publique uma jornada — os comentários dela aparecem aqui para você responder.": ["No questions yet. Ask a question above or post a journey — its comments appear here for you to reply.", "Ninguna pregunta todavía. Haz una pregunta arriba o publica un viaje — sus comentarios aparecen aquí para que respondas."],
 "Nenhuma publicação ainda.": ["No posts yet.", "Ninguna publicación todavía."],
 "Nenhuma publicação nas suas comunidades ainda. Abra uma comunidade e seja a primeira pessoa a compartilhar uma foto, dica ou história!": ["No posts in your communities yet. Open a community and be the first to share a photo, tip or story!", "Ninguna publicación en tus comunidades todavía. Abre una comunidad y sé la primera persona en compartir una foto, un consejo o una historia."],
@@ -11323,6 +12708,7 @@
 "Sejam bem-vindos — compartilhem fotos, dicas e histórias por aqui.": ["Welcome — share photos, tips and stories here.", "Bienvenidos — compartan fotos, consejos e historias por aquí."],
 "Sem conexão com o servidor agora. Confira sua internet e tente de novo.": ["No connection to the server right now. Check your internet and try again.", "Sin conexión con el servidor ahora. Revisa tu internet e inténtalo de nuevo."],
 "Sem conta de viajante": ["No traveler account needed", "Sin cuenta de viajero"],
+"Sem pedir e-mail: veja o que está acontecendo agora, o feed, Destinos do mundo, comunidades e Intercâmbio e Parceiros.": ["No e-mail needed: see what's happening now, the feed, World Destinations, communities and Exchange & Partners.", "Sin pedir correo: mira lo que está sucediendo ahora, el feed, Destinos del mundo, comunidades e Intercambio y Socios."],
 "Sem foto": ["No photo", "Sin foto"],
 "Sem moldura": ["No frame", "Sin marco"],
 "Sem música": ["No music", "Sin música"],
@@ -11426,6 +12812,7 @@
 "Ver meu passaporte": ["View my passport", "Ver mi pasaporte"],
 "Ver mensagens": ["View messages", "Ver mensajes"],
 "Ver no mapa": ["View on map", "Ver en el mapa"],
+"Ver o app sem conta": ["See the app without an account", "Ver la app sin cuenta"],
 "Ver roteiros de inverno": ["View winter itineraries", "Ver rutas de invierno"],
 "Ver todas as salas": ["View all rooms", "Ver todas las salas"],
 "Versão tranquila para conversar sem pressa": ["Calm version for unhurried conversation", "Versión tranquila para conversar sin prisa"],
@@ -11483,6 +12870,7 @@
 "quem já foi": ["people who have been there", "quienes ya fueron"],
 "agora": ["now", "ahora"],
 "continuar": ["continue", "continuar"],
+"ou": ["or", "o"],
 "membro": ["member", "miembro"],
 "membros": ["members", "miembros"],
 "pessoa": ["person", "persona"],
@@ -11490,6 +12878,29 @@
 "apoios": ["supports", "apoyos"],
 "curtidas": ["likes", "me gusta"],
 "Explorar sem conta": ["Explore without an account", "Explorar sin cuenta"],
+"Mensagens": ["Messages", "Mensajes"],
+"Convites": ["Invites", "Invitaciones"],
+"Ligado": ["On", "Activado"],
+"Desligado": ["Off", "Desactivado"],
+"Preferências de notificações": ["Notification preferences", "Preferencias de notificaciones"],
+"Escolha o que aparece no seu sino. As preferências ficam salvas na sua conta.": ["Choose what shows up in your bell. Preferences are saved to your account.", "Elige lo que aparece en tu campana. Las preferencias se guardan en tu cuenta."],
+"Seguidores, comentários, curtidas, salas ao vivo, mensagens e cadastros pelo seu convite — toque em uma notificação para abrir o conteúdo.": ["Followers, comments, likes, live rooms, messages and sign-ups through your invite — tap a notification to open the content.", "Seguidores, comentarios, me gusta, salas en vivo, mensajes y registros con tu invitación: toca una notificación para abrir el contenido."],
+"Novos seguidores": ["New followers", "Nuevos seguidores"],
+"Quando alguém começar a seguir você ou sua página.": ["When someone starts following you or your page.", "Cuando alguien empiece a seguirte a ti o a tu página."],
+"Comentários e respostas": ["Comments and replies", "Comentarios y respuestas"],
+"Comentários nas suas jornadas e respostas onde você comentou.": ["Comments on your journeys and replies where you commented.", "Comentarios en tus viajes y respuestas donde comentaste."],
+"Quando alguém curtir uma jornada sua.": ["When someone likes one of your journeys.", "Cuando alguien le dé me gusta a uno de tus viajes."],
+"Salas ao vivo": ["Live rooms", "Salas en vivo"],
+"Conversa acontecendo em sala que você participa.": ["A conversation happening in a room you take part in.", "Una conversación en una sala en la que participas."],
+"Mensagens novas": ["New messages", "Mensajes nuevos"],
+"Mensagens de Intercâmbio e Parceiros para você.": ["Exchange & Partners messages for you.", "Mensajes de Intercambio y Socios para ti."],
+"Cadastros pelo seu convite": ["Sign-ups through your invite", "Registros con tu invitación"],
+"Quando alguém criar conta pelo seu link de convite.": ["When someone creates an account through your invite link.", "Cuando alguien cree una cuenta con tu enlace de invitación."],
+"Insígnias conquistadas no Hi Nukito.": ["Badges earned on Hi Nukito.", "Insignias conseguidas en Hi Nukito."],
+"Avisos do Hi Nukito": ["Hi Nukito notices", "Avisos de Hi Nukito"],
+"Avisos gerais da equipe e do app.": ["General notices from the team and the app.", "Avisos generales del equipo y de la app."],
+"Você tem 1 nova notificação.": ["You have 1 new notification.", "Tienes 1 notificación nueva."],
+"mudar suas preferências de notificações": ["change your notification preferences", "cambiar tus preferencias de notificaciones"],
 "Sem música": ["No music", "Sin música"],
 "Idioma": ["Language", "Idioma"],
 "Português": ["Portuguese", "Portugués"],
@@ -11770,6 +13181,7 @@
         };
         var ACTIONS = {
           "participar do desafio": ["join the challenge", "participar en el desafío"],
+          "dar um carimbo": ["give a stamp", "dar un sello"],
           "continuar": ["continue", "continuar"],
           "acessar a administração": ["access the admin area", "acceder a la administración"],
           "adicionar conteúdo": ["add content", "añadir contenido"],
@@ -12013,6 +13425,20 @@
             return T(m[1], l) + ": " + (l === "en" ? "earned! " : "¡conseguida! ") + tr(m[2], l);
           if ((m = /^(.+): (.+)$/.exec(s)) && DICT[m[1]] && DICT[m[2]])
             return T(m[1], l) + ": " + T(m[2], l);
+          if ((m = /^(.+) começou a seguir você$/.exec(s)))
+            return m[1] + (l === "en" ? " started following you" : " empezó a seguirte");
+          if ((m = /^(.+) respondeu em uma jornada que você comentou$/.exec(s)))
+            return m[1] + (l === "en" ? " replied on a journey you commented on" : " respondió en un viaje que comentaste");
+          if ((m = /^(.+) enviou uma mensagem para você$/.exec(s)))
+            return m[1] + (l === "en" ? " sent you a message" : " te envió un mensaje");
+          if ((m = /^(.+) criou conta pelo seu convite$/.exec(s)))
+            return m[1] + (l === "en" ? " created an account through your invite" : " creó una cuenta con tu invitación");
+          if ((m = /^Sala ao vivo: (.+)$/.exec(s)))
+            return (l === "en" ? "Live room: " : "Sala en vivo: ") + m[1];
+          if ((m = /^(.+) está conversando agora\. Toque para entrar\.$/.exec(s)))
+            return m[1] + (l === "en" ? " is chatting now. Tap to join." : " está conversando ahora. Toca para entrar.");
+          if ((m = /^Você tem (\d+) novas notificações\.$/.exec(s)))
+            return l === "en" ? "You have " + m[1] + " new notifications." : "Tienes " + m[1] + " notificaciones nuevas.";
           if ((m = /^(.+) (curtiu|comentou) sua jornada$/.exec(s)))
             return m[1] + (l === "en"
               ? (m[2] === "curtiu" ? " liked your journey" : " commented on your journey")
@@ -12093,6 +13519,21 @@
             return (l === "en"
               ? "You came through @" + m[1] + "'s invite. When you create your account, we record that origin without exposing your data."
               : "Viniste por la invitación de @" + m[1] + ". Al crear tu cuenta, registramos ese origen sin exponer tus datos.");
+          if ((m = /^(Me ajudou|Foto incrível|Roteiro salvo) · (\d+)$/.exec(s)))
+            return T(m[1], l) + " · " + m[2];
+          if ((m = /^(\d+) (pessoa|pessoas) na sala$/.exec(s)))
+            return m[1] + (l === "en"
+              ? (m[1] === "1" ? " person in the room" : " people in the room")
+              : (m[1] === "1" ? " persona en la sala" : " personas en la sala"));
+          if ((m = /^Carimbo enviado: (.+)$/.exec(s)))
+            return (l === "en" ? "Stamp sent: " : "Sello enviado: ") + T(m[1], l);
+          if ((m = /^Selo do dia conquistado: (.+)!$/.exec(s)))
+            return l === "en" ? "Badge of the day earned: " + T(m[1], l) + "!"
+              : "¡Sello del día conseguido: " + T(m[1], l) + "!";
+          if ((m = /^(Dar carimbo|Remover carimbo) (.+)$/.exec(s)))
+            return (m[1] === "Dar carimbo"
+              ? (l === "en" ? "Give stamp " : "Dar sello ")
+              : (l === "en" ? "Remove stamp " : "Retirar sello ")) + T(m[2], l);
           var segs = s.split(" · ");
           if (segs.length === 4 && /^\d+ apoios$/.test(segs[3]) && isRel(segs[2]))
             return T(segs[0], l) + " · " + segs[1] + " · " + rel(segs[2], l) + " · " +
