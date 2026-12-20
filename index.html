@@ -5879,6 +5879,28 @@
           })
         : null;
       var currentUser = null;      /* usuário do Supabase Auth */
+      /* Medição de visitas própria (20/12/2026, aprovada por Marcelo):
+         1 registro por sessão em public.page_views, sem cookies e sem
+         dados pessoais (sem IP, sem usuário, sem convite nominal).
+         Falha em silêncio se a tabela ainda não existir. */
+      (function registrarVisita() {
+        try {
+          if (!sb || sessionStorage.getItem("hn-visita")) return;
+          sessionStorage.setItem("hn-visita", "1");
+          var q = new URLSearchParams(location.search);
+          var origem = (q.get("utm_source") || "").slice(0, 60) || (q.get("convite") ? "convite" : null);
+          var refHost = null;
+          try { if (document.referrer) refHost = new URL(document.referrer).hostname.slice(0, 120); } catch (e) {}
+          sb.from("page_views").insert({
+            path: location.pathname.slice(0, 200),
+            referrer_host: refHost,
+            utm_source: origem,
+            device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobile" : "desktop",
+            lang: (navigator.language || "").slice(0, 10)
+          }).then(function () {}, function () {});
+        } catch (e) { /* medição nunca quebra o app */ }
+      })();
+
       var currentProfile = null;   /* linha da tabela profiles */
       var applyingSessionFor = null, applySessionPromise = null, pendingWelcomeMsg = null;
       var supportedIdeas = {};     /* apoios dados nesta visita */
