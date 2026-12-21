@@ -15972,10 +15972,17 @@
          item se a equipe já a tiver editado e ainda não houver agenda. */
       var LIVE_COMMUNITY = "Live agendada · equipe";
       var AGENDA_COMMUNITY = "Agenda de salas · equipe";
+      /* Orlando ao vivo (decisão de Marcelo em 21/12/2026): estreia
+         terça 22/12/2026 e repete terça 29/12/2026, às 20h de
+         Brasília; a quinta fixa semanal começa só em 07/01/2027.
+         "dates" são as datas especiais e "weeklyFrom" é o primeiro
+         dia da recorrência semanal (weekday). RSVPs antigos de outras
+         datas ficam preservados no servidor, sem migração. */
       var AGENDA_SEED = [{
         id: "orlando-ao-vivo", title: "Orlando ao vivo", dest: "Orlando, Flórida",
         weekday: 4, time: "20:00",
-        desc: "Encontro ao vivo na sala de bate-papo do Hi Nukito, com a equipe: parques, hospedagem, custos e dúvidas dos viajantes no chat. Traga suas perguntas sobre Orlando!",
+        dates: ["2026-12-22", "2026-12-29"], weeklyFrom: "2027-01-07",
+        desc: "Estreia terça, 22 de dezembro, às 20h (horário de Brasília), com repeteco terça, 29 de dezembro; a partir de 7 de janeiro, toda quinta às 20h. Encontro ao vivo na sala de bate-papo do Hi Nukito, com a equipe: parques, hospedagem, custos e dúvidas dos viajantes no chat. Traga suas perguntas sobre Orlando!",
         seed: true
       }];
       var agendaItems = AGENDA_SEED.slice();
@@ -15992,16 +15999,43 @@
         var mm = Math.min(59, Math.max(0, parseInt(parts[1], 10) || 0));
         var targetMin = hh * 60 + mm;
         var nowMin = sp.getUTCHours() * 60 + sp.getUTCMinutes();
+        var today = new Date(Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate()));
+        function occOn(day) {
+          var mo = String(day.getUTCMonth() + 1), dd = String(day.getUTCDate());
+          var deltaDays = Math.round((day - today) / 86400000);
+          return {
+            instant: new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), hh + 3, mm)),
+            happening: deltaDays === 0 && nowMin >= targetMin && nowMin <= targetMin + 60,
+            hh: hh, mm: mm, weekday: day.getUTCDay(),
+            dateKey: day.getUTCFullYear() + "-" + (mo.length < 2 ? "0" + mo : mo) + "-" + (dd.length < 2 ? "0" + dd : dd)
+          };
+        }
+        function stillAhead(day) {
+          var deltaDays = Math.round((day - today) / 86400000);
+          return deltaDays > 0 || (deltaDays === 0 && nowMin <= targetMin + 60);
+        }
+        /* Datas especiais (ex.: estreias em terça) vêm antes da
+           recorrência semanal; passada a última, vale o semanal. */
+        var specials = (item.dates || []).map(function (d) {
+          var p = String(d).split("-");
+          return new Date(Date.UTC(+p[0], (+p[1] || 1) - 1, +p[2] || 1));
+        }).filter(function (d) { return !isNaN(d) && stillAhead(d); })
+          .sort(function (a, b) { return a - b; });
+        if (specials.length) return occOn(specials[0]);
         var delta = (item.weekday - sp.getUTCDay() + 7) % 7;
-        var happening = delta === 0 && nowMin >= targetMin && nowMin <= targetMin + 60;
         if (delta === 0 && nowMin > targetMin + 60) delta = 7;
         var day = new Date(Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate() + delta));
-        var mo = String(day.getUTCMonth() + 1), dd = String(day.getUTCDate());
-        return {
-          instant: new Date(Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate() + delta, hh + 3, mm)),
-          happening: happening, hh: hh, mm: mm,
-          dateKey: day.getUTCFullYear() + "-" + (mo.length < 2 ? "0" + mo : mo) + "-" + (dd.length < 2 ? "0" + dd : dd)
-        };
+        /* Recorrência semanal só a partir de weeklyFrom (inclusive):
+           antes disso, a primeira ocorrência é a do próprio marco,
+           avançando de 7 em 7 dias se o marco não cair no weekday. */
+        if (item.weeklyFrom) {
+          var wf = String(item.weeklyFrom).split("-");
+          var from = new Date(Date.UTC(+wf[0], (+wf[1] || 1) - 1, +wf[2] || 1));
+          while (!isNaN(from) && (day < from || !stillAhead(day))) {
+            day = new Date(day.getTime() + 7 * 86400000);
+          }
+        }
+        return occOn(day);
       }
       function liveTimeLabel(hh, mm) { return hh + "h" + (mm ? String(mm < 10 ? "0" + mm : mm) : ""); }
       function upcomingAgenda() {
@@ -16052,7 +16086,7 @@
               '<button type="button" role="menuitem" class="danger" data-agenda-remove="' + esc(item.id) + '">' + ICON_TRASH + "Remover da agenda</button>") +
             "</div>" +
             '<p class="agenda-when"><span' + skip + ">" + esc(item.dest) + "</span> · <span>" +
-              esc(WEEKDAY_NAMES[item.weekday] || "") + '</span>, <span data-i18n-skip>' + esc(dateLabel) +
+              esc(WEEKDAY_NAMES[occ.weekday != null ? occ.weekday : item.weekday] || "") + '</span>, <span data-i18n-skip>' + esc(dateLabel) +
               '</span> · <span data-i18n-skip>' + esc(liveTimeLabel(occ.hh, occ.mm)) + "</span> <span>(horário de Brasília)</span></p>" +
             (item.desc ? '<p class="agenda-desc"' + skip + ">" + esc(item.desc) + "</p>" : "") +
             countHtml +
@@ -16184,11 +16218,15 @@
               if (!data || !data.id || seen[data.id]) return;
               seen[data.id] = true;
               if (data.removed || !validAgendaData(data)) return;
+              var seedMatch = AGENDA_SEED.filter(function (x) { return x.id === data.id; })[0];
               list.push({
                 id: String(data.id).slice(0, 60),
                 title: String(data.title).slice(0, 70),
                 dest: String(data.dest).slice(0, 60),
                 weekday: data.weekday, time: data.time,
+                dates: (data.dates && data.dates.length) ? data.dates
+                  : (seedMatch ? seedMatch.dates : undefined),
+                weeklyFrom: data.weeklyFrom || (seedMatch ? seedMatch.weeklyFrom : undefined),
                 desc: String(data.desc || "").slice(0, 320), seed: false
               });
             });
@@ -17897,7 +17935,7 @@
 "Orlando, Flórida": ["Orlando, Florida", "Orlando, Florida"],
 "(horário de Brasília)": ["(Brasília time)", "(horario de Brasilia)"],
 "É agora: a sala está acontecendo. Entre e participe da conversa.": ["It's now: the room is happening. Come in and join the conversation.", "Es ahora: la sala está sucediendo. Entra y participa en la conversación."],
-"Encontro ao vivo na sala de bate-papo do Hi Nukito, com a equipe: parques, hospedagem, custos e dúvidas dos viajantes no chat. Traga suas perguntas sobre Orlando!": ["Live meetup in the Hi Nukito chat room with the team: parks, lodging, costs and travelers' questions in the chat. Bring your Orlando questions!", "Encuentro en vivo en la sala de chat de Hi Nukito, con el equipo: parques, alojamiento, costos y dudas de los viajeros en el chat. ¡Trae tus preguntas sobre Orlando!"],
+"Estreia terça, 22 de dezembro, às 20h (horário de Brasília), com repeteco terça, 29 de dezembro; a partir de 7 de janeiro, toda quinta às 20h. Encontro ao vivo na sala de bate-papo do Hi Nukito, com a equipe: parques, hospedagem, custos e dúvidas dos viajantes no chat. Traga suas perguntas sobre Orlando!": ["Premieres Tuesday, December 22, at 8pm (Brasília time), again Tuesday, December 29; from January 7, every Thursday at 8pm. Live meetup in the Hi Nukito chat room with the team: parks, lodging, costs and travelers' questions in the chat. Bring your Orlando questions!", "Estreno el martes 22 de diciembre a las 20h (hora de Brasilia), con repetición el martes 29 de diciembre; desde el 7 de enero, todos los jueves a las 20h. Encuentro en vivo en la sala de chat de Hi Nukito, con el equipo: parques, alojamiento, costos y dudas de los viajeros en el chat. ¡Trae tus preguntas sobre Orlando!"],
 "Entrar nas salas": ["Enter the rooms", "Entrar en las salas"],
 "Ver salas de bate-papo": ["See chat rooms", "Ver salas de chat"],
 "Só a equipe pode editar a sala agendada.": ["Only the team can edit the scheduled room.", "Solo el equipo puede editar la sala programada."],
