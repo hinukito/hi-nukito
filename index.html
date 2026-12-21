@@ -15972,19 +15972,8 @@
          item se a equipe já a tiver editado e ainda não houver agenda. */
       var LIVE_COMMUNITY = "Live agendada · equipe";
       var AGENDA_COMMUNITY = "Agenda de salas · equipe";
-      /* Orlando ao vivo (decisão de Marcelo em 21/12/2026): estreia
-         terça 22/12/2026 e repete terça 29/12/2026, às 20h de
-         Brasília; a quinta fixa semanal começa só em 07/01/2027.
-         "dates" são as datas especiais e "weeklyFrom" é o primeiro
-         dia da recorrência semanal (weekday). RSVPs antigos de outras
-         datas ficam preservados no servidor, sem migração. */
-      var AGENDA_SEED = [{
-        id: "orlando-ao-vivo", title: "Orlando ao vivo", dest: "Orlando, Flórida",
-        weekday: 4, time: "20:00",
-        dates: ["2026-12-22", "2026-12-29"], weeklyFrom: "2027-01-07",
-        desc: "Estreia terça, 22 de dezembro, às 20h (horário de Brasília), com repeteco terça, 29 de dezembro; a partir de 7 de janeiro, toda quinta às 20h. Encontro ao vivo na sala de bate-papo do Hi Nukito, com a equipe: parques, hospedagem, custos e dúvidas dos viajantes no chat. Traga suas perguntas sobre Orlando!",
-        seed: true
-      }];
+      /* Sala Orlando ao vivo CANCELADA por Marcelo em 21/12/2026: sem agenda/convite até ele pedir de novo. */
+      var AGENDA_SEED = [];
       var agendaItems = AGENDA_SEED.slice();
       var agendaLoaded = false;
       var agendaLoadFailed = false;
