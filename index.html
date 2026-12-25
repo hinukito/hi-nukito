@@ -2728,12 +2728,9 @@
         overflow: hidden; text-overflow: ellipsis;
       }
       .stories { padding: 4px 2px 10px; }
-      /* Quiz da missão: opções iguais lado a lado */
-      .quiz-options { gap: 8px; margin-top: 14px; padding-inline: 2px; }
-      .quiz-options button {
-        flex: 1 0 168px; min-width: 168px; height: 52px; min-height: 52px;
-        padding: 10px 16px; border-radius: 999px;
-      }
+      /* Quiz da missão: 4 opções à vista em grade 2x2, sem rolagem */
+      .quiz-options { display:grid !important; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; padding:2px; overflow:visible !important; flex-wrap:wrap !important; mask-image:none !important; -webkit-mask-image:none !important; }
+      .quiz-options button { flex:none; min-width:0; width:100%; height:52px; min-height:52px; padding:10px 8px; border-radius:999px; white-space:normal; text-align:center; justify-content:center; }
       /* Filtros e pílulas de opção: mesma altura e largura mínima */
       .chips, .interest-row, .map-filters, .world-jumps, .lang-picker,
       .idea-cats, .dna-chips, .frame-opts { gap: 8px; align-items: center; padding-inline: 2px; }
@@ -16285,7 +16282,7 @@
          A equipe pode trocar a missão de hoje; sem troca, o quiz gira todo dia. */
       var MISSION_COMMUNITY = "Missão diária · equipe";
       var MISSION_BANK = [
-        { photo: "kyoto", question: "Adivinhe a cidade: onde fica este pagode entre cerejeiras?",
+        { photo: "kyoto", question: "Adivinhe a cidade: onde fica este templo entre cerejeiras?",
           options: ["Kyoto, Japão", "Seul, Coreia do Sul", "Pequim, China", "Bangcoc, Tailândia"], answer: 0,
           seal: "Olho de viajante",
           explain: "É Kyoto, no Japão — antiga capital, cheia de templos e pagodes como o Yasaka-no-to. Na primavera, as cerejeiras tomam as ruas do bairro de Gion." },
@@ -17961,7 +17958,7 @@
 "Reconhecimento de outros viajantes nas suas jornadas.": ["Recognition from other travelers on your journeys.", "Reconocimiento de otros viajeros en tus viajes."],
 "Selos do dia": ["Daily badges", "Sellos del día"],
 "Ver o desafio": ["See the challenge", "Ver el desafío"],
-"Adivinhe a cidade: onde fica este pagode entre cerejeiras?": ["Guess the city: where is this pagoda among cherry blossoms?", "Adivina la ciudad: ¿dónde está esta pagoda entre cerezos?"],
+"Adivinhe a cidade: onde fica este templo entre cerejeiras?": ["Guess the city: where is this temple among cherry blossoms?", "Adivina la ciudad: ¿dónde está este templo entre cerezos?"],
 "Seul, Coreia do Sul": ["Seoul, South Korea", "Seúl, Corea del Sur"],
 "Pequim, China": ["Beijing, China", "Pekín, China"],
 "Bangcoc, Tailândia": ["Bangkok, Thailand", "Bangkok, Tailandia"],
