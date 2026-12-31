@@ -4248,6 +4248,12 @@
             </div>
           </div>
 
+          <div id="newYearBanner" class="panel clay-2" style="position:relative;padding:0;overflow:hidden;margin:14px 0">
+            <img id="newYearImg" src="" alt="Feliz Ano Novo — Hi Nukito" style="display:block;width:100%;height:auto" loading="eager">
+            <button type="button" id="newYearClose" aria-label="Fechar" class="clay-press" style="position:absolute;top:10px;right:10px;width:36px;height:36px;border:none;border-radius:50%;background:rgba(23,36,58,.75);color:#fff;font-size:18px;font-weight:800;cursor:pointer">×</button>
+          </div>
+          <script>(function(){try{if(sessionStorage.getItem("hn-ano-novo-2027-fechado")){document.getElementById("newYearBanner").style.display="none";return}}catch(e){}var l=(localStorage.getItem("hi-nukito-lang")||"pt").slice(0,2);if(l!=="en"&&l!=="es")l="pt";var img=document.getElementById("newYearImg");fetch("assets/ano-novo-2027-"+l+".jpg").then(function(r){return r.text()}).then(function(t){img.src="data:image/jpeg;base64,"+t.trim()}).catch(function(){});img.alt={pt:"Feliz Ano Novo — Hi Nukito",en:"Happy New Year — Hi Nukito",es:"Feliz Año Nuevo — Hi Nukito"}[l];document.getElementById("newYearClose").addEventListener("click",function(){document.getElementById("newYearBanner").style.display="none";try{sessionStorage.setItem("hn-ano-novo-2027-fechado","1")}catch(e){}});})();</script>
+
           <div class="feed-tabs clay-2" role="tablist" aria-label="Abas do feed">
             <button class="active" data-feedtab="foryou" role="tab" aria-selected="true">Jornadas</button>
             <button data-feedtab="communities" role="tab" aria-selected="false">Comunidades</button>
