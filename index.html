@@ -20303,5 +20303,12 @@
         }catch(e){}
       })();
     </script>
-  </body>
+<style id="hn-design-20261231">
+.invite-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#079E91,#17243A 70%)!important}
+.invite-card::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 20% 20%,rgba(255,210,31,.45),transparent 40%),radial-gradient(circle at 85% 15%,rgba(255,118,95,.4),transparent 42%);animation:hnFloat 9s ease-in-out infinite alternate;pointer-events:none}
+.invite-card>*{position:relative;z-index:1}
+@keyframes hnFloat{from{transform:translateY(-3%) scale(1)}to{transform:translateY(3%) scale(1.06)}}
+.hn-founder-bar{background:linear-gradient(120deg,#17243A,#079E91 130%)!important}
+@media(prefers-reduced-motion:reduce){.invite-card::before{animation:none}}
+</style>  </body>
 </html>
