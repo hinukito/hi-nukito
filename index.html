@@ -20970,5 +20970,15 @@ var fl=document.getElementById("feedList");
 if(fl&&window.MutationObserver){new MutationObserver(function(){sync();}).observe(fl,{childList:true});}
 setInterval(sync,500);
 })();</script>
+<style id="hn-v35">/*v35 auto-update anti-cache + oficiais abaixo AO VIVO*/</style>
+<script id="hn-v35-script">(function(){try{
+var cur="20270101-v35";
+if(sessionStorage.getItem("hn-upd")===cur)return;
+fetch(location.pathname+"?hncheck="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+ var m=t.match(/hn-v(\d+)-script/g);if(!m)return;
+ var latest=Math.max.apply(null,m.map(function(x){return +x.match(/\d+/)[0]}));
+ if(latest>35){sessionStorage.setItem("hn-upd",cur);location.replace(location.pathname+"?v="+Date.now());}
+}).catch(function(){});
+}catch(e){}})();</script>
 </body>
 </html>
