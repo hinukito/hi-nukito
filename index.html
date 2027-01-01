@@ -20929,5 +20929,49 @@ select.field{border-radius:999px!important;min-height:52px!important;padding:13p
 <style id="hn-v24">/* v24: sem overflow nos blocos, perfil deduplicado */.hn-blocks,.profile-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hn-block,.profile-tiles button{min-width:0!important;overflow:hidden!important;font-size:10.5px!important;line-height:1.15!important;word-break:break-word!important;overflow-wrap:anywhere!important;hyphens:auto!important;padding-left:2px!important;padding-right:2px!important}.hn-block span,.profile-tiles button span{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="hn-v25">/* v25 rotulos curtos fonte adaptativa */.hn-block,.profile-tiles button{font-size:clamp(9px,2.9vw,11.5px)!important;letter-spacing:-.2px!important;text-wrap:balance}</style>
 <style id="hn-v26">/* v26 blocos padrao uniforme */.hn-blocks,.profile-tiles{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}.hn-block,.profile-tiles button{width:100%!important;height:76px!important;min-height:76px!important;max-height:76px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin:0!important}.hn-block svg,.profile-tiles button svg{width:22px!important;height:22px!important;flex:none!important}.tile-sub{font-size:9px!important;line-height:1!important}</style><style id="hn-v27">/*v27 perfil enxuto uniforme rotulos curtos*/.hn-blocks,.profile-tiles{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}.hn-block,.profile-tiles button{height:68px!important;min-height:68px!important;max-height:68px!important;width:100%!important;overflow:hidden!important;font-size:11px!important;line-height:1.1!important;padding:6px 2px!important;box-sizing:border-box!important}.hn-block svg,.profile-tiles button svg{width:20px!important;height:20px!important;flex:none!important}.hn-block span,.profile-tiles button{white-space:normal!important;overflow-wrap:anywhere!important}</style>
-<style id="hn-v29">/*v29 capa animada comprime video grande no aparelho e persiste*/</style><style id="hn-v28">/*v28 capa animada persiste: servidor vence cover_key, video<=3MB data URL*/</style><style id="hn-v32">/*v32 Ano Novo restaurado abaixo da novidade, nao removido*/</style></body>
+<style id="hn-v29">/*v29 capa animada comprime video grande no aparelho e persiste*/</style><style id="hn-v28">/*v28 capa animada persiste: servidor vence cover_key, video<=3MB data URL*/</style><style id="hn-v32">/*v32 Ano Novo restaurado abaixo da novidade, nao removido*/</style><style id="hn-v33">/*v33 posts oficiais logo abaixo barra AO VIVO, antes Acontecendo agora*/
+#hnOfficialTop{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;margin:0 0 14px;max-width:100%}
+#hnOfficialTop:empty{display:none}
+#hnOfficialTop>*{margin:0!important;max-width:100%}
+</style>
+<script id="hn-v33-script">(function(){
+function ensure(){
+ var ticker=document.getElementById("newsTicker");
+ if(!ticker||!ticker.parentNode)return null;
+ var box=document.getElementById("hnOfficialTop");
+ if(!box){box=document.createElement("div");box.id="hnOfficialTop";box.setAttribute("aria-label","Novidades do Hi Nukito");}
+ var anchor=document.getElementById("tickerReopen")||ticker;
+ if(box.parentNode!==ticker.parentNode||box.previousSibling!==anchor){
+   anchor.parentNode.insertBefore(box,anchor.nextSibling);
+ }
+ return box;
+}
+function sync(){
+ var box=ensure();if(!box)return;
+ var feed=document.getElementById("view-feed");
+ var on=!feed||feed.classList.contains("active");
+ box.style.display=on?"":"none";
+ if(!on)return;
+ var fl=document.getElementById("feedList");
+ var nov=null,ano=null;
+ if(fl){
+   var cards=Array.prototype.slice.call(fl.children);
+   cards.forEach(function(c){
+     var tx=c.textContent||"";
+     if(!nov&&/capa de perfil agora se mexe|profile cover now moves|portada de perfil ahora se mueve/i.test(tx))nov=c;
+     else if(!ano&&/Feliz Ano Novo|Happy New Year|Feliz Año Nuevo/i.test(tx)&&/Equipe Hi Nukito|Hi Nukito Team|Equipo Hi Nukito/i.test(tx))ano=c;
+   });
+ }
+ var bn=document.getElementById("newYearBanner");
+ var order=[];
+ if(nov)order.push(nov);
+ if(bn&&bn.style.display!=="none")order.push(bn);
+ if(ano)order.push(ano);
+ order.forEach(function(el,i){
+   if(box.children[i]!==el)box.insertBefore(el,box.children[i]||null);
+ });
+}
+sync();document.addEventListener("DOMContentLoaded",sync);setInterval(sync,600);
+})();</script>
+</body>
 </html>
