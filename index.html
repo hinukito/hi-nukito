@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
-    <script>/* Hi Nukito versao 20270101-v17 - quebra cache antigo no celular */
-    (function(){try{var V="20270101-v17";var u=new URL(location.href);if(u.searchParams.get("v")!==V&&sessionStorage.getItem("hn-ver")!==V){sessionStorage.setItem("hn-ver",V);u.searchParams.set("v",V);location.replace(u.toString())}}catch(e){}})();</script>
+    <script>/* Hi Nukito versao 20270101-v18 - quebra cache antigo no celular */
+    (function(){try{var V="20270101-v18";var u=new URL(location.href);if(u.searchParams.get("v")!==V&&sessionStorage.getItem("hn-ver")!==V){sessionStorage.setItem("hn-ver",V);u.searchParams.set("v",V);location.replace(u.toString())}}catch(e){}})();</script>
     <meta name="color-scheme" content="light dark" />
     <title>Hi Nukito — rede social de viagens</title>
     <meta name="description" content="Descubra lugares pelos olhos de quem já foi — e compartilhe os seus. Comunidades, roteiros e histórias de viagem no Hi Nukito, grátis e para maiores de 18 anos." />
@@ -20653,5 +20653,24 @@ select.field{border-radius:999px!important;min-height:52px!important;padding:13p
 .clay-inset{box-shadow:var(--hn-clay-inset)!important}
 @media(prefers-reduced-motion:reduce){.pill-btn,.dna-chips button,.public-footer li button{transition:none}}
 </style>  <script>(function(){function upd(){try{var el=document.getElementById("statPosts");if(el&&typeof POSTS!=="undefined"){el.textContent=POSTS.filter(function(x){return x.mine}).length}}catch(e){}}upd();setInterval(upd,3000)})();</script>
+
+<style id="hn-v18">/* v18 01/01/2027 Marcelo: sem deslize lateral nos chips/convite,
+   Compartilhar centralizado, blocos 4 colunas de verdade (CSS antigo no fim
+   da pagina voltava perfil p/ 3 colunas grandes por cima da v16). */
+.dna-chips{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important;gap:7px!important;padding:4px 0 8px!important;max-width:100%!important}
+.dna-chips button{flex:1 1 calc(33.333% - 7px)!important;min-width:0!important;max-width:100%!important;height:38px!important;min-height:38px!important;padding:7px 6px!important;font-size:13px!important;white-space:normal!important;text-align:center!important;justify-content:center!important;line-height:1.15!important}
+.invite-link-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;flex-wrap:wrap!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important;gap:8px!important;padding:4px 0 8px!important;max-width:100%!important;align-items:stretch!important}
+.invite-link-row input{flex:none!important;width:100%!important;min-width:0!important;height:46px!important;padding:11px 14px!important;font-size:12.5px!important;box-sizing:border-box!important}
+.invite-link-row button{flex:none!important;min-width:0!important;max-width:42vw!important;height:auto!important;min-height:46px!important;padding:8px 14px!important;font-size:13.5px!important;white-space:normal!important;text-align:center!important;justify-content:center!important;line-height:1.2!important}
+#btnShareProfile{display:flex!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;text-align:center!important;margin:0 auto!important;padding:12px 22px!important}
+.profile-info .profile-tiles,.profile-tiles{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important;margin:12px auto 4px!important;padding:0!important;justify-content:center!important}
+.profile-info .profile-tiles button,.profile-tiles button{flex:none!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;height:auto!important;min-height:72px!important;padding:10px 3px 8px!important;border-radius:18px!important;font-size:11.5px!important;line-height:1.12!important;font-weight:800!important;text-align:center!important;align-items:center!important;justify-content:center!important;white-space:normal!important;word-break:break-word!important}
+.profile-info .profile-tiles button svg,.profile-tiles button svg{width:23px!important;height:23px!important}
+.hn-blocks{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+.hn-block{min-width:0!important;min-height:74px!important;padding:10px 3px 8px!important;gap:5px!important;border-radius:18px!important;font-size:11.5px!important;line-height:1.12!important}
+.hn-block svg{width:23px!important;height:23px!important}
+@media(min-width:900px){.hn-blocks{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:380px){.hn-block,.profile-tiles button{min-height:68px!important;font-size:11px!important}.hn-block svg,.profile-tiles button svg{width:21px!important;height:21px!important}.dna-chips button{font-size:12.5px!important}}
+</style>
 </body>
 </html>
