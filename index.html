@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
-    <script>/* Hi Nukito versao 20270101-v18 - quebra cache antigo no celular */
-    (function(){try{var V="20270101-v18";var u=new URL(location.href);if(u.searchParams.get("v")!==V&&sessionStorage.getItem("hn-ver")!==V){sessionStorage.setItem("hn-ver",V);u.searchParams.set("v",V);location.replace(u.toString())}}catch(e){}})();</script>
+    <script>/* Hi Nukito versao 20270101-v19 - quebra cache antigo no celular */
+    (function(){try{var V="20270101-v19";var u=new URL(location.href);if(u.searchParams.get("v")!==V&&sessionStorage.getItem("hn-ver")!==V){sessionStorage.setItem("hn-ver",V);u.searchParams.set("v",V);location.replace(u.toString())}}catch(e){}})();</script>
     <meta name="color-scheme" content="light dark" />
     <title>Hi Nukito — rede social de viagens</title>
     <meta name="description" content="Descubra lugares pelos olhos de quem já foi — e compartilhe os seus. Comunidades, roteiros e histórias de viagem no Hi Nukito, grátis e para maiores de 18 anos." />
@@ -20671,6 +20671,107 @@ select.field{border-radius:999px!important;min-height:52px!important;padding:13p
 .hn-block svg{width:23px!important;height:23px!important}
 @media(min-width:900px){.hn-blocks{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media(max-width:380px){.hn-block,.profile-tiles button{min-height:68px!important;font-size:11px!important}.hn-block svg,.profile-tiles button svg{width:21px!important;height:21px!important}.dna-chips button{font-size:12.5px!important}}
+</style>
+
+<style id="hn-v19">/* v19 01/01/2027 Marcelo: TODA aba/barra rolante lateral vira
+   grade/quebra de linha com blocos menores, cabendo sem deslize lateral.
+   Auditoria: filtros, abas, categorias, salas, destinos, stories, acoes,
+   carimbos, fotos/cores, campos+botao. Excecao: faixa AO VIVO (noticias)
+   e barra inferior, que ja cabem. So CSS, funcoes intactas. */
+.hn-row,.hero-chips,.shortcuts,.stories,.agenda-actions,.agenda-foot,.chips,
+.interest-row,.map-filters,.feed-tabs,.profile-tabs,.legal-tabs,.exchange-tabs,
+.card-actions,.back-row,.story-actions,.world-jumps,.rooms-actions,
+.exchange-filters,.exchange-actions,.lang-picker,.idea-cats,.dna-chips,
+.frame-opts,.swatches,.cover-thumbs,.photo-grid,.mini-photo-grid,
+.partners-points,.listing-card .tags,.listing-card .lang-chips,.room-badges,
+.stamp-chips,.stamp-row,.challenge-meta,.seg,.composer .row,.editor .rowflex,
+.auth-mini-links,.rooms-toolbar,.volume-row,.idea-item .meta,.msg-tools,
+.member-row .spacer,.code-chip,.profile-pills,.profile-stamps .stamp-chips,
+.room-panel-tabs,.post-actions,.hero-actions,.seal-row{
+ display:flex!important;flex-wrap:wrap!important;overflow:visible!important;
+ overflow-x:visible!important;overflow-y:visible!important;max-width:100%!important;
+ min-width:0!important;mask-image:none!important;-webkit-mask-image:none!important;
+ scroll-snap-type:none!important;cursor:auto!important;gap:7px!important}
+.hn-can-left,.hn-can-right{mask-image:none!important;-webkit-mask-image:none!important}
+/* Chips/filtros/abas/categorias: 3 por linha, menores */
+.chips button,.interest-row button,.map-filters button,.world-jumps button,
+.lang-picker button,.idea-cats button,.dna-chips button,.frame-opts button,
+.hero-chips button,.feed-tabs button,.profile-tabs button,.legal-tabs button,
+.exchange-tabs button,.hn-row button{
+ flex:1 1 calc(33.333% - 7px)!important;min-width:0!important;max-width:100%!important;
+ width:auto!important;height:auto!important;min-height:38px!important;
+ padding:7px 6px!important;font-size:12.5px!important;line-height:1.15!important;
+ white-space:normal!important;text-align:center!important;justify-content:center!important;
+ word-break:break-word!important}
+.hero-chips>span{flex:1 1 100%!important;height:auto!important;min-height:24px!important;white-space:normal!important}
+.feed-tabs,.profile-tabs,.legal-tabs{padding:5px!important}
+.feed-tabs button,.profile-tabs button,.legal-tabs button{min-height:42px!important;font-size:13px!important}
+/* Atalhos: grade 4 colunas menor */
+.shortcuts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.shortcut{flex:none!important;width:100%!important;min-width:0!important;min-height:68px!important;height:auto!important;padding:8px 3px!important;font-size:11.5px!important;line-height:1.12!important;white-space:normal!important}
+.shortcut svg{width:22px!important;height:22px!important}
+.shortcut .lbl{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* Stories: grade que quebra, avatar menor */
+.stories{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px 4px!important}
+.story{width:auto!important;min-width:0!important}
+.story .ring{width:52px!important;height:52px!important;max-width:100%!important}
+.story .nm{font-size:11px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15!important}
+/* Acoes de card/agenda/salas: 2 por linha */
+.card-actions button,.agenda-actions button,.agenda-foot button,.back-row button,
+.story-actions button,.rooms-actions button,.exchange-actions button{
+ flex:1 1 calc(50% - 7px)!important;min-width:0!important;max-width:100%!important;
+ height:auto!important;min-height:42px!important;padding:8px 10px!important;
+ font-size:13px!important;line-height:1.15!important;white-space:normal!important;
+ text-align:center!important;justify-content:center!important;word-break:break-word!important}
+.card-actions .team-icon-btn,.agenda-actions .team-icon-btn{flex:none!important;width:38px!important;min-height:38px!important;padding:0!important}
+.card-actions .team-icon-btn.confirming{width:auto!important;flex:1 1 calc(50% - 7px)!important;padding:0 10px!important}
+.exchange-actions .note,.editor .rowflex .note{flex:1 1 100%!important;min-width:0!important}
+/* Busca+filtros salas/intercambio */
+.rooms-toolbar .rooms-search,.exchange-filters .search-bar{flex:1 1 100%!important;min-width:0!important;width:100%!important;height:46px!important;min-height:46px!important}
+.exchange-filters select.field{flex:1 1 calc(50% - 7px)!important;min-width:0!important;width:auto!important;height:46px!important;min-height:46px!important;font-size:13.5px!important;padding:10px 12px!important}
+.rooms-toolbar>.chips{display:contents!important}
+/* Fotos/cores/capas */
+.photo-grid button,.mini-photo-grid button,.cover-thumbs button{flex:0 1 calc(25% - 7px)!important;width:auto!important;min-width:0!important}
+.photo-grid button{height:48px!important;min-height:48px!important}
+.mini-photo-grid button{height:44px!important;min-height:44px!important}
+.cover-thumbs button{height:46px!important;min-height:46px!important}
+.swatches .swatch{flex:none!important;width:40px!important;height:40px!important;min-height:40px!important}
+/* Selos/etiquetas/carimbos/meta */
+.partners-points span{flex:1 1 calc(50% - 7px)!important;min-width:0!important;height:auto!important;min-height:38px!important;padding:7px 8px!important;font-size:12.5px!important;line-height:1.15!important;white-space:normal!important;text-align:center!important}
+.listing-card .tags>*,.listing-card .lang-chips>*,.room-badges>*,
+.stamp-chips .stamp-chip,.profile-stamps .stamp-chip,.challenge-meta .hashtag-chip,
+.profile-pills .points-chip,.profile-pills .founder-seal,.profile-pills .team-seal{
+ flex:0 1 auto!important;min-width:0!important;max-width:100%!important;height:auto!important;
+ min-height:30px!important;padding:5px 10px!important;font-size:12px!important;line-height:1.2!important;
+ white-space:normal!important;text-align:center!important;word-break:break-word!important}
+.stamp-row button.act-stamp{flex:1 1 calc(33.333% - 7px)!important;min-width:0!important;height:auto!important;min-height:38px!important;padding:7px 6px!important;font-size:12.5px!important;white-space:normal!important;line-height:1.15!important}
+.challenge-meta .challenge-count{white-space:normal!important}
+.seg label{flex:1 1 calc(50% - 7px)!important;min-width:0!important;height:auto!important;min-height:48px!important;padding:9px 10px!important;font-size:13px!important;line-height:1.2!important;white-space:normal!important;text-align:center!important;justify-content:center!important}
+.seg button{flex:1 1 calc(50% - 7px)!important;min-width:0!important;white-space:normal!important}
+/* Campo+botao, volume, links, grupos menores */
+.composer .loc{flex:1 1 100%!important;min-width:0!important;max-width:100%!important}
+.composer .row label,.editor .rowflex label{flex:1 1 calc(50% - 7px)!important;min-width:0!important;white-space:normal!important;font-size:13.5px!important}
+.composer .row button,.editor .rowflex button{flex:1 1 calc(50% - 7px)!important;min-width:0!important;height:auto!important;min-height:42px!important;padding:8px 10px!important;font-size:13px!important;white-space:normal!important;line-height:1.15!important;text-align:center!important;justify-content:center!important}
+.volume-row label{flex:none!important;white-space:normal!important}
+.volume-row input[type="range"]{flex:1 1 110px!important;min-width:0!important}
+.volume-row button{flex:1 1 calc(50% - 7px)!important;min-width:0!important;white-space:normal!important}
+.miniplayer .mp-extra .volume-row{flex-wrap:wrap!important}
+.auth-mini-links{justify-content:center!important;gap:4px 12px!important}
+.auth-mini-links button{flex:0 1 auto!important;min-width:0!important;height:auto!important;min-height:34px!important;white-space:normal!important;text-align:center!important}
+.idea-item .meta>*,.msg-tools>*,.member-row .spacer>*,.code-chip>*{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;white-space:normal!important;word-break:break-word!important}
+.idea-item .meta button,.code-chip button{height:auto!important;min-height:36px!important;padding:7px 10px!important;font-size:12.5px!important}
+.code-chip{word-break:break-all!important}
+.member-row{flex-wrap:wrap!important}
+/* Abas da sala, acoes do post, hero */
+.room-panel-tabs button{flex:1 1 calc(33.333% - 7px)!important;min-width:0!important;width:auto!important;height:auto!important;min-height:40px!important;white-space:normal!important}
+.post-actions button{flex:1 1 auto!important;min-width:0!important;white-space:normal!important}
+.post-actions button.act-edit{flex:1 1 calc(50% - 7px)!important;max-width:100%!important}
+.hero-actions button{flex:1 1 calc(50% - 7px)!important;min-width:0!important;white-space:normal!important;text-align:center!important;justify-content:center!important}
+.hero-actions .free{flex:1 1 100%!important;text-align:center!important}
+@media(max-width:380px){
+ .chips button,.interest-row button,.map-filters button,.world-jumps button,.lang-picker button,.idea-cats button,.frame-opts button,.hero-chips button,.hn-row button{font-size:12px!important;min-height:36px!important}
+ .stories{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .shortcut{min-height:64px!important;font-size:11px!important}}
 </style>
 </body>
 </html>
