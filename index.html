@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
-    <script>/* Hi Nukito versao 20270101-v14 - quebra cache antigo no celular */
-    (function(){try{var V="20270101-v14";var u=new URL(location.href);if(u.searchParams.get("v")!==V&&sessionStorage.getItem("hn-ver")!==V){sessionStorage.setItem("hn-ver",V);u.searchParams.set("v",V);location.replace(u.toString())}}catch(e){}})();</script>
+    <script>/* Hi Nukito versao 20270101-v15 - quebra cache antigo no celular */
+    (function(){try{var V="20270101-v15";var u=new URL(location.href);if(u.searchParams.get("v")!==V&&sessionStorage.getItem("hn-ver")!==V){sessionStorage.setItem("hn-ver",V);u.searchParams.set("v",V);location.replace(u.toString())}}catch(e){}})();</script>
     <meta name="color-scheme" content="light dark" />
     <title>Hi Nukito — rede social de viagens</title>
     <meta name="description" content="Descubra lugares pelos olhos de quem já foi — e compartilhe os seus. Comunidades, roteiros e histórias de viagem no Hi Nukito, grátis e para maiores de 18 anos." />
@@ -3969,7 +3969,7 @@
             <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Sora,sans-serif;font-weight:800;font-size:28px;text-align:center;padding:20px">Feliz Ano Novo 🎆</div><img id="newYearImg" src="" alt="Feliz Ano Novo — Hi Nukito" style="display:block;width:100%;height:100%;object-fit:cover;position:relative" loading="eager">
             <button type="button" id="newYearClose" aria-label="Fechar" class="clay-press" style="position:absolute;top:10px;right:10px;width:36px;height:36px;border:none;border-radius:50%;background:rgba(23,36,58,.75);color:#fff;font-size:18px;font-weight:800;cursor:pointer">×</button>
           </div>
-          <script>(function(){var bn=document.getElementById("newYearBanner"),img=document.getElementById("newYearImg");var closed=false;var l=(localStorage.getItem("hi-nukito-lang")||"pt").slice(0,2);if(l!=="en"&&l!=="es")l="pt";fetch("assets/ano-novo-2027-"+l+".jpg?v=20270101-v14",{cache:"no-store"}).then(function(r){return r.arrayBuffer()}).then(function(buf){var b=new Uint8Array(buf);if(b[0]===255&&b[1]===216){img.src=URL.createObjectURL(new Blob([buf],{type:"image/jpeg"}))}else{img.src="data:image/jpeg;base64,"+new TextDecoder().decode(buf).trim()}}).catch(function(){});document.getElementById("newYearClose").addEventListener("click",function(){closed=true;bn.style.display="none"});function syncBn(){var f=document.getElementById("view-feed");bn.style.display=(!closed&&(!f||f.classList.contains("active")))?"":"none"}syncBn();document.addEventListener("DOMContentLoaded",syncBn);setInterval(syncBn,800)})();</script>
+          <script>(function(){var bn=document.getElementById("newYearBanner"),img=document.getElementById("newYearImg");var closed=false;var l=(localStorage.getItem("hi-nukito-lang")||"pt").slice(0,2);if(l!=="en"&&l!=="es")l="pt";fetch("assets/ano-novo-2027-"+l+".jpg?v=20270101-v15",{cache:"no-store"}).then(function(r){return r.arrayBuffer()}).then(function(buf){var b=new Uint8Array(buf);if(b[0]===255&&b[1]===216){img.src=URL.createObjectURL(new Blob([buf],{type:"image/jpeg"}))}else{img.src="data:image/jpeg;base64,"+new TextDecoder().decode(buf).trim()}}).catch(function(){});document.getElementById("newYearClose").addEventListener("click",function(){closed=true;bn.style.display="none"});function syncBn(){var f=document.getElementById("view-feed");bn.style.display=(!closed&&(!f||f.classList.contains("active")))?"":"none"}syncBn();document.addEventListener("DOMContentLoaded",syncBn);setInterval(syncBn,800)})();</script>
 <nav class="hn-blocks" id="hnHomeBlocks" aria-label="Atalhos"><button type="button" class="hn-block clay-press" data-go="rooms" style="background:#FFE9A8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Salas ao vivo</span></button><button type="button" class="hn-block clay-press" data-go="agenda" style="background:#FFE0EC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Agenda de salas</span></button><button type="button" class="hn-block clay-press" data-go="world" style="background:#BFEDE6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20"/></svg><span>Destinos do mundo</span></button><button type="button" class="hn-block clay-press" data-go="diary" style="background:#FFD9D2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v13.2a.5.5 0 0 0 .7.4L9 17.5l6 3 5.3-2.3a1 1 0 0 0 .7-1V4a.5.5 0 0 0-.7-.4L15 6z"/><path d="M9 3v14.5M15 6v14.5"/></svg><span>Roteiros</span></button><button type="button" class="hn-block clay-press" data-go="mission" style="background:#FFF3C4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Missão do dia</span></button><button type="button" class="hn-block clay-press" data-go="ranking" style="background:#FFE3B3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Ranking da semana</span></button><button type="button" class="hn-block clay-press" data-go="partners" style="background:#FFE873"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Intercâmbio e Parceiros</span></button><button type="button" class="hn-block clay-press" data-go="challenge" style="background:#D6E4FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><span>Desafio da semana</span></button><button type="button" class="hn-block clay-press" data-go="communities" style="background:#D8F3DC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Comunidades</span></button><button type="button" class="hn-block clay-press" data-go="invite" style="background:#FFE0EC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>Convide amigos</span></button></nav><script>(function(){var b=document.getElementById("hnHomeBlocks");function sync(){var f=document.getElementById("view-feed");b.style.display=(!f||f.classList.contains("active"))?"":"none"}sync();document.addEventListener("DOMContentLoaded",sync);setInterval(sync,800)})();</script>
       <!-- Sidebar (desktop) -->
       <aside class="sidebar clay-3">
@@ -4844,6 +4844,7 @@
                 <input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp" hidden aria-label="Enviar foto de capa do perfil" />
                 <p class="bio" id="profileBio">Conte quem você é como viajante — toque em Editar Perfil.</p>
                 <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="profileLoc">Adicione sua cidade</span></p>
+                <div style="margin:12px 0 2px" data-logged-only><button class="pill-btn btn-yellow clay-1 clay-press" type="button" id="btnShareProfile" style="padding:11px 22px;font-size:15px">Compartilhar</button></div>
                 <div class="hn-stats"><div class="hn-stat"><b id="statPosts">—</b><span>Publicações</span></div><div class="hn-stat"><b id="countFollowing">0</b><span>Seguindo</span></div><div class="hn-stat"><b id="statFollowers">—</b><span>Seguidores</span></div></div>
                 <div class="profile-tiles">
                 <button type="button" class="clay-1 clay-press" data-ptab-link="posts" style="background:#FFE9A8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Posts</button>
@@ -6237,6 +6238,16 @@
         if (!userId || !founderIds[userId]) return "";
         return '<span class="founder-mini" title="Fundador — um dos primeiros 100 viajantes">' + ICON_CROWN + "Fundador</span>";
       }
+      /* Sufixo honesto p/ mensagens de compartilhamento/convite (v15):
+         só entra com founderTotal real conhecido e vagas restantes > 0. */
+      function founderShareSuffix() {
+        if (!founderLoaded || founderTotal === null) return "";
+        var remaining = Math.max(0, FOUNDER_LIMIT - founderTotal);
+        if (!remaining) return "";
+        if (window.HN_LANG === "en") return " And there " + (remaining === 1 ? "is still 1 Founder spot" : "are still " + remaining + " Founder spots") + " left (first 100 travelers) — create your free account to claim yours.";
+        if (window.HN_LANG === "es") return " Y todavía " + (remaining === 1 ? "queda 1 lugar de Fundador" : "quedan " + remaining + " lugares de Fundador") + " (primeros 100 viajeros) — crea tu cuenta gratis para asegurar el tuyo.";
+        return " E ainda " + (remaining === 1 ? "resta 1 vaga de Fundador" : "restam " + remaining + " vagas de Fundador") + " (primeiros 100 viajantes) — cria sua conta grátis para garantir a sua.";
+      }
       function syncFounderUI() {
         var pos = (currentUser && founderIds[currentUser.id]) || 0;
         var seal = document.getElementById("founderSeal");
@@ -7433,7 +7444,8 @@
               birth_year: parseInt(birth.value.trim(), 10),
               lang: window.HN_LANG || "pt",
               city: "",
-              referral: (typeof pendingReferral !== "undefined" && pendingReferral) ? pendingReferral : ""
+              referral: (typeof pendingReferral !== "undefined" && pendingReferral) ? pendingReferral : "",
+              acquisition_source: (typeof pendingAcquisitionSource !== "undefined" && pendingAcquisitionSource) ? pendingAcquisitionSource : ""
             } }
           });
           if (res.error) throw res.error;
@@ -10398,7 +10410,7 @@
               '" alt="' + esc(x.title || x.location || "") + '" loading="lazy" /><div class="inner"><h3>' +
               esc(x.title || x.location || "") + '</h3><p class="notes">' + esc(x.location || "") +
               " · " + esc(x.name) + " (" + esc(x.handle) + ')</p><ul class="diary-days">' + days +
-              "</ul></div></article>";
+              '</ul><div class="card-actions"><button type="button" class="btn-yellow clay-1 clay-press" data-roteiro-share="' + esc(x.remoteId) + '">Compartilhar</button></div></div></article>';
           }).join("")
           : '<p class="empty-note clay-2" style="margin-top:16px">Nenhum roteiro público da comunidade ainda. Roteiros privados ficam só com o dono e não aparecem aqui.</p>');
       }
@@ -10414,6 +10426,7 @@
             '<div class="card-actions">' +
             '<button type="button" class="btn-yellow clay-1 clay-press" data-diary-share="' + idx + '">' +
             (pub ? "Tornar privado" : "Compartilhar com a comunidade") + "</button>" +
+            (pub ? '<button type="button" class="btn-light clay-1 clay-press" data-roteiro-share="' + esc(d.sharedPostId) + '">Compartilhar</button>' : "") +
             '<button type="button" class="btn-light clay-1 clay-press" data-diary-edit="' + idx + '">Editar</button>' +
             '<button type="button" class="clay-1 clay-press" data-diary-delete="' + idx + '" style="background:var(--coral-soft);color:var(--danger)">Excluir</button>' +
             "</div></div></article>";
@@ -15621,6 +15634,24 @@
          (profiles.role admin/team); o resto é ignorado na leitura. */
       var INVITE_BASE = "https://hinukito.github.io/hi-nukito/";
       var pendingReferral = null;
+      var pendingAcquisitionSource = null; /* utm_source da chegada (v15), sem dado pessoal */
+      (function captureAcquisition() {
+        try {
+          var p = new URLSearchParams(location.search);
+          var utm = (p.get("utm_source") || "").slice(0, 60);
+          if (utm && /^[A-Za-z0-9._-]+$/.test(utm)) pendingAcquisitionSource = utm;
+          else if (p.get("jornada") || p.get("comunidade")) pendingAcquisitionSource = "compartilhar-jornada";
+          else if (p.get("convite") || p.get("ref")) pendingAcquisitionSource = "convite-usuario";
+          if (pendingAcquisitionSource) {
+            try { sessionStorage.setItem("hn-acquisition-source", pendingAcquisitionSource); } catch (e) { /* segue só nesta visita */ }
+          } else {
+            try {
+              var s = sessionStorage.getItem("hn-acquisition-source");
+              if (s && /^[A-Za-z0-9._-]{1,60}$/.test(s)) pendingAcquisitionSource = s;
+            } catch (e) { /* sem sessionStorage, segue sem origem */ }
+          }
+        } catch (e) { /* endereço sem utm */ }
+      })();
       (function captureReferral() {
         try {
           var p = new URLSearchParams(location.search);
@@ -15673,13 +15704,14 @@
       }
       function inviteLink() {
         var u = currentUser ? myUsername() : "";
-        return INVITE_BASE + (u ? "?convite=" + encodeURIComponent(u) : "");
+        return INVITE_BASE + (u ? "?convite=" + encodeURIComponent(u) + "&utm_source=convite-usuario" : "?utm_source=convite-usuario");
       }
       function inviteMessage() {
         var link = inviteLink();
-        if (window.HN_LANG === "en") return "Hi! I'm on Hi Nukito, a free travel social network to discover places through the eyes of people who have been there — and share yours. Create your account and come travel with me: " + link;
-        if (window.HN_LANG === "es") return "¡Hola! Estoy en Hi Nukito, una red social de viajes gratuita para descubrir lugares con los ojos de quienes ya fueron — y compartir los tuyos. Crea tu cuenta y ven a viajar conmigo: " + link;
-        return "Oi! Estou no Hi Nukito, uma rede social de viagens gratuita para descobrir lugares pelos olhos de quem já foi — e compartilhar os seus. Cria sua conta e vem viajar comigo: " + link;
+        var suffix = (typeof founderShareSuffix === "function") ? founderShareSuffix() : "";
+        if (window.HN_LANG === "en") return "Hi! I'm on Hi Nukito, a free travel social network to discover places through the eyes of people who have been there — and share yours. Create your account and come travel with me." + suffix + " " + link;
+        if (window.HN_LANG === "es") return "¡Hola! Estoy en Hi Nukito, una red social de viajes gratuita para descubrir lugares con los ojos de quienes ya fueron — y compartir los tuyos. Crea tu cuenta y ven a viajar conmigo." + suffix + " " + link;
+        return "Oi! Estou no Hi Nukito, uma rede social de viagens gratuita para descobrir lugares pelos olhos de quem já foi — e compartilhar os seus. Cria sua conta e vem viajar comigo." + suffix + " " + link;
       }
       function copyText(text, okMsg) {
         function done() { toast(okMsg); }
@@ -17337,9 +17369,10 @@
       var shareLastFocus = null;
       function shareMessage() {
         if (!shareState) return "";
-        if (window.HN_LANG === "en") return "Look at this on Hi Nukito: “" + shareState.title + "” — discover places through the eyes of people who have been there. " + shareState.url;
-        if (window.HN_LANG === "es") return "Mira esto en Hi Nukito: «" + shareState.title + "» — descubre lugares con los ojos de quienes ya fueron. " + shareState.url;
-        return "Olha isso no Hi Nukito: “" + shareState.title + "” — descubra lugares pelos olhos de quem já foi. " + shareState.url;
+        var suffix = (typeof founderShareSuffix === "function") ? founderShareSuffix() : "";
+        if (window.HN_LANG === "en") return "Look at this on Hi Nukito: “" + shareState.title + "” — discover places through the eyes of people who have been there." + suffix + " " + shareState.url;
+        if (window.HN_LANG === "es") return "Mira esto en Hi Nukito: «" + shareState.title + "» — descubre lugares con los ojos de quienes ya fueron." + suffix + " " + shareState.url;
+        return "Olha isso no Hi Nukito: “" + shareState.title + "” — descubra lugares pelos olhos de quem já foi." + suffix + " " + shareState.url;
       }
       function openShareSheet(data) {
         shareState = data;
@@ -17356,11 +17389,15 @@
             "</div></div>";
         $("#shareNativeBtn").hidden = !navigator.share;
         var copyBtn = $("#shareCopyBtn");
-        if (copyBtn) copyBtn.textContent = data.kind === "challenge" ? "Copiar link do desafio" : "Copiar link da jornada";
+        if (copyBtn) copyBtn.textContent = data.kind === "challenge" ? "Copiar link do desafio" : data.kind === "profile" ? "Copiar link do perfil" : data.kind === "roteiro" ? "Copiar link do roteiro" : "Copiar link da jornada";
         var note = $("#shareNote");
         if (note) note.textContent = data.kind === "challenge"
           ? "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto neste desafio aqui no Hi Nukito."
-          : "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto nesta jornada aqui no Hi Nukito.";
+          : data.kind === "profile"
+            ? "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto no seu perfil aqui no Hi Nukito."
+            : data.kind === "roteiro"
+              ? "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto neste roteiro aqui no Hi Nukito."
+              : "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto nesta jornada aqui no Hi Nukito.";
         modal.classList.add("open");
         $("#shareTitle").focus({ preventScroll: true });
       }
@@ -17372,8 +17409,9 @@
       }
       function sharePostData(p) {
         var title = (p.title && p.title !== p.body) ? p.title : String(p.body || "").slice(0, 90);
-        var url = SHARE_BASE + (p.remoteId ? "?jornada=" + encodeURIComponent(p.remoteId)
-          : p.communityPostId ? "?comunidade=" + encodeURIComponent(p.communityPostId) : "");
+        var url = SHARE_BASE + (p.remoteId ? "?jornada=" + encodeURIComponent(p.remoteId) + "&utm_source=compartilhar-jornada"
+          : p.communityPostId ? "?comunidade=" + encodeURIComponent(p.communityPostId) + "&utm_source=compartilhar-jornada"
+          : "?utm_source=compartilhar-jornada");
         var meta = p.name + (p.location ? " · " + p.location : p.community ? " · " + p.community : "");
         return { title: title || "Jornada no Hi Nukito", url: url, photo: p.img || "", meta: meta };
       }
@@ -17454,6 +17492,20 @@
         img.src = photo;
       }
       document.addEventListener("click", function (e) {
+        var profBtn = e.target.closest && e.target.closest("#btnShareProfile");
+        if (profBtn) {
+          var pname = (document.getElementById("profileName") || {}).textContent || "Hi Nukito";
+          var phandle = (document.getElementById("profileHandle") || {}).textContent || "";
+          openShareSheet({ kind: "profile", title: pname + (phandle ? " (" + phandle + ")" : ""), url: inviteLink(), photo: "", meta: phandle });
+          return;
+        }
+        var rotBtn = e.target.closest && e.target.closest("[data-roteiro-share]");
+        if (rotBtn) {
+          var rid = rotBtn.getAttribute("data-roteiro-share");
+          var rp = (typeof POSTS !== "undefined") ? POSTS.filter(function (x) { return String(x.remoteId) === String(rid); })[0] : null;
+          if (rp) { var rdata = sharePostData(rp); rdata.kind = "roteiro"; openShareSheet(rdata); }
+          return;
+        }
         var shareBtn = e.target.closest && e.target.closest(".act-share");
         if (shareBtn) {
           var p = findPostFromEl(shareBtn);
@@ -19661,6 +19713,10 @@
           "Receber avisos": ["Get alerts", "Recibir avisos"],
           "Avisos ligados ✓": ["Alerts on ✓", "Avisos activados ✓"],
           "Compartilhar": ["Share", "Compartir"],
+          "Copiar link do perfil": ["Copy profile link", "Copiar enlace del perfil"],
+          "Copiar link do roteiro": ["Copy itinerary link", "Copiar enlace de la ruta"],
+          "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto no seu perfil aqui no Hi Nukito.": ["For Instagram: download the card as an image and post it to stories or feed, pasting the copied text. The link opens straight to your profile here on Hi Nukito.", "Para Instagram: descarga la tarjeta como imagen y publícala en historias o en el feed, pegando el texto copiado. El enlace abre directo en tu perfil aquí en Hi Nukito."],
+          "Para o Instagram: baixe o cartão em imagem e poste nos stories ou no feed, colando o texto copiado. O link abre direto neste roteiro aqui no Hi Nukito.": ["For Instagram: download the card as an image and post it to stories or feed, pasting the copied text. The link opens straight to this itinerary here on Hi Nukito.", "Para Instagram: descarga la tarjeta como imagen y publícala en historias o en el feed, pegando el texto copiado. El enlace abre directo en esta ruta aquí en Hi Nukito."],
           "Opções da publicação": ["Post options", "Opciones de la publicación"],
           "Opções da mensagem": ["Message options", "Opciones del mensaje"],
           "Comentar": ["Comment", "Comentar"],
@@ -20449,19 +20505,29 @@
     <script>
       (function(){
         try{
-          if(sessionStorage.getItem('hn-founder-bar-off'))return;
+          /* v15: quem chega por compartilhamento/convite/utm vê conteúdo + CTA
+             claro (mesma barra, sem duplicar), mesmo se já fechou a barra. */
+          var arrival=/[?&](utm_source|jornada|comunidade|convite)=/.test(location.search)||!!sessionStorage.getItem('hi-nukito-convite')||!!sessionStorage.getItem('hn-acquisition-source');
+          if(sessionStorage.getItem('hn-founder-bar-off')&&!arrival)return;
           var logged=Object.keys(localStorage).some(function(k){return k.indexOf('auth-token')>-1 && localStorage.getItem(k);});
           if(logged)return;
           var lang=(localStorage.getItem('hi-nukito-lang')||'pt').slice(0,2);
-          var T={pt:['Seja um dos 100 Fundadores','restam {n} vagas · grátis, 18+','Criar conta'],en:['Become one of the 100 Founders','{n} spots left · free, 18+','Sign up'],es:['Sé uno de los 100 Fundadores','quedan {n} lugares · gratis, 18+','Crear cuenta']}[lang]||null;
-          if(!T)T=['Seja um dos 100 Fundadores','restam {n} vagas · grátis, 18+','Criar conta'];
-          fetch('https://ostrtxoeztvljggfvkjh.supabase.co/rest/v1/profiles?select=id',{headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zdHJ0eG9lenR2bGpnZ2Z2a2poIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMzQ0NTUsImV4cCI6MjExMjkxMDQ1NX0.4t0E4HrXyHUldQFqGj0hsKigUfVQgTdYqR07d9rj1mA',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zdHJ0eG9lenR2bGpnZ2Z2a2poIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMzQ0NTUsImV4cCI6MjExMjkxMDQ1NX0.4t0E4HrXyHUldQFqGj0hsKigUfVQgTdYqR07d9rj1mA',Prefer:'count=exact',Range:'0-0'}})
-          .then(function(r){var cr=r.headers.get('Content-Range')||'';var total=parseInt(cr.split('/')[1],10);if(isNaN(total)||total>=100)return;
+          var T={pt:['Seja um dos 100 Fundadores','restam {n} vagas · grátis, 18+','Criar conta grátis'],en:['Become one of the 100 Founders','{n} spots left · free, 18+','Create free account'],es:['Sé uno de los 100 Fundadores','quedan {n} lugares · gratis, 18+','Crear cuenta gratis']}[lang]||null;
+          if(!T)T=['Seja um dos 100 Fundadores','restam {n} vagas · grátis, 18+','Criar conta grátis'];
+          var G={pt:['Crie sua conta grátis no Hi Nukito','grátis, 18+ · comente, siga viajantes e monte roteiros'],en:['Create your free Hi Nukito account','free, 18+ · comment, follow travelers and build itineraries'],es:['Crea tu cuenta gratis en Hi Nukito','gratis, 18+ · comenta, sigue viajeros y crea rutas']}[lang]||['Crie sua conta grátis no Hi Nukito','grátis, 18+ · comente, siga viajantes e monte roteiros'];
+          function showBar(title,sub,prog){
+            if(document.querySelector('.hn-founder-bar'))return;
             var bar=document.createElement('div');bar.className='hn-founder-bar';
-            bar.innerHTML='<div class="t"><b>'+T[0]+'</b><span>'+T[1].replace('{n}',100-total)+' ('+total+'/100)</span><div class="prog"><i style="width:'+total+'%"></i></div></div><button type="button" class="cta" data-open-auth="signup">'+T[2]+'</button><button type="button" class="x" aria-label="Fechar">×</button>';
+            bar.innerHTML='<div class="t"><b>'+title+'</b><span>'+sub+'</span><div class="prog"><i style="width:'+prog+'%"></i></div></div><button type="button" class="cta" data-open-auth="signup">'+T[2]+'</button><button type="button" class="x" aria-label="Fechar">×</button>';
             bar.querySelector('.x').onclick=function(){sessionStorage.setItem('hn-founder-bar-off','1');bar.remove();};
             document.body.appendChild(bar);
-          }).catch(function(){});
+          }
+          fetch('https://ostrtxoeztvljggfvkjh.supabase.co/rest/v1/profiles?select=id',{headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zdHJ0eG9lenR2bGpnZ2Z2a2poIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMzQ0NTUsImV4cCI6MjExMjkxMDQ1NX0.4t0E4HrXyHUldQFqGj0hsKigUfVQgTdYqR07d9rj1mA',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zdHJ0eG9lenR2bGpnZ2Z2a2poIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMzQ0NTUsImV4cCI6MjExMjkxMDQ1NX0.4t0E4HrXyHUldQFqGj0hsKigUfVQgTdYqR07d9rj1mA',Prefer:'count=exact',Range:'0-0'}})
+          .then(function(r){var cr=r.headers.get('Content-Range')||'';var total=parseInt(cr.split('/')[1],10);
+            if(isNaN(total)){if(arrival)showBar(G[0],G[1],0);return;}
+            if(total>=100){if(arrival)showBar(G[0],G[1],100);return;}
+            showBar(T[0],T[1].replace('{n}',100-total)+' ('+total+'/100)',total);
+          }).catch(function(){if(arrival)showBar(G[0],G[1],0);});
         }catch(e){}
       })();
     </script>
