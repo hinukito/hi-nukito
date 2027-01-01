@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
-    <script>/* Hi Nukito versao 20270101-v30 - quebra cache antigo no celular */
-    (function(){try{var V="20270101-v30";var u=new URL(location.href);if(u.searchParams.get("v")!==V&&sessionStorage.getItem("hn-ver")!==V){sessionStorage.setItem("hn-ver",V);u.searchParams.set("v",V);location.replace(u.toString())}}catch(e){}})();</script>
+    <script>/* Hi Nukito versao 20270101-v31 - quebra cache antigo no celular */
+    (function(){try{var V="20270101-v31";var u=new URL(location.href);if(u.searchParams.get("v")!==V&&sessionStorage.getItem("hn-ver")!==V){sessionStorage.setItem("hn-ver",V);u.searchParams.set("v",V);location.replace(u.toString())}}catch(e){}})();</script>
     <meta name="color-scheme" content="light dark" />
     <title>Hi Nukito — rede social de viagens</title>
     <meta name="description" content="Descubra lugares pelos olhos de quem já foi — e compartilhe os seus. Comunidades, roteiros e histórias de viagem no Hi Nukito, grátis e para maiores de 18 anos." />
@@ -15399,10 +15399,14 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
         b.addEventListener("click", function () { profile.frame = b.getAttribute("data-frame"); applyAccent(); syncAvatars(); persistProfileStyle(); });
       });
       var editing = false;
-      $("#btnEditCover").addEventListener("click", function () {
-        if (!editing) $("#btnEditProfile").click();
-        setTimeout(function () { var ed = $("#profileEditor"); if (ed) ed.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+      /* Tocar em trocar foto/capa abre direto o seletor de arquivo,
+         sem rolar para outra area (pedido de Marcelo). */
+      $("#btnEditCover").addEventListener("click", function () { $("#coverFile").click(); });
+      ["#profileCover", "#profileCoverVideo"].forEach(function (sel) {
+        var el = $(sel); if (el) { el.style.cursor = "pointer"; el.addEventListener("click", function () { $("#coverFile").click(); }); }
       });
+      var avEl = $("#profileAvatar");
+      if (avEl) { avEl.style.cursor = "pointer"; avEl.addEventListener("click", function () { $("#avatarFile").click(); }); }
       $("#btnEditProfile").addEventListener("click", function () {
         editing = !editing;
         $("#profileEditor").classList.toggle("open", editing);
