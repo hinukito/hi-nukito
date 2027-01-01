@@ -6436,58 +6436,90 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
           if (src) img.src = src;
         }
       }
+      function saveAnimatedCoverData(dataUrl) {
+        profile.coverImg = dataUrl; profile.coverKey = null;
+        renderProfileCover(dataUrl, "Sua capa animada do perfil");
+        applyAccent(); persistCover();
+        toast("Salvando sua capa animada na conta…");
+        confirmPhotoSaved("cover", "Capa animada salva na sua conta!");
+      }
+      /* v29: video de iPhone costuma passar de 3MB e so virava previa
+         (bucket capas inexistente). Comprime no proprio aparelho:
+         canvas 720x405 + MediaRecorder, ate 8s, ~700kbps => <1MB,
+         salva como data:video em cover_url e persiste. */
+      function compressCoverVideo(f) {
+        return new Promise(function (resolve, reject) {
+          if (!window.MediaRecorder) { reject(new Error("sem MediaRecorder")); return; }
+          var url = URL.createObjectURL(f);
+          var vid = document.createElement("video");
+          vid.muted = true; vid.playsInline = true; vid.preload = "auto"; vid.src = url;
+          var done = false;
+          function fail(e) { if (!done) { done = true; URL.revokeObjectURL(url); reject(e || new Error("compressao")); } }
+          vid.onerror = function () { fail(new Error("nao leu video")); };
+          vid.onloadedmetadata = function () {
+            var dur = Math.min(vid.duration || 6, 8);
+            if (!isFinite(dur) || dur <= 0) dur = 6;
+            var cv = document.createElement("canvas"); cv.width = 720; cv.height = 405;
+            var ctx = cv.getContext("2d");
+            var stream = cv.captureStream ? cv.captureStream(24) : null;
+            if (!stream) { fail(new Error("sem captureStream")); return; }
+            var mime = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"]
+              .filter(function (m) { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } })[0];
+            if (!mime) { fail(new Error("sem mime")); return; }
+            var rec;
+            try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 700000 }); }
+            catch (e) { fail(e); return; }
+            var chunks = [], t0 = null, raf = 0;
+            rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+            rec.onerror = function () { cancelAnimationFrame(raf); fail(new Error("gravacao")); };
+            rec.onstop = function () {
+              cancelAnimationFrame(raf);
+              if (done) return; done = true; URL.revokeObjectURL(url);
+              var blob = new Blob(chunks, { type: mime.split(";")[0] });
+              if (!blob.size || blob.size > 2800000) { reject(new Error("grande")); return; }
+              var rd = new FileReader();
+              rd.onload = function () { resolve(String(rd.result || "")); };
+              rd.onerror = function () { reject(new Error("leitura")); };
+              rd.readAsDataURL(blob);
+            };
+            function draw(ts) {
+              if (!t0) t0 = ts;
+              var vw = vid.videoWidth || 720, vh = vid.videoHeight || 405;
+              var sc = Math.max(720 / vw, 405 / vh);
+              ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 720, 405);
+              ctx.drawImage(vid, (720 - vw * sc) / 2, (405 - vh * sc) / 2, vw * sc, vh * sc);
+              if ((ts - t0) / 1000 < dur && !vid.ended) raf = requestAnimationFrame(draw);
+              else if (rec.state !== "inactive") rec.stop();
+            }
+            vid.play().then(function () { rec.start(250); raf = requestAnimationFrame(draw); })
+              .catch(function () { fail(new Error("play")); });
+            setTimeout(function () { if (rec.state !== "inactive") rec.stop(); }, (dur + 3) * 1000);
+          };
+        });
+      }
       async function handleAnimatedCoverFile(f) {
         var isGif = f.type === "image/gif" || /\.gif$/i.test(f.name || "");
-        if (isGif) {
-          if (f.size > 3000000) { toast("GIF muito grande para a capa (máximo de 3 MB). Tente um GIF menor ou um vídeo MP4 curto."); return; }
+        if (isGif && f.size <= 3000000) {
           var rd = new FileReader();
-          rd.onload = function () {
-            profile.coverImg = String(rd.result || ""); profile.coverKey = null;
-            renderProfileCover(profile.coverImg, "Sua capa animada do perfil");
-            applyAccent(); persistCover();
-            toast("Salvando sua capa animada na conta…");
-            confirmPhotoSaved("cover", "Capa animada salva na sua conta!");
-          };
+          rd.onload = function () { saveAnimatedCoverData(String(rd.result || "")); };
           rd.onerror = function () { toast("Não consegui ler esse GIF. Tente outro."); };
           rd.readAsDataURL(f);
           return;
         }
-        if (f.size > 12000000) { toast("Vídeo muito grande para a capa (máximo de 12 MB). Envie um vídeo curto, de até 30 segundos."); return; }
-        var ext = (/\.(mp4|webm|mov)$/i.exec(f.name || "") || [null, "mp4"])[1].toLowerCase();
-        toast("Enviando seu vídeo de capa…");
+        if (!isGif && f.size <= 2800000) {
+          var rd0 = new FileReader();
+          rd0.onload = function () { saveAnimatedCoverData(String(rd0.result || "")); };
+          rd0.onerror = function () { toast("Não consegui ler esse vídeo. Tente outro."); };
+          rd0.readAsDataURL(f);
+          return;
+        }
+        if (f.size > 60000000) { toast("Arquivo muito grande para a capa. Envie um vídeo curto, de até 30 segundos."); return; }
+        toast("Preparando sua capa animada… pode levar alguns segundos.");
         try {
-          if (!sb || !currentUser) throw new Error("sem sessao");
-          var path = currentUser.id + "/cover-" + Date.now() + "." + ext;
-          var up = await sb.storage.from("capas").upload(path, f, {
-            contentType: f.type || "video/mp4", upsert: true
-          });
-          if (up.error) throw up.error;
-          var pub = sb.storage.from("capas").getPublicUrl(path);
-          var url = pub && pub.data && pub.data.publicUrl;
-          if (!url) throw new Error("sem url publica");
-          profile.coverImg = url; profile.coverKey = null;
-          renderProfileCover(url, "Sua capa animada do perfil");
-          applyAccent(); persistCover();
-          toast("Salvando sua capa animada na conta…");
-          confirmPhotoSaved("cover", "Capa animada salva na sua conta!");
+          var dataUrl = await compressCoverVideo(f);
+          saveAnimatedCoverData(dataUrl);
         } catch (e) {
-          /* v28: sem bucket "capas", video curto (<=3MB) salva como
-             data:video em profiles.cover_url e persiste de verdade. */
-          if (f.size <= 3000000) {
-            var rd2 = new FileReader();
-            rd2.onload = function () {
-              profile.coverImg = String(rd2.result || ""); profile.coverKey = null;
-              renderProfileCover(profile.coverImg, "Sua capa animada do perfil");
-              applyAccent(); persistCover();
-              toast("Salvando sua capa animada na conta…");
-              confirmPhotoSaved("cover", "Capa animada salva na sua conta!");
-            };
-            rd2.onerror = function () { toast("Não consegui ler esse vídeo. Tente outro."); };
-            rd2.readAsDataURL(f);
-          } else {
-            renderProfileCover(URL.createObjectURL(f), "Prévia da sua capa animada");
-            toast("Esse vídeo não salvou: acima de 3 MB precisa do espaço de vídeos (bucket capas) no servidor. Use vídeo de até 3 MB ou GIF.");
-          }
+          toast("Não consegui preparar essa capa neste aparelho. Tente um vídeo MP4 curto ou GIF de até 3 MB.");
         }
       }
       function linkify(text) {
@@ -20876,5 +20908,5 @@ select.field{border-radius:999px!important;min-height:52px!important;padding:13p
 <style id="hn-v24">/* v24: sem overflow nos blocos, perfil deduplicado */.hn-blocks,.profile-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hn-block,.profile-tiles button{min-width:0!important;overflow:hidden!important;font-size:10.5px!important;line-height:1.15!important;word-break:break-word!important;overflow-wrap:anywhere!important;hyphens:auto!important;padding-left:2px!important;padding-right:2px!important}.hn-block span,.profile-tiles button span{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="hn-v25">/* v25 rotulos curtos fonte adaptativa */.hn-block,.profile-tiles button{font-size:clamp(9px,2.9vw,11.5px)!important;letter-spacing:-.2px!important;text-wrap:balance}</style>
 <style id="hn-v26">/* v26 blocos padrao uniforme */.hn-blocks,.profile-tiles{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}.hn-block,.profile-tiles button{width:100%!important;height:76px!important;min-height:76px!important;max-height:76px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin:0!important}.hn-block svg,.profile-tiles button svg{width:22px!important;height:22px!important;flex:none!important}.tile-sub{font-size:9px!important;line-height:1!important}</style><style id="hn-v27">/*v27 perfil enxuto uniforme rotulos curtos*/.hn-blocks,.profile-tiles{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}.hn-block,.profile-tiles button{height:68px!important;min-height:68px!important;max-height:68px!important;width:100%!important;overflow:hidden!important;font-size:11px!important;line-height:1.1!important;padding:6px 2px!important;box-sizing:border-box!important}.hn-block svg,.profile-tiles button svg{width:20px!important;height:20px!important;flex:none!important}.hn-block span,.profile-tiles button{white-space:normal!important;overflow-wrap:anywhere!important}</style>
-<style id="hn-v28">/*v28 capa animada persiste: servidor vence cover_key, video<=3MB data URL*/</style></body>
+<style id="hn-v29">/*v29 capa animada comprime video grande no aparelho e persiste*/</style><style id="hn-v28">/*v28 capa animada persiste: servidor vence cover_key, video<=3MB data URL*/</style></body>
 </html>
