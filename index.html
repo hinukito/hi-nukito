@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
-    <script>/* Hi Nukito versao 20270101-v20 - quebra cache antigo no celular */
-    (function(){try{var V="20270101-v20";var u=new URL(location.href);if(u.searchParams.get("v")!==V&&sessionStorage.getItem("hn-ver")!==V){sessionStorage.setItem("hn-ver",V);u.searchParams.set("v",V);location.replace(u.toString())}}catch(e){}})();</script>
+    <script>/* Hi Nukito versao 20270101-v21 - quebra cache antigo no celular */
+    (function(){try{var V="20270101-v21";var u=new URL(location.href);if(u.searchParams.get("v")!==V&&sessionStorage.getItem("hn-ver")!==V){sessionStorage.setItem("hn-ver",V);u.searchParams.set("v",V);location.replace(u.toString())}}catch(e){}})();</script>
     <meta name="color-scheme" content="light dark" />
     <title>Hi Nukito — rede social de viagens</title>
     <meta name="description" content="Descubra lugares pelos olhos de quem já foi — e compartilhe os seus. Comunidades, roteiros e histórias de viagem no Hi Nukito, grátis e para maiores de 18 anos." />
@@ -4848,6 +4848,7 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
           <div class="profile-card clay-2" style="margin-top:16px">
             <div class="cover-wrap">
               <img class="cover" id="profileCover" src="data:image/jpeg;base64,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" alt="Capa do perfil: Kyoto, Japão" />
+              <video class="cover" id="profileCoverVideo" autoplay muted loop playsinline preload="metadata" hidden aria-label="Capa animada do perfil"></video>
               <div class="shade"></div>
               <button class="cover-edit clay-1 clay-press" id="btnEditCover" type="button" aria-label="Editar capa do perfil">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
@@ -4875,7 +4876,7 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
                   </button>
                 </div>
                 <input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp" hidden aria-label="Enviar foto de perfil" />
-                <input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp" hidden aria-label="Enviar foto de capa do perfil" />
+                <input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden aria-label="Enviar foto, GIF ou vídeo de capa do perfil" />
                 <p class="bio" id="profileBio">Conte quem você é como viajante — toque em Editar Perfil.</p>
                 <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="profileLoc">Adicione sua cidade</span></p>
                 <div style="margin:12px 0 2px" data-logged-only><button class="pill-btn btn-yellow clay-1 clay-press" type="button" id="btnShareProfile" style="padding:11px 22px;font-size:15px">Compartilhar</button></div>
@@ -4944,9 +4945,9 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
                   <legend><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Foto de capa</legend>
                   <div class="cover-thumbs" id="coverThumbs"></div>
                   <div class="rowflex" style="margin-top:10px">
-                    <button class="pill-btn btn-yellow clay-1 clay-press" type="button" id="btnUploadCover">Enviar minha foto de capa</button>
+                    <button class="pill-btn btn-yellow clay-1 clay-press" type="button" id="btnUploadCover">Enviar foto, GIF ou vídeo de capa</button>
                   </div>
-                  <p class="note" style="margin:8px 0 0">Escolha um destino ou envie uma foto sua para ser a capa do perfil. Fica salva na sua conta.</p>
+                  <p class="note" style="margin:8px 0 0">Escolha um destino ou envie foto, GIF (até 3 MB) ou vídeo curto (MP4/WebM, até 12 MB e 30s) para a capa animada, estilo TikTok: toca mudo e em loop. Fica salvo na sua conta.</p>
                 </fieldset>
 
                 <fieldset>
@@ -6412,6 +6413,78 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
         img.onerror = function () { cb(dataUrl); };
         img.src = dataUrl;
       }
+      /* Capa animada tipo TikTok (v21): GIF anima no <img>; video
+         (URL do Storage ou data:video) toca mudo em loop no
+         <video>, com a imagem atual de reserva se falhar. A URL
+         mora em profiles.cover_url, igual a capa-foto. */
+      function isVideoCover(v) {
+        return typeof v === "string" && (/^data:video\//.test(v) ||
+          /\.(mp4|webm|mov)(\?|#|$)/i.test(v));
+      }
+      function isAnimatedCover(v) {
+        return isVideoCover(v) ||
+          (typeof v === "string" && v.indexOf("data:image/gif") === 0);
+      }
+      function renderProfileCover(src, alt) {
+        var img = $("#profileCover"), vid = $("#profileCoverVideo");
+        if (!img) return;
+        if (alt) img.alt = alt;
+        if (src && isVideoCover(src) && vid) {
+          if (!img.getAttribute("src") || isVideoCover(img.getAttribute("src"))) {
+            img.src = (typeof IMAGES !== "undefined" && IMAGES.kyoto) || "";
+          }
+          vid.onerror = function () { vid.hidden = true; img.hidden = false; };
+          if (vid.getAttribute("src") !== src) vid.src = src;
+          vid.muted = true; vid.loop = true; vid.playsInline = true;
+          vid.hidden = false; img.hidden = true;
+          var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+        } else {
+          if (vid) { try { vid.pause(); } catch (e) {} vid.removeAttribute("src"); vid.hidden = true; }
+          img.hidden = false;
+          if (src) img.src = src;
+        }
+      }
+      async function handleAnimatedCoverFile(f) {
+        var isGif = f.type === "image/gif" || /\.gif$/i.test(f.name || "");
+        if (isGif) {
+          if (f.size > 3000000) { toast("GIF muito grande para a capa (máximo de 3 MB). Tente um GIF menor ou um vídeo MP4 curto."); return; }
+          var rd = new FileReader();
+          rd.onload = function () {
+            profile.coverImg = String(rd.result || "");
+            renderProfileCover(profile.coverImg, "Sua capa animada do perfil");
+            applyAccent(); persistCover();
+            toast("Salvando sua capa animada na conta…");
+            confirmPhotoSaved("cover", "Capa animada salva na sua conta!");
+          };
+          rd.onerror = function () { toast("Não consegui ler esse GIF. Tente outro."); };
+          rd.readAsDataURL(f);
+          return;
+        }
+        if (f.size > 12000000) { toast("Vídeo muito grande para a capa (máximo de 12 MB). Envie um vídeo curto, de até 30 segundos."); return; }
+        var ext = (/\.(mp4|webm|mov)$/i.exec(f.name || "") || [null, "mp4"])[1].toLowerCase();
+        toast("Enviando seu vídeo de capa…");
+        try {
+          if (!sb || !currentUser) throw new Error("sem sessao");
+          var path = currentUser.id + "/cover-" + Date.now() + "." + ext;
+          var up = await sb.storage.from("capas").upload(path, f, {
+            contentType: f.type || "video/mp4", upsert: true
+          });
+          if (up.error) throw up.error;
+          var pub = sb.storage.from("capas").getPublicUrl(path);
+          var url = pub && pub.data && pub.data.publicUrl;
+          if (!url) throw new Error("sem url publica");
+          profile.coverImg = url;
+          renderProfileCover(url, "Sua capa animada do perfil");
+          applyAccent(); persistCover();
+          toast("Salvando sua capa animada na conta…");
+          confirmPhotoSaved("cover", "Capa animada salva na sua conta!");
+        } catch (e) {
+          /* Sem o bucket "capas" o video nao tem onde morar: mostra
+             a previa nesta sessao e avisa, sem fingir que salvou. */
+          renderProfileCover(URL.createObjectURL(f), "Prévia da sua capa animada");
+          toast("Prévia pronta, mas ainda não salvou: falta criar o espaço de vídeos de capa (bucket capas) no servidor. GIF de até 3 MB já salva direto.");
+        }
+      }
       function linkify(text) {
         return esc(text).replace(/(https?:\/\/[^\s<>"']+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
       }
@@ -7062,7 +7135,7 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
           profile.name = ""; profile.handle = "@novo.viajante"; profile.bio = "";
           profile.loc = ""; profile.email = ""; profile.birthdate = "";
           var cover = $("#profileCover");
-          if (cover) { cover.src = IMAGES.kyoto; cover.alt = "Capa do perfil: Kyoto, Japão"; }
+          renderProfileCover(IMAGES.kyoto, "Capa do perfil: Kyoto, Japão");
         }
         if (typeof renderFeed === "function") renderFeed();
         if (typeof renderProfilePosts === "function") renderProfilePosts();
@@ -7124,13 +7197,14 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
           });
         }
         if (currentUser && savedCover && !savedMeta.profile_cover_removed &&
+            !isAnimatedCover(savedCover) &&
             (!row.cover_url || row.cover_url !== savedCover)) {
           shrinkDataURL(savedCover, 1024, COVER_BUDGET, function (small) {
             if (small && profile.coverImg === savedCover) {
               profile.coverImg = small;
               migratePhotoToProfile("cover", small);
               var ce = $("#profileCover");
-              if (ce) { ce.src = small; ce.alt = "Sua foto de capa do perfil"; }
+              renderProfileCover(small, "Sua foto de capa do perfil");
             }
           });
         }
@@ -7145,8 +7219,8 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
         if (savedMeta.profile_initial_color) profile.initialColor = savedMeta.profile_initial_color;
         var coverEl = $("#profileCover");
         if (coverEl) {
-          if (profile.coverImg) { coverEl.src = profile.coverImg; coverEl.alt = "Sua foto de capa do perfil"; }
-          else if (profile.coverKey && IMAGES[profile.coverKey]) coverEl.src = IMAGES[profile.coverKey];
+          if (profile.coverImg) renderProfileCover(profile.coverImg, "Sua capa do perfil");
+          else if (profile.coverKey && IMAGES[profile.coverKey]) renderProfileCover(IMAGES[profile.coverKey]);
         }
         if (typeof syncRoleUI === "function") syncRoleUI();
         $$("#initialSwatches .swatch").forEach(function (sw) { sw.textContent = initialsOf(); });
@@ -7314,7 +7388,7 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
               if (cvNow && cvNow !== profile.coverImg) {
                 profile.coverImg = cvNow;
                 var ceNow = $("#profileCover");
-                if (ceNow) { ceNow.src = cvNow; ceNow.alt = "Sua foto de capa do perfil"; }
+                renderProfileCover(cvNow, "Sua capa do perfil");
               }
             }
           } else if (session && session.user) {
@@ -15179,8 +15253,8 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
             var key = b.getAttribute("data-key");
             profile.coverKey = key === "__collage" ? null : key;
             var cover = $("#profileCover");
-            cover.src = key === "__collage" ? IMAGES.colosseum : IMAGES[key];
-            cover.alt = "Capa do perfil: " + (key === "__collage" ? "monumentos do mundo" : IMAGE_LABELS[key]);
+            renderProfileCover(key === "__collage" ? IMAGES.colosseum : IMAGES[key],
+              "Capa do perfil: " + (key === "__collage" ? "monumentos do mundo" : IMAGE_LABELS[key]));
             applyAccent();
             persistCover();
           });
@@ -15249,11 +15323,15 @@ body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
       $("#coverFile").addEventListener("change", function () {
         var f = this.files && this.files[0]; this.value = "";
         if (!f) return;
-        if (!requireLogin("salvar sua foto de capa")) return;
+        if (!requireLogin("salvar sua capa")) return;
+        if (f.type === "image/gif" || /^video\//.test(f.type || "") ||
+            /\.(gif|mp4|webm|mov)$/i.test(f.name || "")) {
+          handleAnimatedCoverFile(f); return;
+        }
         fileToDataURL(f, 1024, function (dataUrl) {
           if (!/^data:image\//.test(dataUrl)) { toast("Não consegui ler essa foto. Tente outra."); return; }
           profile.coverImg = dataUrl;
-          var cover = $("#profileCover"); cover.src = profile.coverImg; cover.alt = "Sua foto de capa do perfil";
+          renderProfileCover(profile.coverImg, "Sua foto de capa do perfil");
           applyAccent();
           persistCover();
           toast("Salvando sua foto de capa na conta…");
@@ -20777,6 +20855,11 @@ select.field{border-radius:999px!important;min-height:52px!important;padding:13p
 <style id="hn-v20">/* v20 Marcelo: grade de blocos do inicio repetida no perfil,
    abaixo da capa (apos estatisticas, antes dos blocos do perfil); inicio intacto. */
 .hn-profile-blocks{margin:12px 0 4px!important}
+</style>
+<style id="hn-v21">/* v21 capa animada: video ocupa o lugar da capa-foto */
+.cover-wrap>video.cover{width:100%;height:220px;object-fit:cover;display:block}
+@media(max-width:640px){.cover-wrap>video.cover{height:132px}}
+.cover-wrap>video.cover[hidden],.cover-wrap>img.cover[hidden]{display:none!important}
 </style>
 </body>
 </html>
